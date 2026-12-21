@@ -54,13 +54,27 @@
   </section>
   <section id="notices">
     <h2>Third-party notices</h2>
-<p>Third-party software retains its original copyright and license terms. The Tori desktop license does not restrict rights granted by those licenses. These notices cover selected components of the Windows build. Components vary by platform and release. Consult the notices and source materials supplied with your specific release for its complete terms.</p>
+<p>Third-party software retains its original copyright and license terms. The Tori desktop license does not restrict rights granted by those licenses. This overview covers selected components. The exact list varies by platform and version.</p>
+<p>Open <strong>Settings → About Tori → Third-party licenses…</strong> to read the installed notices offline. See the legal folder for the inventory (SBOM.json), license texts and source information (SOURCES.txt). On <a href="https://github.com/TelaproluKeerthana/Tori/releases">Tori releases</a>, expand <strong>Assets</strong> and match ThirdPartyNotices and ThirdPartySources to your version and platform.</p>
 <h3>Traffic capture</h3>
 <ul>
 <li><a href="https://github.com/mitmproxy/mitmproxy">mitmproxy</a> 12.3.1 — Copyright © 2013 Aldo Cortesi. <a href="licenses/mitmproxy.txt">MIT license and copyright notice</a>.</li>
 <li><a href="https://github.com/mitmproxy/mitmproxy-rs">mitmproxy-windows</a> 0.12.16 — Windows redirector, licensed under LGPL 3.0 or later. The package includes WinDivert 2.2.2.</li>
 <li><a href="https://github.com/basil00/WinDivert">WinDivert</a> — Windows packet diversion library and driver. The package offers LGPL 3.0 or GPL 2.0. See the <a href="licenses/windivert.txt">bundled LGPL 3.0, GPL 3.0 and GPL 2.0 texts</a>.</li>
 <li><a href="https://github.com/ffalcinelli/pydivert">PyDivert</a> 3.1.3 — <a href="licenses/pydivert.txt">dual-license notice</a>. The authors offer LGPL 3.0 or later or GPL 2.0 or later. The corresponding license texts are included in the <a href="licenses/windivert.txt">WinDivert license collection</a>.</li>
+<li><a href="https://github.com/mitmproxy/mitmproxy_rs">mitmproxy_rs and macOS helper</a> — <a href="licenses/mitmproxy-rs.txt">MIT notice</a>.</li>
+<li><a href="https://github.com/cannatag/ldap3">ldap3</a> — <a href="licenses/ldap3.txt">copyright and LGPL 3.0 or later notice</a>. See the <a href="licenses/windivert.txt">LGPL and GPL texts</a>.</li>
+</ul>
+<h3>Certificates and data</h3>
+<ul>
+<li><a href="https://github.com/certifi/python-certifi">certifi</a> — <a href="licenses/certifi.txt">certificate bundle notice</a> and <a href="licenses/mpl-2.0.txt">Mozilla Public License 2.0</a>.</li>
+<li>Where included, <a href="https://github.com/aboutcode-org/python-publicsuffix2">publicsuffix2</a> uses the <a href="licenses/publicsuffix2.txt">MIT license for its code</a> and <a href="licenses/mpl-2.0.txt">MPL 2.0 for the Public Suffix List</a>.</li>
+</ul>
+<h3>Desktop interface</h3>
+<ul>
+<li><a href="licenses/react.txt">React</a> and <a href="licenses/monaco-editor.txt">Monaco Editor</a> use the MIT license. The installed notices also include the editor’s third-party attributions.</li>
+<li><a href="licenses/maplibre-gl.txt">MapLibre GL JS</a> uses the BSD 3-Clause license.</li>
+<li>Windows builds use <a href="licenses/webview2-rs.txt">WebView2 Rust bindings</a> under the MIT license.</li>
 </ul>
 <h3>Geometry and plugins</h3>
 <ul>
@@ -68,9 +82,9 @@
 <li><a href="https://libgeos.org/">GEOS</a> — Shapely includes this geometry library under the <a href="licenses/geos.txt">GNU Lesser General Public License 2.1</a>.</li>
 </ul>
 <h3>Library rights</h3>
-<p>Where the LGPL applies, you may exercise the rights it grants, including modifying the covered library and debugging modifications. The links to upstream projects identify the developers. The exact corresponding sources and any required relinking materials depend on the distributed build.</p>
+<p>Where the LGPL applies, you may exercise the rights it grants, including modifying the covered library and debugging modifications. Tori uses the LGPL option for WinDivert and PyDivert. The links to upstream projects identify the developers. The exact corresponding sources and any required relinking materials depend on the distributed build.</p>
 
-    <p class="sections"><a href="THIRD_PARTY_NOTICES.md" download>Save notices</a><a href="#main">Back to top ↑</a></p>
+    <p class="sections"><a href="THIRD_PARTY_NOTICES.md" download>Save overview</a><a href="docs/setup.html#read-third-party-licenses-offline">Find installed licenses</a><a href="https://github.com/TelaproluKeerthana/Tori/releases">Source downloads</a><a href="#main">Back to top ↑</a></p>
   </section>
 </main>
 <footer class="wrap">

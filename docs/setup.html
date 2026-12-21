@@ -37,6 +37,17 @@
 <li>In <strong>About This Mac</strong>, look for an Apple chip or Intel processor. Choose the matching Apple silicon (arm64) or Intel (x86_64) DMG. The bundle requires macOS 14 or later. Check the release notes for tested versions.</li>
 <li>Open the disk image, drag Tori to <strong>Applications</strong> and eject the image. Open Tori from Applications. If macOS blocks the application, check the release and publisher details before proceeding.</li>
 </ol>
+<h2 id="first-launch">First launch<a class="anchor" href="#first-launch" aria-label="Link to First launch">#</a></h2>
+<p>On <strong>Welcome to Tori</strong>, review the <strong>End-user license agreement</strong>. You can expand <strong>Third-party notices</strong> at the end. Choose <strong>Accept and continue</strong> to start the local proxy, or <strong>Decline and exit</strong> to quit without starting it. Closing the window also leaves the agreement unaccepted. Accepting does not turn on <strong>System proxy</strong> or install a certificate.</p>
+<p>Tori remembers the accepted agreement version in your local user profile. You’ll see the prompt again if the agreement version changes or the saved record is missing or invalid. If the app cannot save your choice, check that your account can write to Tori’s local data folder and try again. Capture stays off until the choice is saved.</p>
+<p>To read the agreement again, open <strong>Settings</strong> and choose <strong>License agreement…</strong> under <strong>About Tori</strong>. Choose <strong>Close</strong> or press <strong>Escape</strong> to return to the workspace.</p>
+<h2 id="read-third-party-licenses-offline">Read third-party licenses offline<a class="anchor" href="#read-third-party-licenses-offline" aria-label="Link to Read third-party licenses offline">#</a></h2>
+<ol>
+<li>Open <strong>Settings → About Tori → Third-party licenses…</strong>. Type a component name such as <code>ldap3</code>, or a license such as <code>LGPL</code>, into <strong>Search licenses</strong>.</li>
+<li>Choose a match in <strong>Component</strong> to read its notices. Clear the search to see the full list. Choose <strong>Close</strong> or press <strong>Escape</strong> when you’re done. This does not change your acceptance or start another proxy.</li>
+<li>For source downloads search for <strong>Source information</strong>. On <a href="https://github.com/TelaproluKeerthana/Tori/releases">Tori releases</a>, open the matching version and expand <strong>Assets</strong>. Choose the files ending in <code>-ThirdPartyNotices.zip</code>, <code>-ThirdPartySources.zip</code>, <code>-LibraryReplacement.zip</code> and <code>-SBOM.json</code> for your platform. The last file is a machine-readable inventory. GitHub’s automatically generated source archives contain the website.</li>
+</ol>
+<p>The installed <code>legal</code> folder contains plain-text notices, source locations and checksums, the inventory, the desktop terms and the example license. Look beside <code>Tori.exe</code> on Windows. On macOS, choose <strong>Show Package Contents</strong> on Tori in Applications, then open <strong>Contents → Resources → legal</strong>. The inventory can include build dependencies. Source downloads require an internet connection.</p>
 <h2 id="verify-startup">Verify startup<a class="anchor" href="#verify-startup" aria-label="Link to Verify startup">#</a></h2>
 <p>Look for <strong>Listening on</strong> and a proxy address, normally <code>127.0.0.1:8888</code>, in the bottom bar. Hover over toolbar icons to see their names. Open the <a href="quick-start.html#open-the-sample">sample capture</a> before changing any system settings.</p>
 <p>If the engine fails, read the message at the bottom. Keep the app and its bundled engine together. For a port conflict, choose another listening port and click <strong>Restart</strong> in the status bar. More cases are in <a href="troubleshooting.html">Troubleshooting</a>.</p>
@@ -50,7 +61,7 @@
   </main>
   <aside><nav aria-label="On this page">
     <h2>On this page</h2>
-    <a href="#windows">Windows</a><a href="#macos">macOS</a><a href="#verify-startup">Verify startup</a><a href="#change-the-listening-port">Change the listening port</a><a href="#before-quitting">Before quitting</a>
+    <a href="#windows">Windows</a><a href="#macos">macOS</a><a href="#first-launch">First launch</a><a href="#read-third-party-licenses-offline">Read third-party licenses offline</a><a href="#verify-startup">Verify startup</a><a href="#change-the-listening-port">Change the listening port</a><a href="#before-quitting">Before quitting</a>
   </nav>
   <a class="download" download href="tori-sample.har"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Sample capture</a>
   </aside>
