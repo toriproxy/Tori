@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quick start · Tori Docs</title>
+  <meta name="description" content="Open six sample sessions, find one failed lookup and inspect its response. You can finish this exercise offline with Tori running. Leave System proxy off. There’s no certificate to install.">
+  <link rel="icon" href="tori.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="search-index.js" defer></script>
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="top">
+  <button id="menu" aria-controls="chapters" aria-expanded="false" aria-label="Toggle navigation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html" aria-label="Tori homepage"><img src="tori.png" width="32" height="32" alt="">Tori <span>Docs</span></a>
+  <button id="search" aria-label="Search documentation" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><span>Search documentation</span><kbd>/</kbd></button>
+  <a class="sdk" href="sdk.html">Python SDK</a>
+  <button id="theme" aria-label="Toggle dark mode" title="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="chapters" aria-label="Chapters"><section><h2>Get started</h2><a href="index.html">Overview</a><a href="quick-start.html" aria-current="page">Quick start</a><a href="setup.html">Install Tori</a></section><section><h2>Capture</h2><a href="capture.html">Capture traffic</a><a href="process.html">Capture a process</a><a href="https.html">Inspect HTTPS</a><a href="workspace.html">Sessions and layout</a></section><section><h2>Inspect</h2><a href="filters.html">Filter and find sessions</a><a href="search.html">Search headers and bodies</a><a href="inspectors.html">Inspect messages</a><a href="diagnostics.html">Diagnose an exchange</a><a href="messages.html">WebSocket, SSE and gRPC</a><a href="schema-manager.html">Protobuf Schema Manager</a></section><section><h2>Work with traffic</h2><a href="breakpoints.html">Pause and edit live traffic</a><a href="autoresponder.html">AutoResponder</a><a href="network.html">Simulate a slow network</a><a href="rewrites.html">Rewrite live requests</a><a href="replay.html">Replay a request</a><a href="composer.html">Compose and edit requests</a></section><section><h2>Sessions</h2><a href="organize.html">Bookmarks and collections</a><a href="compare.html">Compare and generate code</a><a href="archives.html">Open and save sessions</a><a href="storage.html">Manage capture storage</a></section><section><h2>Python plugins</h2><a href="plugins.html">Use Python plugins</a><a href="first-plugin.html">Your first plugin</a><a href="protobuf.html">Decode protobuf</a><a href="binary.html">Decode binary formats</a><a href="actions.html">Columns and actions</a><a href="hooks.html">Live request and response hooks</a><a href="plugin-testing.html">Package and debug plugins</a><a href="sdk.html">Python SDK reference</a></section><section><h2>Reference</h2><a href="shortcuts.html">Keyboard shortcuts</a><a href="maintenance.html">Updates and maintenance</a><a href="troubleshooting.html">Troubleshooting</a></section></nav>
+  <main id="main" tabindex="-1">
+    <div class="group">Get started</div>
+    <article><h1 id="quick-start">Quick start</h1>
+<p>Open six sample sessions, find one failed lookup and inspect its response. You can finish this exercise offline with Tori running. Leave <strong>System proxy</strong> off. There’s no certificate to install.</p>
+<h2 id="open-the-sample">Open the sample<a class="anchor" href="#open-the-sample" aria-label="Link to Open the sample">#</a></h2>
+<ol>
+<li><a href="setup.html">Install Tori</a> and launch it. Wait for <strong>Listening on</strong> and the proxy address at the bottom of the window.</li>
+<li>In the empty grid, choose <strong>Try 6 sample sessions</strong>. The grid gains six sessions from <code>api.example.test</code>. Opening the sample sends no requests.</li>
+</ol>
+<p>If you already have sessions in the grid, <a download href="tori-sample.har">download tori-sample.har</a>. Choose <strong>Open</strong> on the toolbar or press <strong>Ctrl+O</strong> on Windows or <strong>⌘O</strong> on macOS and select the file.</p>
+<blockquote>
+<p><strong>See fewer than six?</strong> Click <strong>Clear all</strong> beside the filter chips and clear the text field. Open appends to the current capture, so opening the file twice gives you two copies.</p>
+</blockquote>
+<h2 id="investigate-a-404">Investigate a 404<a class="anchor" href="#investigate-a-404" aria-label="Link to Investigate a 404">#</a></h2>
+<ol>
+<li>In <strong>Filter</strong>, type <code>/books</code> above the grid. You should see two sample rows. Select the one with <strong>Result</strong> <code>404</code>.</li>
+<li>In <strong>Request → Headers</strong>, read the URL. The client asked for <code>/books/99</code>. In <strong>Response → Headers</strong>, find <code>X-Request-Id</code>. The value <code>sample-3</code> identifies this lookup.</li>
+<li>Choose <strong>Response → JSON</strong>. The service returned <code>&quot;error&quot;:&quot;Book not found&quot;</code> and <code>&quot;id&quot;:99</code>. A 404 is a response from the server. A connection failure might have no response at all.</li>
+<li>Select the <code>200</code> row. In <strong>Request → WebForms</strong>, find both <code>tag</code> values. In <strong>Response → JSON</strong>, expand <code>books</code> to see the available IDs, <code>7</code> and <code>8</code>.</li>
+</ol>
+<h2 id="keep-just-the-two-lookups">Keep just the two lookups<a class="anchor" href="#keep-just-the-two-lookups" aria-label="Link to Keep just the two lookups">#</a></h2>
+<p>Press <strong>Ctrl+S</strong> or <strong>⌘S</strong>. Choose <strong>Displayed sessions</strong> and <strong>HTTP Archive (.har)</strong>, then <strong>Choose file…</strong>. Use a new name such as <code>book-lookups.har</code>. With just the sample open and the filter in place, the displayed count is two. Check the save notice before closing Tori.</p>
+<h2 id="try-a-live-request">Try a live request<a class="anchor" href="#try-a-live-request" aria-label="Link to Try a live request">#</a></h2>
+<p>Clear your filters and follow <a href="capture.html#capture-one-client">Capture one client</a>. You’ll start a small server on your own machine and send a single GET through Tori. Keep the sample open for <a href="first-plugin.html">your first plugin</a>. The <code>.test</code> URLs are examples for offline inspection only.</p>
+</article>
+    <nav class="pager" aria-label="Continue reading"><a href="index.html" rel="prev"><small>← Previous</small>Overview</a><a href="setup.html" rel="next"><small>Next →</small>Install Tori</a></nav>
+  </main>
+  <aside><nav aria-label="On this page">
+    <h2>On this page</h2>
+    <a href="#open-the-sample">Open the sample</a><a href="#investigate-a-404">Investigate a 404</a><a href="#keep-just-the-two-lookups">Keep just the two lookups</a><a href="#try-a-live-request">Try a live request</a>
+  </nav>
+  <a class="download" download href="tori-sample.har"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Sample capture</a>
+  </aside>
+</div>
+<dialog id="finder" aria-label="Search documentation">
+  <div class="query"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><input autofocus autocomplete="off" type="search" aria-label="Search guides" placeholder="Search guides and examples">
+  <button aria-label="Close search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button></div>
+  <p role="status"></p><div id="results"></div>
+</dialog>
+</body>
+</html>

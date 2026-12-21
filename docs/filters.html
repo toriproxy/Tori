@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Filter and find sessions · Tori Docs</title>
+  <meta name="description" content="Use Filter to narrow the grid or Find to move among matching sessions while preserving context. Both modes use the same case-insensitive, literal host or URL text. Capturing continues in either mode.">
+  <link rel="icon" href="tori.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="search-index.js" defer></script>
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="top">
+  <button id="menu" aria-controls="chapters" aria-expanded="false" aria-label="Toggle navigation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html" aria-label="Tori homepage"><img src="tori.png" width="32" height="32" alt="">Tori <span>Docs</span></a>
+  <button id="search" aria-label="Search documentation" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><span>Search documentation</span><kbd>/</kbd></button>
+  <a class="sdk" href="sdk.html">Python SDK</a>
+  <button id="theme" aria-label="Toggle dark mode" title="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="chapters" aria-label="Chapters"><section><h2>Get started</h2><a href="index.html">Overview</a><a href="quick-start.html">Quick start</a><a href="setup.html">Install Tori</a></section><section><h2>Capture</h2><a href="capture.html">Capture traffic</a><a href="process.html">Capture a process</a><a href="https.html">Inspect HTTPS</a><a href="workspace.html">Sessions and layout</a></section><section><h2>Inspect</h2><a href="filters.html" aria-current="page">Filter and find sessions</a><a href="search.html">Search headers and bodies</a><a href="inspectors.html">Inspect messages</a><a href="diagnostics.html">Diagnose an exchange</a><a href="messages.html">WebSocket, SSE and gRPC</a><a href="schema-manager.html">Protobuf Schema Manager</a></section><section><h2>Work with traffic</h2><a href="breakpoints.html">Pause and edit live traffic</a><a href="autoresponder.html">AutoResponder</a><a href="network.html">Simulate a slow network</a><a href="rewrites.html">Rewrite live requests</a><a href="replay.html">Replay a request</a><a href="composer.html">Compose and edit requests</a></section><section><h2>Sessions</h2><a href="organize.html">Bookmarks and collections</a><a href="compare.html">Compare and generate code</a><a href="archives.html">Open and save sessions</a><a href="storage.html">Manage capture storage</a></section><section><h2>Python plugins</h2><a href="plugins.html">Use Python plugins</a><a href="first-plugin.html">Your first plugin</a><a href="protobuf.html">Decode protobuf</a><a href="binary.html">Decode binary formats</a><a href="actions.html">Columns and actions</a><a href="hooks.html">Live request and response hooks</a><a href="plugin-testing.html">Package and debug plugins</a><a href="sdk.html">Python SDK reference</a></section><section><h2>Reference</h2><a href="shortcuts.html">Keyboard shortcuts</a><a href="maintenance.html">Updates and maintenance</a><a href="troubleshooting.html">Troubleshooting</a></section></nav>
+  <main id="main" tabindex="-1">
+    <div class="group">Inspect</div>
+    <article><h1 id="filter-and-find-sessions">Filter and find sessions</h1>
+<p>Use <strong>Filter</strong> to narrow the grid or <strong>Find</strong> to move among matching sessions while preserving context. Both modes use the same case-insensitive, literal host or URL text. Capturing continues in either mode.</p>
+<h2 id="compare-two-sessions">Compare two sessions<a class="anchor" href="#compare-two-sessions" aria-label="Link to Compare two sessions">#</a></h2>
+<ol>
+<li>Open the <a href="quick-start.html#open-the-sample">sample</a> and clear previous filters. Press <strong>Ctrl+F</strong> or <strong>⌘F</strong> with the grid focused.</li>
+<li>Choose <strong>Filter</strong> and type <code>/books</code>. The path and query are included in the search. Two sample sessions remain. Check the visible and total counts at the bottom.</li>
+<li>Switch to <strong>Find</strong>. The other rows return. Press <strong>Enter</strong> or <strong>Shift+Enter</strong> in the field to step forward or back. The buttons wrap around at the ends. A URL with several occurrences counts as one session.</li>
+<li>Press <strong>Escape</strong> inside the field or choose <strong>Clear</strong> to empty the text. If the query was hiding your selected row, select it again.</li>
+</ol>
+<h2 id="find-failures-and-isolate-a-host">Find failures and isolate a host<a class="anchor" href="#find-failures-and-isolate-a-host" aria-label="Link to Find failures and isolate a host">#</a></h2>
+<p>Choose <strong>4xx / 5xx</strong> in the results list to see HTTP errors. Choose <strong>Failed</strong> for transfer errors. <strong>All results</strong> clears just the status choices. Right-click a session and choose <strong>Show only this host</strong> or <strong>Hide this host</strong> to narrow the list. <strong>Copy URL</strong> copies the full address.</p>
+<p>Quick filters resume paused display filters. If no rows match, <strong>Clear display filters</strong> restores the list. The <a href="capture.html#record-specific-hosts">Record hosts</a> setting stays in effect.</p>
+<h2 id="combine-field-filters">Combine field filters<a class="anchor" href="#combine-field-filters" aria-label="Link to Combine field filters">#</a></h2>
+<p>Open <strong>Filters</strong> on the toolbar. Selecting a session first supplies suggested values. You can also type a value to include a host or process currently hidden.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Steps and behavior</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Host</td>
+<td>Enter the exact host without a scheme or path. Choose <strong>Include</strong> or <strong>Exclude</strong>. Several includes allow any of those hosts. An exclusion wins.</td>
+</tr>
+<tr>
+<td>Process</td>
+<td>Choose <strong>Process</strong> and add an executable name such as <code>curl</code>. Names ignore case and a trailing <code>.exe</code>. Choose <strong>PID</strong> to narrow by one process ID or <strong>Unknown</strong> for unattributed sessions.</td>
+</tr>
+<tr>
+<td>Response status</td>
+<td>Toggle a group such as <strong>2xx</strong> or <strong>4xx</strong>, <strong>Pending</strong> for waiting requests, or <strong>Failed</strong> for errors. A failed transfer with a status can match both groups.</td>
+</tr>
+<tr>
+<td>Content type</td>
+<td>Enter <code>application/json</code> and choose <strong>Add</strong>. Comparison ignores case and parameters such as <code>charset=utf-8</code>.</td>
+</tr>
+</tbody></table></div>
+<p>Choices within a field use <strong>OR</strong>. Different fields use <strong>AND</strong>. For example, include <code>api.example.test</code>, add <code>application/json</code> and select <strong>4xx</strong>. Only <code>/books/99</code> remains from the sample. Add <strong>2xx</strong> and you also get the successful lookup and POST. <strong>Find</strong> steps within that filtered set.</p>
+<h2 id="pause-or-reset-filters">Pause or reset filters<a class="anchor" href="#pause-or-reset-filters" aria-label="Link to Pause or reset filters">#</a></h2>
+<p>Use <strong>Pause filters</strong> to see the rest of the capture while keeping the rules available. <strong>Resume filters</strong> restores them. Click the × on a condition to remove just that one, or <strong>Clear all</strong> to reset the set. These rules belong to the current capture. They can hide newly opened archives, paused sessions and replay results.</p>
+<p>Looking for text inside a payload? Use <a href="search.html">header and body search</a>.</p>
+</article>
+    <nav class="pager" aria-label="Continue reading"><a href="workspace.html" rel="prev"><small>← Previous</small>Sessions and layout</a><a href="search.html" rel="next"><small>Next →</small>Search headers and bodies</a></nav>
+  </main>
+  <aside><nav aria-label="On this page">
+    <h2>On this page</h2>
+    <a href="#compare-two-sessions">Compare two sessions</a><a href="#find-failures-and-isolate-a-host">Find failures and isolate a host</a><a href="#combine-field-filters">Combine field filters</a><a href="#pause-or-reset-filters">Pause or reset filters</a>
+  </nav>
+  <a class="download" download href="tori-sample.har"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Sample capture</a>
+  </aside>
+</div>
+<dialog id="finder" aria-label="Search documentation">
+  <div class="query"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><input autofocus autocomplete="off" type="search" aria-label="Search guides" placeholder="Search guides and examples">
+  <button aria-label="Close search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button></div>
+  <p role="status"></p><div id="results"></div>
+</dialog>
+</body>
+</html>

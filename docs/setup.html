@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install Tori · Tori Docs</title>
+  <meta name="description" content="Get the installer from Tori releases. Open the release notes and expand Assets. If there are no releases yet, you can explore the interactive sample in your browser. The guides follow the latest development build, so check your installed version if a control is missing.">
+  <link rel="icon" href="tori.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="search-index.js" defer></script>
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="top">
+  <button id="menu" aria-controls="chapters" aria-expanded="false" aria-label="Toggle navigation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html" aria-label="Tori homepage"><img src="tori.png" width="32" height="32" alt="">Tori <span>Docs</span></a>
+  <button id="search" aria-label="Search documentation" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><span>Search documentation</span><kbd>/</kbd></button>
+  <a class="sdk" href="sdk.html">Python SDK</a>
+  <button id="theme" aria-label="Toggle dark mode" title="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="chapters" aria-label="Chapters"><section><h2>Get started</h2><a href="index.html">Overview</a><a href="quick-start.html">Quick start</a><a href="setup.html" aria-current="page">Install Tori</a></section><section><h2>Capture</h2><a href="capture.html">Capture traffic</a><a href="process.html">Capture a process</a><a href="https.html">Inspect HTTPS</a><a href="workspace.html">Sessions and layout</a></section><section><h2>Inspect</h2><a href="filters.html">Filter and find sessions</a><a href="search.html">Search headers and bodies</a><a href="inspectors.html">Inspect messages</a><a href="diagnostics.html">Diagnose an exchange</a><a href="messages.html">WebSocket, SSE and gRPC</a><a href="schema-manager.html">Protobuf Schema Manager</a></section><section><h2>Work with traffic</h2><a href="breakpoints.html">Pause and edit live traffic</a><a href="autoresponder.html">AutoResponder</a><a href="network.html">Simulate a slow network</a><a href="rewrites.html">Rewrite live requests</a><a href="replay.html">Replay a request</a><a href="composer.html">Compose and edit requests</a></section><section><h2>Sessions</h2><a href="organize.html">Bookmarks and collections</a><a href="compare.html">Compare and generate code</a><a href="archives.html">Open and save sessions</a><a href="storage.html">Manage capture storage</a></section><section><h2>Python plugins</h2><a href="plugins.html">Use Python plugins</a><a href="first-plugin.html">Your first plugin</a><a href="protobuf.html">Decode protobuf</a><a href="binary.html">Decode binary formats</a><a href="actions.html">Columns and actions</a><a href="hooks.html">Live request and response hooks</a><a href="plugin-testing.html">Package and debug plugins</a><a href="sdk.html">Python SDK reference</a></section><section><h2>Reference</h2><a href="shortcuts.html">Keyboard shortcuts</a><a href="maintenance.html">Updates and maintenance</a><a href="troubleshooting.html">Troubleshooting</a></section></nav>
+  <main id="main" tabindex="-1">
+    <div class="group">Get started</div>
+    <article><h1 id="install-tori">Install Tori</h1>
+<p>Get the installer from <a href="https://github.com/TelaproluKeerthana/Tori/releases">Tori releases</a>. Open the release notes and expand <strong>Assets</strong>. If there are no releases yet, you can <a href="index.html#explore-a-sample-capture">explore the interactive sample</a> in your browser. The guides follow the latest development build, so check your installed version if a control is missing.</p>
+<h2 id="windows">Windows<a class="anchor" href="#windows" aria-label="Link to Windows">#</a></h2>
+<ol>
+<li>On Windows x64 choose the file ending in <code>-setup.exe</code>. For a managed installation, use the MSI if your administrator recommends it. Install only one format.</li>
+<li>Run <strong>Tori Setup</strong> and follow the prompts. The EXE installs for the current user. Setup may download WebView2 if your computer needs it.</li>
+<li>Launch <strong>Tori</strong> from Start. The app includes the capture engine and Python plugin runtime.</li>
+</ol>
+<h2 id="macos">macOS<a class="anchor" href="#macos" aria-label="Link to macOS">#</a></h2>
+<ol>
+<li>In <strong>About This Mac</strong>, look for an Apple chip or Intel processor. Choose the matching Apple silicon (arm64) or Intel (x86_64) DMG. The bundle requires macOS 14 or later. Check the release notes for tested versions.</li>
+<li>Open the disk image, drag Tori to <strong>Applications</strong> and eject the image. Open Tori from Applications. If macOS blocks the application, check the release and publisher details before proceeding.</li>
+</ol>
+<h2 id="verify-startup">Verify startup<a class="anchor" href="#verify-startup" aria-label="Link to Verify startup">#</a></h2>
+<p>Look for <strong>Listening on</strong> and a proxy address, normally <code>127.0.0.1:8888</code>, in the bottom bar. Hover over toolbar icons to see their names. Open the <a href="quick-start.html#open-the-sample">sample capture</a> before changing any system settings.</p>
+<p>If the engine fails, read the message at the bottom. Keep the app and its bundled engine together. For a port conflict, choose another listening port and click <strong>Restart</strong> in the status bar. More cases are in <a href="troubleshooting.html">Troubleshooting</a>.</p>
+<h2 id="change-the-listening-port">Change the listening port<a class="anchor" href="#change-the-listening-port" aria-label="Link to Change the listening port">#</a></h2>
+<p>Open <strong>Settings → Listening port</strong>, enter an available port from 1 to 65535 and click <strong>Save</strong>. To return to 8888, click <strong>Use default (8888)</strong> and <strong>Save</strong>.</p>
+<p>Tori keeps listening on the current port until the next launch. Save any sessions you need, quit Tori and reopen it. Check <strong>Listening on</strong> in the status bar, then update any manually configured clients. If you use <strong>System proxy</strong>, turn it on again after restarting.</p>
+<h2 id="before-quitting">Before quitting<a class="anchor" href="#before-quitting" aria-label="Link to Before quitting">#</a></h2>
+<p>Save any <a href="archives.html">sessions you want to keep</a> and restore your client’s proxy settings. Each launch starts a new capture. For upgrades, recovery or removal see <a href="maintenance.html">Updates and maintenance</a>.</p>
+</article>
+    <nav class="pager" aria-label="Continue reading"><a href="quick-start.html" rel="prev"><small>← Previous</small>Quick start</a><a href="capture.html" rel="next"><small>Next →</small>Capture traffic</a></nav>
+  </main>
+  <aside><nav aria-label="On this page">
+    <h2>On this page</h2>
+    <a href="#windows">Windows</a><a href="#macos">macOS</a><a href="#verify-startup">Verify startup</a><a href="#change-the-listening-port">Change the listening port</a><a href="#before-quitting">Before quitting</a>
+  </nav>
+  <a class="download" download href="tori-sample.har"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Sample capture</a>
+  </aside>
+</div>
+<dialog id="finder" aria-label="Search documentation">
+  <div class="query"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><input autofocus autocomplete="off" type="search" aria-label="Search guides" placeholder="Search guides and examples">
+  <button aria-label="Close search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button></div>
+  <p role="status"></p><div id="results"></div>
+</dialog>
+</body>
+</html>

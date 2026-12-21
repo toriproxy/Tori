@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tori user guide · Tori Docs</title>
+  <meta name="description" content="Tori lets you capture HTTP and HTTPS traffic on Windows and macOS. Inspect a response, repeat a request with one change, or write a Python plugin for your own data format.">
+  <link rel="icon" href="tori.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="search-index.js" defer></script>
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="top">
+  <button id="menu" aria-controls="chapters" aria-expanded="false" aria-label="Toggle navigation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html" aria-label="Tori homepage"><img src="tori.png" width="32" height="32" alt="">Tori <span>Docs</span></a>
+  <button id="search" aria-label="Search documentation" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><span>Search documentation</span><kbd>/</kbd></button>
+  <a class="sdk" href="sdk.html">Python SDK</a>
+  <button id="theme" aria-label="Toggle dark mode" title="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="chapters" aria-label="Chapters"><section><h2>Get started</h2><a href="index.html" aria-current="page">Overview</a><a href="quick-start.html">Quick start</a><a href="setup.html">Install Tori</a></section><section><h2>Capture</h2><a href="capture.html">Capture traffic</a><a href="process.html">Capture a process</a><a href="https.html">Inspect HTTPS</a><a href="workspace.html">Sessions and layout</a></section><section><h2>Inspect</h2><a href="filters.html">Filter and find sessions</a><a href="search.html">Search headers and bodies</a><a href="inspectors.html">Inspect messages</a><a href="diagnostics.html">Diagnose an exchange</a><a href="messages.html">WebSocket, SSE and gRPC</a><a href="schema-manager.html">Protobuf Schema Manager</a></section><section><h2>Work with traffic</h2><a href="breakpoints.html">Pause and edit live traffic</a><a href="autoresponder.html">AutoResponder</a><a href="network.html">Simulate a slow network</a><a href="rewrites.html">Rewrite live requests</a><a href="replay.html">Replay a request</a><a href="composer.html">Compose and edit requests</a></section><section><h2>Sessions</h2><a href="organize.html">Bookmarks and collections</a><a href="compare.html">Compare and generate code</a><a href="archives.html">Open and save sessions</a><a href="storage.html">Manage capture storage</a></section><section><h2>Python plugins</h2><a href="plugins.html">Use Python plugins</a><a href="first-plugin.html">Your first plugin</a><a href="protobuf.html">Decode protobuf</a><a href="binary.html">Decode binary formats</a><a href="actions.html">Columns and actions</a><a href="hooks.html">Live request and response hooks</a><a href="plugin-testing.html">Package and debug plugins</a><a href="sdk.html">Python SDK reference</a></section><section><h2>Reference</h2><a href="shortcuts.html">Keyboard shortcuts</a><a href="maintenance.html">Updates and maintenance</a><a href="troubleshooting.html">Troubleshooting</a></section></nav>
+  <main id="main" tabindex="-1">
+    <div class="group">Get started</div>
+    <article><h1 id="tori-user-guide">Tori user guide</h1>
+<p>Tori lets you capture HTTP and HTTPS traffic on Windows and macOS. Inspect a response, repeat a request with one change, or write a Python plugin for your own data format.</p>
+<p class="start"><a href="quick-start.html">Quick start <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="first-plugin.html">Build your first plugin</a></p>
+<h2 id="explore-a-sample-capture">Explore a sample capture<a class="anchor" href="#explore-a-sample-capture" aria-label="Link to Explore a sample capture">#</a></h2>
+<p>The first three requests in the <a download href="tori-sample.har">sample archive</a> show a successful lookup, a saved list and a missing book. Compare the status and response for each one.</p>
+<section class="sample" aria-label="Interactive sample">
+    <div class="sample-bar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg> api.example.test <span>Sample traffic</span></div>
+    <div class="sample-grid"><div class="requests">
+      <div class="fields"><span>Result</span><span>Method</span><span>URL</span></div>
+      <button type="button" aria-pressed="true" aria-controls="reply-0">
+        <span class="status s200">200</span><b>GET</b><code>/books</code></button><button type="button" aria-pressed="false" aria-controls="reply-1">
+        <span class="status s201">201</span><b>POST</b><code>/lists</code></button><button type="button" aria-pressed="false" aria-controls="reply-2">
+        <span class="status s404">404</span><b>GET</b><code>/books/99</code></button>
+    </div><div class="responses" aria-live="polite">
+      <div class="fields">Response <span>JSON</span></div>
+      <pre id="reply-0"><code><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;books&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">7</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Night Train&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">8</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;City Atlas&quot;</span> <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;count&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2</span>
+<span class="hljs-punctuation">}</span></code></pre><pre id="reply-1" hidden><code><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;list&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;weekend&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;saved&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2</span>
+<span class="hljs-punctuation">}</span></code></pre><pre id="reply-2" hidden><code><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Book not found&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">99</span>
+<span class="hljs-punctuation">}</span></code></pre>
+    </div></div>
+  </section>
+
+<h2 id="what-do-you-want-to-do">What do you want to do?<a class="anchor" href="#what-do-you-want-to-do" aria-label="Link to What do you want to do?">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Where to start</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>See traffic from one client or several apps</td>
+<td><a href="capture.html">Capture traffic</a> and <a href="https.html">inspect HTTPS</a></td>
+</tr>
+<tr>
+<td>Record one app or domain</td>
+<td><a href="process.html">Capture a process</a> or <a href="capture.html#record-specific-hosts">record specific hosts</a></td>
+</tr>
+<tr>
+<td>Follow a live connection</td>
+<td><a href="messages.html">Inspect WebSocket, SSE and gRPC messages</a></td>
+</tr>
+<tr>
+<td>Customize columns, themes and panes</td>
+<td><a href="workspace.html">Sessions and layout</a></td>
+</tr>
+<tr>
+<td>Find a failing API call</td>
+<td><a href="filters.html">Filter the session grid</a>, then <a href="search.html">search headers and bodies</a></td>
+</tr>
+<tr>
+<td>Read a payload or explain a slow response</td>
+<td><a href="inspectors.html">Choose an inspector</a> or <a href="diagnostics.html">read the timings</a></td>
+</tr>
+<tr>
+<td>Test how a client handles an error</td>
+<td><a href="breakpoints.html">Pause and edit a response</a></td>
+</tr>
+<tr>
+<td>Return a mock or redirect</td>
+<td><a href="autoresponder.html">Set up AutoResponder</a></td>
+</tr>
+<tr>
+<td>Reproduce a timeout or test different inputs</td>
+<td><a href="network.html">Simulate a slow network</a> or <a href="rewrites.html">rewrite live requests</a></td>
+</tr>
+<tr>
+<td>Keep track of related calls</td>
+<td><a href="organize.html">Mark, bookmark and organize sessions</a></td>
+</tr>
+<tr>
+<td>Investigate a regression</td>
+<td><a href="compare.html">Compare two sessions or generate client code</a></td>
+</tr>
+<tr>
+<td>Repeat a request with different data</td>
+<td><a href="replay.html">Replay a session</a> or <a href="composer.html">use Composer</a></td>
+</tr>
+<tr>
+<td>Give a teammate a reproducible example</td>
+<td><a href="archives.html#save-a-subset">Save selected sessions</a></td>
+</tr>
+<tr>
+<td>Keep large responses available</td>
+<td><a href="storage.html">Manage capture storage</a></td>
+</tr>
+<tr>
+<td>Decode a custom format</td>
+<td><a href="first-plugin.html">Write an inspector</a> or <a href="schema-manager.html">map a protobuf schema</a></td>
+</tr>
+<tr>
+<td>Extend the session grid or change traffic</td>
+<td><a href="plugins.html">Explore plugins</a> and the <a href="sdk.html">Python SDK</a></td>
+</tr>
+<tr>
+<td>Find a command or resolve a problem</td>
+<td><a href="shortcuts.html">Keyboard shortcuts</a> and <a href="troubleshooting.html">troubleshooting</a></td>
+</tr>
+</tbody></table></div>
+<p>This guide follows the current development build. Check <a href="setup.html">installation instructions</a> and <a href="maintenance.html">updates and maintenance</a> for your version.</p>
+</article>
+    <nav class="pager" aria-label="Continue reading"><a href="quick-start.html" rel="next"><small>Next →</small>Quick start</a></nav>
+  </main>
+  <aside><nav aria-label="On this page">
+    <h2>On this page</h2>
+    <a href="#explore-a-sample-capture">Explore a sample capture</a><a href="#what-do-you-want-to-do">What do you want to do?</a>
+  </nav>
+  <a class="download" download href="tori-sample.har"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Sample capture</a>
+  </aside>
+</div>
+<dialog id="finder" aria-label="Search documentation">
+  <div class="query"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><input autofocus autocomplete="off" type="search" aria-label="Search guides" placeholder="Search guides and examples">
+  <button aria-label="Close search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button></div>
+  <p role="status"></p><div id="results"></div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,4 @@
+name = "Greeting decoder"
+version = "1.0"
+description = "Read the sample greeting using a local schema."
+author = "Example team"

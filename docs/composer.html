@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compose and edit requests · Tori Docs</title>
+  <meta name="description" content="Use Composer to build a request from scratch. It starts with an empty GET and no captured headers. Execute sends a real request even when the system proxy is off. If Record hosts excludes the destination, a successful send can leave no row.">
+  <link rel="icon" href="tori.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="search-index.js" defer></script>
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="top">
+  <button id="menu" aria-controls="chapters" aria-expanded="false" aria-label="Toggle navigation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html" aria-label="Tori homepage"><img src="tori.png" width="32" height="32" alt="">Tori <span>Docs</span></a>
+  <button id="search" aria-label="Search documentation" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><span>Search documentation</span><kbd>/</kbd></button>
+  <a class="sdk" href="sdk.html">Python SDK</a>
+  <button id="theme" aria-label="Toggle dark mode" title="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="chapters" aria-label="Chapters"><section><h2>Get started</h2><a href="index.html">Overview</a><a href="quick-start.html">Quick start</a><a href="setup.html">Install Tori</a></section><section><h2>Capture</h2><a href="capture.html">Capture traffic</a><a href="process.html">Capture a process</a><a href="https.html">Inspect HTTPS</a><a href="workspace.html">Sessions and layout</a></section><section><h2>Inspect</h2><a href="filters.html">Filter and find sessions</a><a href="search.html">Search headers and bodies</a><a href="inspectors.html">Inspect messages</a><a href="diagnostics.html">Diagnose an exchange</a><a href="messages.html">WebSocket, SSE and gRPC</a><a href="schema-manager.html">Protobuf Schema Manager</a></section><section><h2>Work with traffic</h2><a href="breakpoints.html">Pause and edit live traffic</a><a href="autoresponder.html">AutoResponder</a><a href="network.html">Simulate a slow network</a><a href="rewrites.html">Rewrite live requests</a><a href="replay.html">Replay a request</a><a href="composer.html" aria-current="page">Compose and edit requests</a></section><section><h2>Sessions</h2><a href="organize.html">Bookmarks and collections</a><a href="compare.html">Compare and generate code</a><a href="archives.html">Open and save sessions</a><a href="storage.html">Manage capture storage</a></section><section><h2>Python plugins</h2><a href="plugins.html">Use Python plugins</a><a href="first-plugin.html">Your first plugin</a><a href="protobuf.html">Decode protobuf</a><a href="binary.html">Decode binary formats</a><a href="actions.html">Columns and actions</a><a href="hooks.html">Live request and response hooks</a><a href="plugin-testing.html">Package and debug plugins</a><a href="sdk.html">Python SDK reference</a></section><section><h2>Reference</h2><a href="shortcuts.html">Keyboard shortcuts</a><a href="maintenance.html">Updates and maintenance</a><a href="troubleshooting.html">Troubleshooting</a></section></nav>
+  <main id="main" tabindex="-1">
+    <div class="group">Work with traffic</div>
+    <article><h1 id="compose-and-edit-requests">Compose and edit requests</h1>
+<p>Use <strong>Composer</strong> to build a request from scratch. It starts with an empty GET and no captured headers. <strong>Execute</strong> sends a real request even when the system proxy is off. If <a href="capture.html#record-specific-hosts">Record hosts</a> excludes the destination, a successful send can leave no row.</p>
+<h2 id="send-a-new-get">Send a new GET<a class="anchor" href="#send-a-new-get" aria-label="Link to Send a new GET">#</a></h2>
+<ol>
+<li>Start the <a href="capture.html#capture-one-client">local sample server</a>. Select <strong>Composer</strong> on the toolbar.</li>
+<li>Keep <strong>Method</strong> set to <code>GET</code>. Paste <code>http://127.0.0.1:8090/demo?format=text</code> into <strong>URL</strong>.</li>
+<li>Enter <code>Accept: text/plain</code> in <strong>Headers</strong> and leave the body empty.</li>
+<li>Choose <strong>Execute</strong>, verify the destination in Tori’s native confirmation and approve it. Use the <strong>Sent #</strong> notice to find the result.</li>
+<li>In <strong>Request → Headers</strong>, verify <code>Accept</code>. In <strong>Response → TextView</strong>, look for <code>Hello from Tori</code>.</li>
+</ol>
+<p>For an API that accepts JSON, use its documented method and test URL. Add <code>Content-Type: application/json</code> and enter JSON in the body. The sample server only implements GET.</p>
+<h2 id="edit-a-form-with-repeated-keys">Edit a form with repeated keys<a class="anchor" href="#edit-a-form-with-repeated-keys" aria-label="Link to Edit a form with repeated keys">#</a></h2>
+<p>You can practice without sending a request. Open <a href="quick-start.html">the sample archive</a>, right-click <code>POST /lists</code> and choose <strong>Edit &amp; Replay</strong>.</p>
+<ol>
+<li>In <strong>Key / Value</strong>, find <code>name</code> and the two <code>book</code> rows. Uncheck <strong>Send</strong> beside <code>book=7</code>.</li>
+<li>Choose <strong>Add field</strong>. Enter <code>note</code> and the decoded value <code>take two</code>. Use the × to remove a row permanently from the draft.</li>
+<li>Switch to <strong>Raw</strong>. You should see the enabled fields, with the space encoded and only <code>book=8</code> remaining. Editing Raw rebuilds the table and drops unchecked rows.</li>
+<li>Choose <strong>Cancel</strong>. The sample destination is for offline practice.</li>
+</ol>
+<p>New requests open in <strong>Key / Value</strong> with one blank row. Entering the first key or value adds <code>Content-Type: application/x-www-form-urlencoded</code> if no content type was supplied. Leaving the row blank sends no form data. Choose <strong>Raw</strong> for plain text or JSON.</p>
+<p>The same table is available when <a href="breakpoints.html">editing a paused request</a>. Malformed fields, non-UTF-8 forms and forms with more than 256 fields stay in Raw.</p>
+<h2 id="editor-rules">Editor rules<a class="anchor" href="#editor-rules" aria-label="Link to Editor rules">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What the editor accepts</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Method</td>
+<td>An HTTP method up to 64 bytes, excluding CONNECT and TRACE. An existing request cannot switch to or from HEAD.</td>
+</tr>
+<tr>
+<td>URL</td>
+<td>An absolute HTTP or HTTPS URL up to 8,192 bytes. Percent-encode spaces and non-ASCII characters. Omit fragments and embedded credentials.</td>
+</tr>
+<tr>
+<td>Headers</td>
+<td>One <code>Name: value</code> per line, up to 32 KiB total. Leave Host, length, connection, content encoding and proxy authorization to Tori.</td>
+</tr>
+<tr>
+<td>Body</td>
+<td>UTF-8 text up to 128 KiB. A non-editable body stays unchanged. Replacing a body with trailers is unsupported.</td>
+</tr>
+<tr>
+<td>Response reason</td>
+<td>A single line up to 512 bytes in the paused response editor.</td>
+</tr>
+</tbody></table></div>
+<p>Tori measures UTF-8 bytes. When you change the body it sends uncompressed UTF-8, recalculates length and removes obsolete encoding and integrity fields. Keep an explicit charset consistent with UTF-8. Check signatures and authorization before sending a revised request.</p>
+</article>
+    <nav class="pager" aria-label="Continue reading"><a href="replay.html" rel="prev"><small>← Previous</small>Replay a request</a><a href="organize.html" rel="next"><small>Next →</small>Bookmarks and collections</a></nav>
+  </main>
+  <aside><nav aria-label="On this page">
+    <h2>On this page</h2>
+    <a href="#send-a-new-get">Send a new GET</a><a href="#edit-a-form-with-repeated-keys">Edit a form with repeated keys</a><a href="#editor-rules">Editor rules</a>
+  </nav>
+  <a class="download" download href="tori-sample.har"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Sample capture</a>
+  </aside>
+</div>
+<dialog id="finder" aria-label="Search documentation">
+  <div class="query"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><input autofocus autocomplete="off" type="search" aria-label="Search guides" placeholder="Search guides and examples">
+  <button aria-label="Close search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button></div>
+  <p role="status"></p><div id="results"></div>
+</dialog>
+</body>
+</html>

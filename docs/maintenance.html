@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Updates and maintenance · Tori Docs</title>
+  <meta name="description" content="Open Settings → Updates and maintenance to check the installed version, see update availability or review trusted certificates before uninstalling.">
+  <link rel="icon" href="tori.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="search-index.js" defer></script>
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="top">
+  <button id="menu" aria-controls="chapters" aria-expanded="false" aria-label="Toggle navigation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html" aria-label="Tori homepage"><img src="tori.png" width="32" height="32" alt="">Tori <span>Docs</span></a>
+  <button id="search" aria-label="Search documentation" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><span>Search documentation</span><kbd>/</kbd></button>
+  <a class="sdk" href="sdk.html">Python SDK</a>
+  <button id="theme" aria-label="Toggle dark mode" title="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="chapters" aria-label="Chapters"><section><h2>Get started</h2><a href="index.html">Overview</a><a href="quick-start.html">Quick start</a><a href="setup.html">Install Tori</a></section><section><h2>Capture</h2><a href="capture.html">Capture traffic</a><a href="process.html">Capture a process</a><a href="https.html">Inspect HTTPS</a><a href="workspace.html">Sessions and layout</a></section><section><h2>Inspect</h2><a href="filters.html">Filter and find sessions</a><a href="search.html">Search headers and bodies</a><a href="inspectors.html">Inspect messages</a><a href="diagnostics.html">Diagnose an exchange</a><a href="messages.html">WebSocket, SSE and gRPC</a><a href="schema-manager.html">Protobuf Schema Manager</a></section><section><h2>Work with traffic</h2><a href="breakpoints.html">Pause and edit live traffic</a><a href="autoresponder.html">AutoResponder</a><a href="network.html">Simulate a slow network</a><a href="rewrites.html">Rewrite live requests</a><a href="replay.html">Replay a request</a><a href="composer.html">Compose and edit requests</a></section><section><h2>Sessions</h2><a href="organize.html">Bookmarks and collections</a><a href="compare.html">Compare and generate code</a><a href="archives.html">Open and save sessions</a><a href="storage.html">Manage capture storage</a></section><section><h2>Python plugins</h2><a href="plugins.html">Use Python plugins</a><a href="first-plugin.html">Your first plugin</a><a href="protobuf.html">Decode protobuf</a><a href="binary.html">Decode binary formats</a><a href="actions.html">Columns and actions</a><a href="hooks.html">Live request and response hooks</a><a href="plugin-testing.html">Package and debug plugins</a><a href="sdk.html">Python SDK reference</a></section><section><h2>Reference</h2><a href="shortcuts.html">Keyboard shortcuts</a><a href="maintenance.html" aria-current="page">Updates and maintenance</a><a href="troubleshooting.html">Troubleshooting</a></section></nav>
+  <main id="main" tabindex="-1">
+    <div class="group">Reference</div>
+    <article><h1 id="updates-and-maintenance">Updates and maintenance</h1>
+<p>Open <strong>Settings → Updates and maintenance</strong> to check the installed version, see update availability or review trusted certificates before uninstalling.</p>
+<h2 id="check-for-an-update">Check for an update<a class="anchor" href="#check-for-an-update" aria-label="Link to Check for an update">#</a></h2>
+<p>Builds with an update channel can check on startup and every 24 hours. A marker on the Settings gear indicates an available update. Clear <strong>Check on startup and every 24 hours</strong> to disable automatic checks. <strong>Check now</strong> still works. If Tori reports that a preference applies only to this run, check it again after restarting.</p>
+<p>If your build has no configured channel, Tori makes no automatic update requests. Check <a href="https://github.com/TelaproluKeerthana/Tori/releases">Tori releases</a> manually. Choose the <a href="setup.html">same platform and installer type</a> and read the release notes.</p>
+<h2 id="install-a-new-version">Install a new version<a class="anchor" href="#install-a-new-version" aria-label="Link to Install a new version">#</a></h2>
+<ol>
+<li><a href="archives.html">Save sessions</a> you need later. Include annotations explicitly when saving a <code>.flows</code> file. Finish paused work and stop test clients.</li>
+<li>For a configured channel, choose <strong>Install</strong> beside the offered version. Tori checks the downloaded package and its signed version before asking for approval. Cancel the native confirmation to keep your current session running.</li>
+<li>Confirm when ready to stop capture. Tori restores its managed proxy settings and shuts down the engine for installation. For a manual installer, turn off capture and the system proxy, quit Tori and run the downloaded installer yourself.</li>
+<li>Launch Tori and check the new version and listening address. Reopen saved sessions as needed. Check preferences and active tools before enabling routing again.</li>
+</ol>
+<p>If verification fails, keep the current installation and check the release details. If the installer fails to start after capture stops, quit and reopen Tori. Check the installed version before retrying.</p>
+<h2 id="recover-after-an-unexpected-exit">Recover after an unexpected exit<a class="anchor" href="#recover-after-an-unexpected-exit" aria-label="Link to Recover after an unexpected exit">#</a></h2>
+<p>A crash can leave the system proxy pointing at a closed port until the next launch. Reopen Tori promptly, read the recovery notice and verify your original network settings. See <a href="troubleshooting.html#restore-network-access">Restore network access</a> if recovery fails. Unsaved capture history is temporary.</p>
+<h2 id="remove-tori">Remove Tori<a class="anchor" href="#remove-tori" aria-label="Link to Remove Tori">#</a></h2>
+<ol>
+<li>Save the data you need. Stop process capture, turn off <strong>System proxy</strong>, and restore any manually configured clients. Verify normal connectivity.</li>
+<li>Open <strong>Settings → Updates and maintenance → Review certificates…</strong>. If you installed trust, <a href="https.html#remove-trust">check the fingerprints and remove the intended certificates</a>. Check trust in any separately configured test clients too. Cancelling leaves trust unchanged.</li>
+<li>Quit Tori. On Windows, remove Tori through <strong>Installed apps</strong> or your organization’s installer. On macOS, move Tori out of Applications to the Trash. Each user should review their own certificate settings.</li>
+<li>Review any exported captures, downloaded examples and plugin folders you kept separately. Uninstalling the application does not clean up those copies for you.</li>
+</ol>
+</article>
+    <nav class="pager" aria-label="Continue reading"><a href="shortcuts.html" rel="prev"><small>← Previous</small>Keyboard shortcuts</a><a href="troubleshooting.html" rel="next"><small>Next →</small>Troubleshooting</a></nav>
+  </main>
+  <aside><nav aria-label="On this page">
+    <h2>On this page</h2>
+    <a href="#check-for-an-update">Check for an update</a><a href="#install-a-new-version">Install a new version</a><a href="#recover-after-an-unexpected-exit">Recover after an unexpected exit</a><a href="#remove-tori">Remove Tori</a>
+  </nav>
+  <a class="download" download href="tori-sample.har"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Sample capture</a>
+  </aside>
+</div>
+<dialog id="finder" aria-label="Search documentation">
+  <div class="query"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><input autofocus autocomplete="off" type="search" aria-label="Search guides" placeholder="Search guides and examples">
+  <button aria-label="Close search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button></div>
+  <p role="status"></p><div id="results"></div>
+</dialog>
+</body>
+</html>

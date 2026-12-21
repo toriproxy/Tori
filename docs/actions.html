@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Columns and actions · Tori Docs</title>
+  <meta name="description" content="A column computes one value for each visible session. An action works on a group you select explicitly. These tools also work on reopened captures, so you can develop them with the sample HAR.">
+  <link rel="icon" href="tori.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="search-index.js" defer></script>
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="top">
+  <button id="menu" aria-controls="chapters" aria-expanded="false" aria-label="Toggle navigation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html" aria-label="Tori homepage"><img src="tori.png" width="32" height="32" alt="">Tori <span>Docs</span></a>
+  <button id="search" aria-label="Search documentation" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><span>Search documentation</span><kbd>/</kbd></button>
+  <a class="sdk" href="sdk.html">Python SDK</a>
+  <button id="theme" aria-label="Toggle dark mode" title="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="chapters" aria-label="Chapters"><section><h2>Get started</h2><a href="index.html">Overview</a><a href="quick-start.html">Quick start</a><a href="setup.html">Install Tori</a></section><section><h2>Capture</h2><a href="capture.html">Capture traffic</a><a href="process.html">Capture a process</a><a href="https.html">Inspect HTTPS</a><a href="workspace.html">Sessions and layout</a></section><section><h2>Inspect</h2><a href="filters.html">Filter and find sessions</a><a href="search.html">Search headers and bodies</a><a href="inspectors.html">Inspect messages</a><a href="diagnostics.html">Diagnose an exchange</a><a href="messages.html">WebSocket, SSE and gRPC</a><a href="schema-manager.html">Protobuf Schema Manager</a></section><section><h2>Work with traffic</h2><a href="breakpoints.html">Pause and edit live traffic</a><a href="autoresponder.html">AutoResponder</a><a href="network.html">Simulate a slow network</a><a href="rewrites.html">Rewrite live requests</a><a href="replay.html">Replay a request</a><a href="composer.html">Compose and edit requests</a></section><section><h2>Sessions</h2><a href="organize.html">Bookmarks and collections</a><a href="compare.html">Compare and generate code</a><a href="archives.html">Open and save sessions</a><a href="storage.html">Manage capture storage</a></section><section><h2>Python plugins</h2><a href="plugins.html">Use Python plugins</a><a href="first-plugin.html">Your first plugin</a><a href="protobuf.html">Decode protobuf</a><a href="binary.html">Decode binary formats</a><a href="actions.html" aria-current="page">Columns and actions</a><a href="hooks.html">Live request and response hooks</a><a href="plugin-testing.html">Package and debug plugins</a><a href="sdk.html">Python SDK reference</a></section><section><h2>Reference</h2><a href="shortcuts.html">Keyboard shortcuts</a><a href="maintenance.html">Updates and maintenance</a><a href="troubleshooting.html">Troubleshooting</a></section></nav>
+  <main id="main" tabindex="-1">
+    <div class="group">Python plugins</div>
+    <article><h1 id="columns-and-actions">Columns and actions</h1>
+<p>A column computes one value for each visible session. An action works on a group you select explicitly. These tools also work on reopened captures, so you can develop them with the <a download href="tori-sample.har">sample HAR</a>.</p>
+<h2 id="add-a-column">Add a column<a class="anchor" href="#add-a-column" aria-label="Link to Add a column">#</a></h2>
+<p>Save this as <code>format_column.py</code> in your <a href="plugins.html#install-a-file-or-folder">plugins folder</a>. Review and enable it, then scroll right past the <strong>Time</strong> column.</p>
+<div class="snippet"><div class="code-bar"><span>format_column.py</span><a href="examples/format_column.py" download><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Download</a>
+      <button class="copy" type="button" aria-live="polite">Copy</button></div>
+      <pre tabindex="0"><code><span class="hljs-keyword">from</span> tori <span class="hljs-keyword">import</span> column
+
+
+<span class="hljs-meta">@column(<span class="hljs-params"><span class="hljs-string">&quot;Format&quot;</span></span>)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">format_column</span>(<span class="hljs-params">flow</span>):
+    values = flow.request.query.getall(<span class="hljs-string">&quot;format&quot;</span>, [])
+    <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;, &quot;</span>.join(values)</code></pre></div><p>The successful book request should show <code>json</code>, the greeting <code>pbf</code> and the others an empty cell. A blank value can be correct. To distinguish missing data while debugging, change the return line to <code>return &quot;, &quot;.join(values) or &quot;—&quot;</code> and save.</p>
+<p>The grid asks for values in batches around the visible area. Keep callbacks fast, return a string or number and avoid reading bodies or doing network I/O. Tori can call the same function more than once per session.</p>
+<h2 id="summarize-selected-responses">Summarize selected responses<a class="anchor" href="#summarize-selected-responses" aria-label="Link to Summarize selected responses">#</a></h2>
+<p>Save and enable <code>summary.py</code>. This action groups the selection by response status without copying payloads into the result.</p>
+<div class="snippet"><div class="code-bar"><span>summary.py</span><a href="examples/summary.py" download><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Download</a>
+      <button class="copy" type="button" aria-live="polite">Copy</button></div>
+      <pre tabindex="0"><code><span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> Counter
+
+<span class="hljs-keyword">from</span> tori <span class="hljs-keyword">import</span> action, views
+
+
+<span class="hljs-meta">@action(<span class="hljs-params"><span class="hljs-string">&quot;Count responses&quot;</span></span>)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">count_responses</span>(<span class="hljs-params">flows</span>):
+    statuses = Counter(
+        <span class="hljs-built_in">str</span>(flow.response.status) <span class="hljs-keyword">if</span> flow.response <span class="hljs-keyword">else</span> <span class="hljs-string">&quot;No response&quot;</span>
+        <span class="hljs-keyword">for</span> flow <span class="hljs-keyword">in</span> flows
+    )
+    <span class="hljs-keyword">return</span> views.table([<span class="hljs-string">&quot;Status&quot;</span>, <span class="hljs-string">&quot;Sessions&quot;</span>], <span class="hljs-built_in">sorted</span>(statuses.items()))</code></pre></div><ol>
+<li>Clear filters. Click the successful <code>/books</code> row and <strong>Shift-click</strong> <code>/books/99</code> to select the first three sample rows.</li>
+<li>Right-click inside the selection. Check <strong>Plugins</strong> shows three selected, then choose <strong>Count responses</strong>.</li>
+<li>The table should contain <code>200</code>, <code>201</code> and <code>404</code>, each with a count of one. Close the dialog with <strong>Cancel</strong>.</li>
+</ol>
+<h2 id="export-a-small-report">Export a small report<a class="anchor" href="#export-a-small-report" aria-label="Link to Export a small report">#</a></h2>
+<p>Save and enable <code>report.py</code>. This action exports only the methods and status codes. The caller chooses the destination. A plugin never needs a hard-coded output path for this workflow.</p>
+<div class="snippet"><div class="code-bar"><span>report.py</span><a href="examples/report.py" download><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Download</a>
+      <button class="copy" type="button" aria-live="polite">Copy</button></div>
+      <pre tabindex="0"><code><span class="hljs-keyword">from</span> tori <span class="hljs-keyword">import</span> action, views
+
+
+<span class="hljs-meta">@action(<span class="hljs-params"><span class="hljs-string">&quot;Export status report&quot;</span></span>)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">export_report</span>(<span class="hljs-params">flows</span>):
+    lines = [<span class="hljs-string">&quot;method\tstatus&quot;</span>]
+    <span class="hljs-keyword">for</span> flow <span class="hljs-keyword">in</span> flows:
+        status = <span class="hljs-built_in">str</span>(flow.response.status) <span class="hljs-keyword">if</span> flow.response <span class="hljs-keyword">else</span> <span class="hljs-string">&quot;missing&quot;</span>
+        lines.append(<span class="hljs-string">f&quot;<span class="hljs-subst">{flow.request.method}</span>\t<span class="hljs-subst">{status}</span>&quot;</span>)
+    <span class="hljs-keyword">return</span> views.file(<span class="hljs-string">&quot;status.txt&quot;</span>, (<span class="hljs-string">&quot;\n&quot;</span>.join(lines) + <span class="hljs-string">&quot;\n&quot;</span>).encode(<span class="hljs-string">&quot;utf-8&quot;</span>))</code></pre></div><p>Select the same three rows and choose <strong>Export status report → Save as…</strong>. Enter <code>status.txt</code> in the file picker if it offers <code>export.bin</code>. Open the saved file in a text editor. Expect a header followed by GET 200, POST 201 and GET 404, separated by tabs. The order follows the grid even when you click rows in another order.</p>
+<p>Only selected visible rows are included. If the selection changes or the action fails, reopen the dialog and try fewer finished sessions. Check the <a href="sdk.html#limits">input and result limits</a> and the plugin’s <strong>Log</strong>. Review exported data before sharing.</p>
+</article>
+    <nav class="pager" aria-label="Continue reading"><a href="binary.html" rel="prev"><small>← Previous</small>Decode binary formats</a><a href="hooks.html" rel="next"><small>Next →</small>Live request and response hooks</a></nav>
+  </main>
+  <aside><nav aria-label="On this page">
+    <h2>On this page</h2>
+    <a href="#add-a-column">Add a column</a><a href="#summarize-selected-responses">Summarize selected responses</a><a href="#export-a-small-report">Export a small report</a>
+  </nav>
+  <a class="download" download href="tori-sample.har"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Sample capture</a>
+  </aside>
+</div>
+<dialog id="finder" aria-label="Search documentation">
+  <div class="query"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><input autofocus autocomplete="off" type="search" aria-label="Search guides" placeholder="Search guides and examples">
+  <button aria-label="Close search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button></div>
+  <p role="status"></p><div id="results"></div>
+</dialog>
+</body>
+</html>

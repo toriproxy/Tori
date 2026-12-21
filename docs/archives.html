@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open and save sessions · Tori Docs</title>
+  <meta name="description" content="A session file lets you revisit a capture after closing Tori. Use it to share a small set of HTTP exchanges or test a plugin on the same data each time.">
+  <link rel="icon" href="tori.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="search-index.js" defer></script>
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="top">
+  <button id="menu" aria-controls="chapters" aria-expanded="false" aria-label="Toggle navigation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html" aria-label="Tori homepage"><img src="tori.png" width="32" height="32" alt="">Tori <span>Docs</span></a>
+  <button id="search" aria-label="Search documentation" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><span>Search documentation</span><kbd>/</kbd></button>
+  <a class="sdk" href="sdk.html">Python SDK</a>
+  <button id="theme" aria-label="Toggle dark mode" title="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="chapters" aria-label="Chapters"><section><h2>Get started</h2><a href="index.html">Overview</a><a href="quick-start.html">Quick start</a><a href="setup.html">Install Tori</a></section><section><h2>Capture</h2><a href="capture.html">Capture traffic</a><a href="process.html">Capture a process</a><a href="https.html">Inspect HTTPS</a><a href="workspace.html">Sessions and layout</a></section><section><h2>Inspect</h2><a href="filters.html">Filter and find sessions</a><a href="search.html">Search headers and bodies</a><a href="inspectors.html">Inspect messages</a><a href="diagnostics.html">Diagnose an exchange</a><a href="messages.html">WebSocket, SSE and gRPC</a><a href="schema-manager.html">Protobuf Schema Manager</a></section><section><h2>Work with traffic</h2><a href="breakpoints.html">Pause and edit live traffic</a><a href="autoresponder.html">AutoResponder</a><a href="network.html">Simulate a slow network</a><a href="rewrites.html">Rewrite live requests</a><a href="replay.html">Replay a request</a><a href="composer.html">Compose and edit requests</a></section><section><h2>Sessions</h2><a href="organize.html">Bookmarks and collections</a><a href="compare.html">Compare and generate code</a><a href="archives.html" aria-current="page">Open and save sessions</a><a href="storage.html">Manage capture storage</a></section><section><h2>Python plugins</h2><a href="plugins.html">Use Python plugins</a><a href="first-plugin.html">Your first plugin</a><a href="protobuf.html">Decode protobuf</a><a href="binary.html">Decode binary formats</a><a href="actions.html">Columns and actions</a><a href="hooks.html">Live request and response hooks</a><a href="plugin-testing.html">Package and debug plugins</a><a href="sdk.html">Python SDK reference</a></section><section><h2>Reference</h2><a href="shortcuts.html">Keyboard shortcuts</a><a href="maintenance.html">Updates and maintenance</a><a href="troubleshooting.html">Troubleshooting</a></section></nav>
+  <main id="main" tabindex="-1">
+    <div class="group">Sessions</div>
+    <article><h1 id="open-and-save-sessions">Open and save sessions</h1>
+<p>A session file lets you revisit a capture after closing Tori. Use it to share a small set of HTTP exchanges or test a plugin on the same data each time.</p>
+<h2 id="choose-a-format">Choose a format<a class="anchor" href="#choose-a-format" aria-label="Link to Choose a format">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Open</th>
+<th>Save</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>HTTP Archive (<code>.har</code>)</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Exchange HTTP data with other tools and inspect decoded text.</td>
+</tr>
+<tr>
+<td>mitmproxy (<code>.flows</code>, <code>.mitm</code>)</td>
+<td>Both</td>
+<td><code>.flows</code></td>
+<td>Keep native HTTP message data, including stored body bytes.</td>
+</tr>
+<tr>
+<td>SAZ (<code>.saz</code>)</td>
+<td>Unencrypted only</td>
+<td>No</td>
+<td>Inspect an existing archive, then export the sessions in a supported format.</td>
+</tr>
+</tbody></table></div>
+<p>These formats cover HTTP requests and responses. <a href="messages.html">Stream message histories</a>, local process attribution and original connection state stay out of archives. Treat imported timings as partial when connection details are missing.</p>
+<h2 id="append-a-file">Append a file<a class="anchor" href="#append-a-file" aria-label="Link to Append a file">#</a></h2>
+<p>Choose <strong>Open…</strong> or press <strong>Ctrl+O</strong> or <strong>⌘O</strong>. Pick a file and check the count in the notice above the status bar. Each imported session receives a fresh number. Opening again adds another copy. No requests are sent. Imported data is available to inspectors, filters and enabled plugins.</p>
+<p>If the notice says <strong>Filters active</strong>, pause filters to see the new rows. A request without a recorded response can appear as an error. Use <a download href="tori-sample.har">the sample HAR</a> to check whether a problem is specific to one archive.</p>
+<h2 id="save-a-subset">Save a subset<a class="anchor" href="#save-a-subset" aria-label="Link to Save a subset">#</a></h2>
+<ol>
+<li>Filter the grid or <a href="workspace.html#select-sessions">select a group</a>. Choose <strong>Save…</strong> or press <strong>Ctrl+S</strong> or <strong>⌘S</strong>. Right-clicking inside a selection and choosing <strong>Save selected…</strong> starts with that selection.</li>
+<li>Check <strong>Include</strong>. <strong>All retained sessions</strong> includes hidden rows. <strong>Displayed sessions</strong> uses the filtered list, including rows outside the viewport. <strong>Selected sessions</strong> uses visible selected rows. Verify the count.</li>
+<li>Choose <strong>HTTP Archive (.har)</strong> or <strong>mitmproxy (.flows)</strong>. For <code>.flows</code> only, check <strong>Include marks, bookmarks, notes and collections</strong> to preserve <a href="organize.html#keep-your-work">annotations</a>. Choose <strong>Choose file…</strong> and use a new name with the matching extension.</li>
+<li>Check the <strong>Saved</strong> and <strong>skipped</strong> counts. Pending sessions and sessions with unavailable bodies may be skipped. Wait for completion or recapture missing data if necessary.</li>
+</ol>
+<blockquote>
+<p><strong>Export files are unencrypted.</strong> Filtering limits which rows are saved. Each included session can still contain cookies, access tokens, query strings and private bodies. Review the file in a trusted local environment before sharing. Prefer synthetic test data.</p>
+</blockquote>
+<h2 id="resolve-size-errors">Resolve size errors<a class="anchor" href="#resolve-size-errors" aria-label="Link to Resolve size errors">#</a></h2>
+<p>Limit each archive to 10,000 sessions and 64 MiB. The expanded session files inside a SAZ also have a 64 MiB limit. Split large exports by host or selection. Imports need free capture memory even with temporary files enabled. Check <a href="storage.html">Storage</a> if <strong>Insufficient capture space</strong> appears.</p>
+</article>
+    <nav class="pager" aria-label="Continue reading"><a href="compare.html" rel="prev"><small>← Previous</small>Compare and generate code</a><a href="storage.html" rel="next"><small>Next →</small>Manage capture storage</a></nav>
+  </main>
+  <aside><nav aria-label="On this page">
+    <h2>On this page</h2>
+    <a href="#choose-a-format">Choose a format</a><a href="#append-a-file">Append a file</a><a href="#save-a-subset">Save a subset</a><a href="#resolve-size-errors">Resolve size errors</a>
+  </nav>
+  <a class="download" download href="tori-sample.har"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Sample capture</a>
+  </aside>
+</div>
+<dialog id="finder" aria-label="Search documentation">
+  <div class="query"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><input autofocus autocomplete="off" type="search" aria-label="Search guides" placeholder="Search guides and examples">
+  <button aria-label="Close search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button></div>
+  <p role="status"></p><div id="results"></div>
+</dialog>
+</body>
+</html>

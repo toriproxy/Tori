@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tori · HTTP and HTTPS traffic inspector</title>
+  <meta name="description" content="Capture and inspect HTTP, HTTPS, WebSocket, SSE and gRPC traffic on Windows and macOS. Edit requests, mock responses and extend Tori with Python.">
+  <meta name="theme-color" content="#f9f8f4">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="home.css">
+  <script src="home.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></symbol>
+</svg>
+<header class="wrap">
+  <a class="logo" href="index.html"><img src="mark.svg" alt="" width="39" height="39">Tori</a>
+  <nav aria-label="Main"><a href="#features">Features</a><a href="#plugins">Plugins</a><a href="docs/index.html">Documentation</a></nav>
+  <a class="github" href="https://github.com/TelaproluKeerthana/Tori">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
+</header>
+<main id="main">
+  <section class="hero wrap">
+    <img class="scene" alt="" src="landscape.svg" fetchpriority="high" width="880" height="560">
+    <div class="intro">
+      <div class="eyebrow">HTTP &amp; HTTPS inspector</div>
+      <h1>Your traffic,<br><em>in plain sight<span>.</span></em></h1>
+      <p>See what your apps send and what comes back. Capture requests, inspect live streams and test fixes on Windows and macOS.</p>
+      <div class="actions"><a class="button" href="#download"><svg aria-hidden="true"><use href="#down"/></svg>Get Tori</a>
+      <a class="link" href="docs/quick-start.html">Quick start <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    </div>
+  </section>
+  <section class="demo wrap" aria-label="Interactive sample capture">
+    <div class="bar">
+      <svg viewBox="0 0 28 20" aria-hidden="true"><path d="M1 11h6l4-9 6 16 4-9h6"/></svg>
+      <h2>Sample capture</h2><span class="host">api.example.test</span>
+      <a href="docs/tori-sample.har" download><svg aria-hidden="true"><use href="#down"/></svg>Save HAR</a>
+    </div>
+    <div class="panes">
+      <div class="traffic">
+        <div class="labels"><span>#</span><span>Result</span><span>Method</span><span>URL</span><span>Time</span></div>
+        <button type="button" aria-pressed="true" aria-controls="response-0">
+      <span>1</span><b class="">200</b>
+      <strong>GET</strong><span>/books</span><span>42 ms</span></button><button type="button" aria-pressed="false" aria-controls="response-1">
+      <span>2</span><b class="">201</b>
+      <strong>POST</strong><span>/lists</span><span>63 ms</span></button><button type="button" aria-pressed="false" aria-controls="response-2">
+      <span>3</span><b class="failed">404</b>
+      <strong>GET</strong><span>/books/99</span><span>18 ms</span></button><button type="button" aria-pressed="false" aria-controls="response-3">
+      <span>4</span><b class="">200</b>
+      <strong>GET</strong><span>/greeting</span><span>12 ms</span></button><button type="button" aria-pressed="false" aria-controls="response-4">
+      <span>5</span><b class="">200</b>
+      <strong>GET</strong><span>/packed</span><span>22 ms</span></button><button type="button" aria-pressed="false" aria-controls="response-5">
+      <span>6</span><b class="">200</b>
+      <strong>GET</strong><span>/packet</span><span>26 ms</span></button>
+      </div>
+      <div class="details">
+        <div class="tabs" role="group" aria-label="Inspect selected session">
+          <button type="button" aria-pressed="true">Response</button>
+          <button type="button" aria-pressed="false">Headers</button>
+          <button type="button" aria-pressed="false">Request</button>
+        </div>
+        <div aria-live="polite"><div class="exchange" id="response-0" >
+      <pre tabindex="0"><small>JSON · application/json</small><code><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;books&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">7</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Night Train&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">8</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;City Atlas&quot;</span> <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;count&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2</span>
+<span class="hljs-punctuation">}</span></code></pre>
+      <pre tabindex="0" hidden><small>RESPONSE HEADERS</small><code><span>Content-Type</span>: application/json
+<span>Content-Length</span>: 82
+<span>X-Request-Id</span>: sample-1
+<span>Cache-Control</span>: max-age=60
+<span>ETag</span>: &quot;books-1&quot;</code></pre>
+      <pre tabindex="0" hidden><small>REQUEST</small><code>GET /books?format=json&amp;tag=art&amp;tag=travel
+<span>Host</span>: api.example.test</code></pre>
+    </div><div class="exchange" id="response-1" hidden>
+      <pre tabindex="0"><small>JSON · application/json</small><code><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;list&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;weekend&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;saved&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2</span>
+<span class="hljs-punctuation">}</span></code></pre>
+      <pre tabindex="0" hidden><small>RESPONSE HEADERS</small><code><span>Content-Type</span>: application/json
+<span>Content-Length</span>: 28
+<span>X-Request-Id</span>: sample-2</code></pre>
+      <pre tabindex="0" hidden><small>REQUEST</small><code>POST /lists
+<span>Host</span>: api.example.test
+<span>Content-Type</span>: application/x-www-form-urlencoded
+<span>Content-Length</span>: 26
+
+name=weekend&amp;book=7&amp;book=8</code></pre>
+    </div><div class="exchange" id="response-2" hidden>
+      <pre tabindex="0"><small>JSON · application/json</small><code><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Book not found&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">99</span>
+<span class="hljs-punctuation">}</span></code></pre>
+      <pre tabindex="0" hidden><small>RESPONSE HEADERS</small><code><span>Content-Type</span>: application/json
+<span>Content-Length</span>: 34
+<span>X-Request-Id</span>: sample-3</code></pre>
+      <pre tabindex="0" hidden><small>REQUEST</small><code>GET /books/99
+<span>Host</span>: api.example.test</code></pre>
+    </div><div class="exchange" id="response-3" hidden>
+      <pre tabindex="0"><small>HEX · application/x-protobuf</small><code>0a 05 48 65 6c 6c 6f</code></pre>
+      <pre tabindex="0" hidden><small>RESPONSE HEADERS</small><code><span>Content-Type</span>: application/x-protobuf
+<span>Content-Length</span>: 7
+<span>X-Request-Id</span>: sample-4</code></pre>
+      <pre tabindex="0" hidden><small>REQUEST</small><code>GET /greeting?format=pbf
+<span>Host</span>: api.example.test</code></pre>
+    </div><div class="exchange" id="response-4" hidden>
+      <pre tabindex="0"><small>HEX · application/msgpack</small><code>81 a5 63 6f 75 6e 74 02</code></pre>
+      <pre tabindex="0" hidden><small>RESPONSE HEADERS</small><code><span>Content-Type</span>: application/msgpack
+<span>Content-Length</span>: 8
+<span>X-Request-Id</span>: sample-5</code></pre>
+      <pre tabindex="0" hidden><small>REQUEST</small><code>GET /packed
+<span>Host</span>: api.example.test</code></pre>
+    </div><div class="exchange" id="response-5" hidden>
+      <pre tabindex="0"><small>HEX · application/octet-stream</small><code>00 01 00 02 41 42</code></pre>
+      <pre tabindex="0" hidden><small>RESPONSE HEADERS</small><code><span>Content-Type</span>: application/octet-stream
+<span>Content-Length</span>: 6
+<span>X-Request-Id</span>: sample-6</code></pre>
+      <pre tabindex="0" hidden><small>REQUEST</small><code>GET /packet
+<span>Host</span>: api.example.test</code></pre>
+    </div></div>
+      </div>
+    </div>
+    <div class="demo-foot"><span>Choose a session to inspect it</span><a href="docs/quick-start.html">Walk through this capture →</a></div>
+  </section>
+  <section class="features wrap" id="features">
+    <div class="eyebrow">Inside Tori</div>
+    <h2>Follow a request from <em>start to finish.</em></h2>
+    <div class="steps">
+      <article><span>01</span><h3>Capture one app</h3>
+        <p>Pick a process or record specific hosts. Keep the sessions that matter and search across headers and bodies.</p>
+        <a href="docs/process.html">Process capture →</a>
+        <a href="docs/capture.html#record-specific-hosts">Host rules →</a>
+      </article>
+      <article><span>02</span><h3>Read the exchange</h3>
+        <p>Compare a failed call with a working one. Follow WebSocket and SSE messages or decode gRPC with a Protobuf schema.</p>
+        <a href="docs/compare.html">Session comparisons →</a>
+        <a href="docs/messages.html">Stream inspectors →</a>
+      </article>
+      <article><span>03</span><h3>Test a change</h3>
+        <p>Pause a request before it reaches the server. Return a mock error or slow the connection to reproduce a timeout.</p>
+        <a href="docs/autoresponder.html">AutoResponder →</a>
+        <a href="docs/network.html">Network simulation →</a>
+      </article>
+    </div>
+  </section>
+  <section id="plugins" class="wrap plugins">
+    <div>
+      <div class="eyebrow">Python plugins</div>
+      <h2>Make Tori <em>your own.</em></h2>
+      <p>Add a column with a few lines of Python. This example reads the <code>format</code> query parameter from each request. Enable the plugin and open the sample to see <code>json</code> and <code>pbf</code> in the grid.</p>
+      <a class="link" href="docs/first-plugin.html">Build your first plugin <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="link" href="docs/sdk.html">Python SDK reference <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <div class="example">
+      <div class="bar"><span>format_column.py</span><a href="docs/examples/format_column.py" download><svg aria-hidden="true"><use href="#down"/></svg>Save example</a></div>
+      <pre tabindex="0"><code><span class="hljs-keyword">from</span> tori <span class="hljs-keyword">import</span> column
+
+
+<span class="hljs-meta">@column(<span class="hljs-params"><span class="hljs-string">&quot;Format&quot;</span></span>)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">format_column</span>(<span class="hljs-params">flow</span>):
+    values = flow.request.query.getall(<span class="hljs-string">&quot;format&quot;</span>, [])
+    <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;, &quot;</span>.join(values)</code></pre>
+      <a href="docs/actions.html#add-a-column">Install and test this column →</a>
+    </div>
+  </section>
+  <section id="download" class="download">
+    <div class="wrap">
+      <div><div class="eyebrow">Desktop app</div><h2>Get Tori<span>.</span></h2>
+        <p id="availability" role="status">Find installers and release notes on GitHub Releases.</p>
+        <div class="actions"><a class="button" href="https://github.com/TelaproluKeerthana/Tori/releases">GitHub Releases <svg aria-hidden="true"><use href="#external"/></svg></a>
+        <a class="link" href="docs/setup.html">Install guide <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      </div>
+      <div class="platforms">
+        <div><h3>Windows</h3><span>x64 · Setup EXE or MSI</span><div id="windows"></div></div>
+        <div><h3>macOS</h3><span>Apple silicon or Intel · DMG</span><div id="mac"></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><a class="logo" href="index.html"><img src="mark.svg" alt="" width="32" height="32">Tori</a>
+  <a href="docs/index.html">User guide</a><a href="docs/plugins.html">Plugins</a><a href="https://github.com/TelaproluKeerthana/Tori/issues">Report an issue ↗</a>
+</footer>
+</body>
+</html>

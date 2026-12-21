@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manage capture storage · Tori Docs</title>
+  <meta name="description" content="Tori starts each capture in memory. Large bodies or long-running captures can displace earlier data. Save important sessions while their bodies are still available.">
+  <link rel="icon" href="tori.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="search-index.js" defer></script>
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="top">
+  <button id="menu" aria-controls="chapters" aria-expanded="false" aria-label="Toggle navigation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html" aria-label="Tori homepage"><img src="tori.png" width="32" height="32" alt="">Tori <span>Docs</span></a>
+  <button id="search" aria-label="Search documentation" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><span>Search documentation</span><kbd>/</kbd></button>
+  <a class="sdk" href="sdk.html">Python SDK</a>
+  <button id="theme" aria-label="Toggle dark mode" title="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="chapters" aria-label="Chapters"><section><h2>Get started</h2><a href="index.html">Overview</a><a href="quick-start.html">Quick start</a><a href="setup.html">Install Tori</a></section><section><h2>Capture</h2><a href="capture.html">Capture traffic</a><a href="process.html">Capture a process</a><a href="https.html">Inspect HTTPS</a><a href="workspace.html">Sessions and layout</a></section><section><h2>Inspect</h2><a href="filters.html">Filter and find sessions</a><a href="search.html">Search headers and bodies</a><a href="inspectors.html">Inspect messages</a><a href="diagnostics.html">Diagnose an exchange</a><a href="messages.html">WebSocket, SSE and gRPC</a><a href="schema-manager.html">Protobuf Schema Manager</a></section><section><h2>Work with traffic</h2><a href="breakpoints.html">Pause and edit live traffic</a><a href="autoresponder.html">AutoResponder</a><a href="network.html">Simulate a slow network</a><a href="rewrites.html">Rewrite live requests</a><a href="replay.html">Replay a request</a><a href="composer.html">Compose and edit requests</a></section><section><h2>Sessions</h2><a href="organize.html">Bookmarks and collections</a><a href="compare.html">Compare and generate code</a><a href="archives.html">Open and save sessions</a><a href="storage.html" aria-current="page">Manage capture storage</a></section><section><h2>Python plugins</h2><a href="plugins.html">Use Python plugins</a><a href="first-plugin.html">Your first plugin</a><a href="protobuf.html">Decode protobuf</a><a href="binary.html">Decode binary formats</a><a href="actions.html">Columns and actions</a><a href="hooks.html">Live request and response hooks</a><a href="plugin-testing.html">Package and debug plugins</a><a href="sdk.html">Python SDK reference</a></section><section><h2>Reference</h2><a href="shortcuts.html">Keyboard shortcuts</a><a href="maintenance.html">Updates and maintenance</a><a href="troubleshooting.html">Troubleshooting</a></section></nav>
+  <main id="main" tabindex="-1">
+    <div class="group">Sessions</div>
+    <article><h1 id="manage-capture-storage">Manage capture storage</h1>
+<p>Tori starts each capture in memory. Large bodies or long-running captures can displace earlier data. Save important sessions while their bodies are still available.</p>
+<h2 id="check-retention">Check retention<a class="anchor" href="#check-retention" aria-label="Link to Check retention">#</a></h2>
+<p>Open <strong>Settings → Storage…</strong> and choose <strong>Refresh</strong>. Read estimated flow memory, disk usage, pending writes, storage errors and unavailable bodies. The estimate measures retained flow data. The desktop app and engine also use memory for their own work.</p>
+<p>The default memory budget is 512 MiB. The engine retains up to 100,000 sessions subject to available space. A large capture can lose older sessions sooner. A row may still have its summary and headers after the body becomes unavailable.</p>
+<h2 id="adjust-the-limits">Adjust the limits<a class="anchor" href="#adjust-the-limits" aria-label="Link to Adjust the limits">#</a></h2>
+<ol>
+<li>Set <strong>Memory limit (MiB)</strong> to a whole number from 16 to 2,048.</li>
+<li>For a long capture, optionally select <strong>Allow temporary files for this capture</strong>. Set <strong>Disk limit (MiB)</strong> from 1 to 32,768. Choose <strong>Save</strong> and review the native confirmation before enabling disk use.</li>
+<li>Return to <strong>Storage</strong> and <strong>Refresh</strong> to confirm the limits. Large or older completed bodies can move to encrypted temporary files. Inspect them as usual.</li>
+</ol>
+<p>These files can contain sensitive data. They are temporary and are discarded when the capture closes. Use <a href="archives.html">Save sessions</a> for any material you need later. Exports are unencrypted.</p>
+<h2 id="reduce-or-clear-storage">Reduce or clear storage<a class="anchor" href="#reduce-or-clear-storage" aria-label="Link to Reduce or clear storage">#</a></h2>
+<p>Save any data you want to keep first. Lowering limits or switching off temporary storage may ask you to <strong>Save and discard older data</strong>. To clear disk files, choose <strong>Clear temporary files</strong>, read the warning and choose <strong>Clear and disable</strong>. Bodies stored only on disk become unavailable. This control leaves the memory budget in place.</p>
+<p>If a write fails, Tori pauses new writes. Check free space and folder access, then save the limits again to resume. For incomplete cleanup, refresh and retry clearing or close the capture. Increasing a limit cannot recover already discarded bytes.</p>
+</article>
+    <nav class="pager" aria-label="Continue reading"><a href="archives.html" rel="prev"><small>← Previous</small>Open and save sessions</a><a href="plugins.html" rel="next"><small>Next →</small>Use Python plugins</a></nav>
+  </main>
+  <aside><nav aria-label="On this page">
+    <h2>On this page</h2>
+    <a href="#check-retention">Check retention</a><a href="#adjust-the-limits">Adjust the limits</a><a href="#reduce-or-clear-storage">Reduce or clear storage</a>
+  </nav>
+  <a class="download" download href="tori-sample.har"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Sample capture</a>
+  </aside>
+</div>
+<dialog id="finder" aria-label="Search documentation">
+  <div class="query"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><input autofocus autocomplete="off" type="search" aria-label="Search guides" placeholder="Search guides and examples">
+  <button aria-label="Close search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button></div>
+  <p role="status"></p><div id="results"></div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Capture traffic · Tori Docs</title>
+  <meta name="description" content="Tori listens for HTTP proxy connections while its engine is connected. Choose which clients send requests to that address. A session is one HTTP request and its response or error.">
+  <link rel="icon" href="tori.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="search-index.js" defer></script>
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="top">
+  <button id="menu" aria-controls="chapters" aria-expanded="false" aria-label="Toggle navigation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html" aria-label="Tori homepage"><img src="tori.png" width="32" height="32" alt="">Tori <span>Docs</span></a>
+  <button id="search" aria-label="Search documentation" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><span>Search documentation</span><kbd>/</kbd></button>
+  <a class="sdk" href="sdk.html">Python SDK</a>
+  <button id="theme" aria-label="Toggle dark mode" title="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="chapters" aria-label="Chapters"><section><h2>Get started</h2><a href="index.html">Overview</a><a href="quick-start.html">Quick start</a><a href="setup.html">Install Tori</a></section><section><h2>Capture</h2><a href="capture.html" aria-current="page">Capture traffic</a><a href="process.html">Capture a process</a><a href="https.html">Inspect HTTPS</a><a href="workspace.html">Sessions and layout</a></section><section><h2>Inspect</h2><a href="filters.html">Filter and find sessions</a><a href="search.html">Search headers and bodies</a><a href="inspectors.html">Inspect messages</a><a href="diagnostics.html">Diagnose an exchange</a><a href="messages.html">WebSocket, SSE and gRPC</a><a href="schema-manager.html">Protobuf Schema Manager</a></section><section><h2>Work with traffic</h2><a href="breakpoints.html">Pause and edit live traffic</a><a href="autoresponder.html">AutoResponder</a><a href="network.html">Simulate a slow network</a><a href="rewrites.html">Rewrite live requests</a><a href="replay.html">Replay a request</a><a href="composer.html">Compose and edit requests</a></section><section><h2>Sessions</h2><a href="organize.html">Bookmarks and collections</a><a href="compare.html">Compare and generate code</a><a href="archives.html">Open and save sessions</a><a href="storage.html">Manage capture storage</a></section><section><h2>Python plugins</h2><a href="plugins.html">Use Python plugins</a><a href="first-plugin.html">Your first plugin</a><a href="protobuf.html">Decode protobuf</a><a href="binary.html">Decode binary formats</a><a href="actions.html">Columns and actions</a><a href="hooks.html">Live request and response hooks</a><a href="plugin-testing.html">Package and debug plugins</a><a href="sdk.html">Python SDK reference</a></section><section><h2>Reference</h2><a href="shortcuts.html">Keyboard shortcuts</a><a href="maintenance.html">Updates and maintenance</a><a href="troubleshooting.html">Troubleshooting</a></section></nav>
+  <main id="main" tabindex="-1">
+    <div class="group">Capture</div>
+    <article><h1 id="capture-traffic">Capture traffic</h1>
+<p>Tori listens for HTTP proxy connections while its engine is connected. Choose which clients send requests to that address. A <strong>session</strong> is one HTTP request and its response or error.</p>
+<h2 id="record-specific-hosts">Record specific hosts<a class="anchor" href="#record-specific-hosts" aria-label="Link to Record specific hosts">#</a></h2>
+<p><strong>Record hosts</strong> controls which future requests Tori retains. Enter one host such as <code>api.example.com</code> or <code>*.example.net</code> and press <strong>Enter</strong> or <strong>Add</strong>. Each host appears as a pill below the input. Click the × on a pill to remove it. Choose <strong>Apply capture filter</strong> and wait for <strong>Capturing only</strong> to confirm the change. The indicator stays visible when you close the tool.</p>
+<p>Enter up to 64 comma-separated host names or IP addresses. Leave off the scheme, port and path. Names ignore case. <code>*.example.net</code> matches <code>a.example.net</code> and <code>b.a.example.net</code>. Add <code>example.net</code> separately to include the parent. Invalid input leaves the last confirmed list active.</p>
+<p>Apply before starting your client. Excluded traffic still travels through the proxy and HTTPS still needs trust. It skips storage, search, plugins, breakpoints, AutoResponder and debugging rules. Replay and Composer can send to an excluded destination without creating a row. Use a client proxy bypass if traffic must avoid Tori entirely.</p>
+<p>Changes leave retained sessions and in-flight requests, including open WebSockets, alone. Choose <strong>Capture all</strong> to resume recording all hosts. Restarting the engine also clears the rule.</p>
+<p>Use <a href="filters.html">display filters</a> to narrow the rows you already have. Clearing them leaves the recording rule in place.</p>
+<h2 id="capture-one-client">Capture one client<a class="anchor" href="#capture-one-client" aria-label="Link to Capture one client">#</a></h2>
+<p>This exercise uses a tiny server that listens only on <code>127.0.0.1:8090</code>. It returns a fixed greeting. It serves no files and needs no certificate. Leave <strong>System proxy</strong> off and keep Tori open.</p>
+<ol>
+<li>Download the <a download href="examples/plugin_demo_server.py">sample server</a>. Open a terminal in that folder. Use a local Python 3 installation to run the first command for your platform. Leave this terminal open.</li>
+<li>In a separate terminal, send the matching curl command below. Use Tori’s status bar address in place of <code>127.0.0.1:8888</code> if different. The <code>--noproxy</code> argument overrides local bypass lists for this command.</li>
+<li>Look for <code>Hello from Tori</code> in the terminal and a <code>GET</code> row ending in <code>/demo?format=text</code> with status <code>200</code> in Tori. Select the row and open <strong>Response → TextView</strong>.</li>
+</ol>
+<h3 id="windows-powershell">Windows PowerShell<a class="anchor" href="#windows-powershell" aria-label="Link to Windows PowerShell">#</a></h3>
+<div class="snippet"><div class="code-bar"><span>powershell</span>
+      <button class="copy" type="button" aria-live="polite">Copy</button></div>
+      <pre tabindex="0"><code>py <span class="hljs-literal">-3</span> plugin_demo_server.py</code></pre></div><p>In the second window, run</p>
+<div class="snippet"><div class="code-bar"><span>powershell</span>
+      <button class="copy" type="button" aria-live="polite">Copy</button></div>
+      <pre tabindex="0"><code>curl.exe <span class="hljs-literal">--noproxy</span> <span class="hljs-string">&quot;does-not-match.invalid&quot;</span> <span class="hljs-literal">--proxy</span> http://<span class="hljs-number">127.0</span>.<span class="hljs-number">0.1</span>:<span class="hljs-number">8888</span> <span class="hljs-string">&quot;http://127.0.0.1:8090/demo?format=text&quot;</span></code></pre></div><h3 id="macos-terminal">macOS Terminal<a class="anchor" href="#macos-terminal" aria-label="Link to macOS Terminal">#</a></h3>
+<div class="snippet"><div class="code-bar"><span>sh</span>
+      <button class="copy" type="button" aria-live="polite">Copy</button></div>
+      <pre tabindex="0"><code>python3 plugin_demo_server.py</code></pre></div><p>In the second window, run</p>
+<div class="snippet"><div class="code-bar"><span>sh</span>
+      <button class="copy" type="button" aria-live="polite">Copy</button></div>
+      <pre tabindex="0"><code>curl --noproxy <span class="hljs-string">&quot;does-not-match.invalid&quot;</span> --proxy http://127.0.0.1:8888 <span class="hljs-string">&quot;http://127.0.0.1:8090/demo?format=text&quot;</span></code></pre></div><p>Keep the server running for <a href="breakpoints.html">breakpoints</a> or <a href="hooks.html">live plugins</a>. Press <strong>Ctrl+C</strong> in the server terminal when finished. Follow <a href="process.html">Capture a process</a> to target an application without editing its proxy settings.</p>
+<h2 id="capture-an-application">Capture an application<a class="anchor" href="#capture-an-application" aria-label="Link to Capture an application">#</a></h2>
+<p>If the app has its own HTTP proxy field, record the existing value and set the host and port from Tori’s status bar. For a single URL field, use <code>http://127.0.0.1:8888</code>, replacing 8888 if you <a href="setup.html#change-the-listening-port">changed the listening port</a>. Use this HTTP proxy for HTTPS destinations too, after checking <a href="https.html">certificate trust</a>. Make one recognizable request and search for its host.</p>
+<p>Restore the client’s original setting when finished. An explicitly configured app can keep sending traffic to Tori even with <strong>System proxy</strong> off.</p>
+<h2 id="use-the-system-proxy">Use the system proxy<a class="anchor" href="#use-the-system-proxy" aria-label="Link to Use the system proxy">#</a></h2>
+<blockquote>
+<p><strong>Check the scope first.</strong> Other apps that follow system settings can route traffic through Tori. Close unrelated apps, capture only traffic you’re authorized to inspect and check your organization’s proxy requirements. For HTTPS, read <a href="https.html">Inspect HTTPS</a> first.</p>
+</blockquote>
+<ol>
+<li>Click the <strong>System proxy</strong> switch or press <strong>F12</strong> outside a text field. The switch shows <strong>Off</strong> on the left and <strong>On</strong> on the right. A centered switch means the proxy is partly on.</li>
+<li>Review the changes in Tori’s confirmation window. Windows uses the current user’s default connection. macOS uses network services. Managed settings, credentials or an existing local proxy can prevent changes.</li>
+<li>Confirm and check the control’s tooltip. <strong>On</strong> means Tori has set the proxy. <strong>Partly on</strong> means only some settings point at Tori. Check the notice above the status bar.</li>
+<li>Make a request in the target app. Use the <a href="filters.html#combine-field-filters">Process filter</a> to isolate its rows. Filtering only affects what you see. Apps with their own routing can bypass the system proxy entirely.</li>
+</ol>
+<h2 id="stop-and-restore">Stop and restore<a class="anchor" href="#stop-and-restore" aria-label="Link to Stop and restore">#</a></h2>
+<p>Use the same control to turn system proxy off. Check that the previous proxy works. Tori also attempts restoration on normal exit, engine failure and the next launch after a crash. A failed restore can be retried using <strong>Try again</strong> or <strong>Put back previous settings</strong>. Follow <a href="troubleshooting.html#restore-network-access">proxy recovery</a> if needed.</p>
+<p>Turning off routing leaves retained sessions available. Save your work before quitting. Remove any temporary <a href="https.html#remove-trust">certificate trust</a> separately.</p>
+</article>
+    <nav class="pager" aria-label="Continue reading"><a href="setup.html" rel="prev"><small>← Previous</small>Install Tori</a><a href="process.html" rel="next"><small>Next →</small>Capture a process</a></nav>
+  </main>
+  <aside><nav aria-label="On this page">
+    <h2>On this page</h2>
+    <a href="#record-specific-hosts">Record specific hosts</a><a href="#capture-one-client">Capture one client</a><a href="#capture-an-application">Capture an application</a><a href="#use-the-system-proxy">Use the system proxy</a><a href="#stop-and-restore">Stop and restore</a>
+  </nav>
+  <a class="download" download href="tori-sample.har"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Sample capture</a>
+  </aside>
+</div>
+<dialog id="finder" aria-label="Search documentation">
+  <div class="query"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><input autofocus autocomplete="off" type="search" aria-label="Search guides" placeholder="Search guides and examples">
+  <button aria-label="Close search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button></div>
+  <p role="status"></p><div id="results"></div>
+</dialog>
+</body>
+</html>

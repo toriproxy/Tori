@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live request and response hooks · Tori Docs</title>
+  <meta name="description" content="A hook can label a session locally or change the bytes sent to a server or client. Start with a narrow condition on a local test endpoint. Use an ordinary client request through the proxy for every test.">
+  <link rel="icon" href="tori.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="search-index.js" defer></script>
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="top">
+  <button id="menu" aria-controls="chapters" aria-expanded="false" aria-label="Toggle navigation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html" aria-label="Tori homepage"><img src="tori.png" width="32" height="32" alt="">Tori <span>Docs</span></a>
+  <button id="search" aria-label="Search documentation" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><span>Search documentation</span><kbd>/</kbd></button>
+  <a class="sdk" href="sdk.html">Python SDK</a>
+  <button id="theme" aria-label="Toggle dark mode" title="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="chapters" aria-label="Chapters"><section><h2>Get started</h2><a href="index.html">Overview</a><a href="quick-start.html">Quick start</a><a href="setup.html">Install Tori</a></section><section><h2>Capture</h2><a href="capture.html">Capture traffic</a><a href="process.html">Capture a process</a><a href="https.html">Inspect HTTPS</a><a href="workspace.html">Sessions and layout</a></section><section><h2>Inspect</h2><a href="filters.html">Filter and find sessions</a><a href="search.html">Search headers and bodies</a><a href="inspectors.html">Inspect messages</a><a href="diagnostics.html">Diagnose an exchange</a><a href="messages.html">WebSocket, SSE and gRPC</a><a href="schema-manager.html">Protobuf Schema Manager</a></section><section><h2>Work with traffic</h2><a href="breakpoints.html">Pause and edit live traffic</a><a href="autoresponder.html">AutoResponder</a><a href="network.html">Simulate a slow network</a><a href="rewrites.html">Rewrite live requests</a><a href="replay.html">Replay a request</a><a href="composer.html">Compose and edit requests</a></section><section><h2>Sessions</h2><a href="organize.html">Bookmarks and collections</a><a href="compare.html">Compare and generate code</a><a href="archives.html">Open and save sessions</a><a href="storage.html">Manage capture storage</a></section><section><h2>Python plugins</h2><a href="plugins.html">Use Python plugins</a><a href="first-plugin.html">Your first plugin</a><a href="protobuf.html">Decode protobuf</a><a href="binary.html">Decode binary formats</a><a href="actions.html">Columns and actions</a><a href="hooks.html" aria-current="page">Live request and response hooks</a><a href="plugin-testing.html">Package and debug plugins</a><a href="sdk.html">Python SDK reference</a></section><section><h2>Reference</h2><a href="shortcuts.html">Keyboard shortcuts</a><a href="maintenance.html">Updates and maintenance</a><a href="troubleshooting.html">Troubleshooting</a></section></nav>
+  <main id="main" tabindex="-1">
+    <div class="group">Python plugins</div>
+    <article><h1 id="live-request-and-response-hooks">Live request and response hooks</h1>
+<p>A hook can label a session locally or change the bytes sent to a server or client. Start with a narrow condition on a local test endpoint. Use an ordinary client request through the proxy for every test.</p>
+<blockquote>
+<p><strong>Hooks change real traffic.</strong> Leave <strong>System proxy</strong> off for this exercise. Review all active rules. A hook that is busy or times out can be skipped, so it cannot guarantee redaction, access control or blocking.</p>
+</blockquote>
+<h2 id="establish-a-baseline">Establish a baseline<a class="anchor" href="#establish-a-baseline" aria-label="Link to Establish a baseline">#</a></h2>
+<p>Start the <a href="capture.html#capture-one-client">local demo server</a>. Send the curl command from that exercise. Check that the client receives <code>Hello from Tori</code>. The server is on port 8090. Tori normally listens on 8888. Keep the two addresses distinct.</p>
+<h2 id="mark-and-modify-one-get">Mark and modify one GET<a class="anchor" href="#mark-and-modify-one-get" aria-label="Link to Mark and modify one GET">#</a></h2>
+<p>Save the following as <code>local_rule.py</code> in the <a href="plugins.html#install-a-file-or-folder">plugins folder</a>. Read both hooks before enabling it. The exact URL comparison includes the scheme, host, port, path and query.</p>
+<div class="snippet"><div class="code-bar"><span>local_rule.py</span><a href="examples/local_rule.py" download><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Download</a>
+      <button class="copy" type="button" aria-live="polite">Copy</button></div>
+      <pre tabindex="0"><code><span class="hljs-keyword">from</span> tori <span class="hljs-keyword">import</span> change, on_request, on_response
+
+TARGET = <span class="hljs-string">&quot;http://127.0.0.1:8090/demo?format=text&quot;</span>
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">local_demo</span>(<span class="hljs-params">flow</span>):
+    <span class="hljs-keyword">return</span> flow.request.method == <span class="hljs-string">&quot;GET&quot;</span> <span class="hljs-keyword">and</span> flow.request.url == TARGET
+
+
+<span class="hljs-meta">@on_request</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">annotate</span>(<span class="hljs-params">flow</span>):
+    <span class="hljs-keyword">if</span> local_demo(flow):
+        <span class="hljs-keyword">return</span> change(
+            tag=<span class="hljs-string">&quot;Demo&quot;</span>,
+            highlight=<span class="hljs-string">&quot;blue&quot;</span>,
+            headers={<span class="hljs-string">&quot;X-Tori-Demo&quot;</span>: <span class="hljs-string">&quot;yes&quot;</span>},
+        )
+
+
+<span class="hljs-meta">@on_response</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">replace_greeting</span>(<span class="hljs-params">flow</span>):
+    <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> local_demo(flow) <span class="hljs-keyword">or</span> <span class="hljs-keyword">not</span> flow.response <span class="hljs-keyword">or</span> flow.response.status != <span class="hljs-number">200</span>:
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
+    <span class="hljs-keyword">if</span> flow.response.headers.get(<span class="hljs-string">&quot;Content-Type&quot;</span>) != <span class="hljs-string">&quot;text/plain&quot;</span>:
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
+    <span class="hljs-keyword">return</span> change(
+        headers={<span class="hljs-string">&quot;X-Tori-Edited&quot;</span>: <span class="hljs-string">&quot;yes&quot;</span>},
+        body=<span class="hljs-string">b&quot;Hello from the plugin&quot;</span>,
+    )</code></pre></div><h2 id="verify-both-directions">Verify both directions<a class="anchor" href="#verify-both-directions" aria-label="Link to Verify both directions">#</a></h2>
+<ol>
+<li>Enable the file and issue the same curl command again. The client should receive <code>Hello from the plugin</code>. Look for a blue mark and the <strong>Demo</strong> tag on the new row. Scroll right for the tag.</li>
+<li>In <strong>Request → Headers</strong>, find <code>X-Tori-Demo: yes</code>. In <strong>Response → Headers</strong>, verify <code>X-Tori-Edited: yes</code> and the adjusted content length. The returned text is 21 bytes.</li>
+<li>Change just <code>format=text</code> to <code>format=other</code> in curl. You should get <code>Hello from Tori</code> with neither header. A different query must leave the request alone.</li>
+<li>Disable the plugin. Send the original curl command again and confirm that the baseline returns. Stop the server with <strong>Ctrl+C</strong>.</li>
+</ol>
+<h2 id="how-changes-are-applied">How changes are applied<a class="anchor" href="#how-changes-are-applied" aria-label="Link to How changes are applied">#</a></h2>
+<p>Return <code>None</code> to pass through a message. Return <code>change(...)</code> to propose changes for the current side. Header values replace existing fields of that name. A value of <code>None</code> removes a field. <code>body=b&quot;&quot;</code> proposes an empty body. Omit <code>body</code> to keep the existing bytes. Tags and highlights stay local.</p>
+<p>Hooks run before <a href="breakpoints.html">breakpoints</a>. Hooks on the same side receive the original snapshot for that side. Avoid relying on one plugin to observe another plugin’s edits. Tori validates each plugin’s proposals together. A rejected proposal leaves that plugin’s changes unapplied.</p>
+<p>Only live, buffered HTTP exchanges qualify. Imported traffic, replay and Composer sends, upgrades, CONNECT tunnels, already intercepted and streamed messages skip these hooks. Body replacement requires available bytes and no trailers. A response to HEAD or with status 204, 205 or 304 cannot have its body replaced. See <a href="sdk.html#change-options">change options</a> for managed headers.</p>
+</article>
+    <nav class="pager" aria-label="Continue reading"><a href="actions.html" rel="prev"><small>← Previous</small>Columns and actions</a><a href="plugin-testing.html" rel="next"><small>Next →</small>Package and debug plugins</a></nav>
+  </main>
+  <aside><nav aria-label="On this page">
+    <h2>On this page</h2>
+    <a href="#establish-a-baseline">Establish a baseline</a><a href="#mark-and-modify-one-get">Mark and modify one GET</a><a href="#verify-both-directions">Verify both directions</a><a href="#how-changes-are-applied">How changes are applied</a>
+  </nav>
+  <a class="download" download href="tori-sample.har"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Sample capture</a>
+  </aside>
+</div>
+<dialog id="finder" aria-label="Search documentation">
+  <div class="query"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><input autofocus autocomplete="off" type="search" aria-label="Search guides" placeholder="Search guides and examples">
+  <button aria-label="Close search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button></div>
+  <p role="status"></p><div id="results"></div>
+</dialog>
+</body>
+</html>

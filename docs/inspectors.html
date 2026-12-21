@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inspect messages · Tori Docs</title>
+  <meta name="description" content="Select a session. Request shows what the client sent. Response shows what came back. Each has its own tabs. The down arrow opens a list of enabled views. Use the sliders button to arrange or hide tabs. If you only see the request, check for a pending session, a breakpoint or an error.">
+  <link rel="icon" href="tori.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="search-index.js" defer></script>
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="top">
+  <button id="menu" aria-controls="chapters" aria-expanded="false" aria-label="Toggle navigation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html" aria-label="Tori homepage"><img src="tori.png" width="32" height="32" alt="">Tori <span>Docs</span></a>
+  <button id="search" aria-label="Search documentation" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><span>Search documentation</span><kbd>/</kbd></button>
+  <a class="sdk" href="sdk.html">Python SDK</a>
+  <button id="theme" aria-label="Toggle dark mode" title="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="chapters" aria-label="Chapters"><section><h2>Get started</h2><a href="index.html">Overview</a><a href="quick-start.html">Quick start</a><a href="setup.html">Install Tori</a></section><section><h2>Capture</h2><a href="capture.html">Capture traffic</a><a href="process.html">Capture a process</a><a href="https.html">Inspect HTTPS</a><a href="workspace.html">Sessions and layout</a></section><section><h2>Inspect</h2><a href="filters.html">Filter and find sessions</a><a href="search.html">Search headers and bodies</a><a href="inspectors.html" aria-current="page">Inspect messages</a><a href="diagnostics.html">Diagnose an exchange</a><a href="messages.html">WebSocket, SSE and gRPC</a><a href="schema-manager.html">Protobuf Schema Manager</a></section><section><h2>Work with traffic</h2><a href="breakpoints.html">Pause and edit live traffic</a><a href="autoresponder.html">AutoResponder</a><a href="network.html">Simulate a slow network</a><a href="rewrites.html">Rewrite live requests</a><a href="replay.html">Replay a request</a><a href="composer.html">Compose and edit requests</a></section><section><h2>Sessions</h2><a href="organize.html">Bookmarks and collections</a><a href="compare.html">Compare and generate code</a><a href="archives.html">Open and save sessions</a><a href="storage.html">Manage capture storage</a></section><section><h2>Python plugins</h2><a href="plugins.html">Use Python plugins</a><a href="first-plugin.html">Your first plugin</a><a href="protobuf.html">Decode protobuf</a><a href="binary.html">Decode binary formats</a><a href="actions.html">Columns and actions</a><a href="hooks.html">Live request and response hooks</a><a href="plugin-testing.html">Package and debug plugins</a><a href="sdk.html">Python SDK reference</a></section><section><h2>Reference</h2><a href="shortcuts.html">Keyboard shortcuts</a><a href="maintenance.html">Updates and maintenance</a><a href="troubleshooting.html">Troubleshooting</a></section></nav>
+  <main id="main" tabindex="-1">
+    <div class="group">Inspect</div>
+    <article><h1 id="inspect-messages">Inspect messages</h1>
+<p>Select a session. <strong>Request</strong> shows what the client sent. <strong>Response</strong> shows what came back. Each has its own tabs. The down arrow opens a list of enabled views. Use the sliders button to arrange or hide tabs. If you only see the request, check for a pending session, a breakpoint or an error.</p>
+<h2 id="read-headers-and-text">Read headers and text<a class="anchor" href="#read-headers-and-text" aria-label="Link to Read headers and text">#</a></h2>
+<ul>
+<li><strong>Headers</strong> shows the request or status line, repeated headers in order and any trailers. Compare <code>Content-Type</code> (format and character set) with <code>Content-Encoding</code> (compression). Inspect each <code>Set-Cookie</code> separately.</li>
+<li><strong>TextView</strong> shows decoded text. Use <a href="search.html#search-one-body">Find in body</a> for long documents. A byte order mark can take precedence over a declared character set.</li>
+<li><strong>SyntaxView</strong> adds highlighting for JSON, JavaScript, CSS and markup such as XML and HTML. Use it to read source without loading a page. Highlighting doesn’t validate the syntax.</li>
+<li><strong>Raw</strong> brings the start line, headers and body together. It reconstructs a readable HTTP message. Long request URLs appear on one line in <strong>Headers</strong>. Hover over the line or open <strong>Raw</strong> to read the full URL. Use <strong>HexView</strong> for binary bodies.</li>
+</ul>
+<p>In text, syntax, JSON or XML, use <strong>Copy body</strong> to get the original decoded text, including lines outside the viewport. <strong>Copy with replacements</strong> warns that some characters could not be decoded exactly. Full copy is disabled for a partial preview. Review sensitive values before copying.</p>
+<h2 id="navigate-json-and-xml">Navigate JSON and XML<a class="anchor" href="#navigate-json-and-xml" aria-label="Link to Navigate JSON and XML">#</a></h2>
+<p>Open the <a href="quick-start.html">sample</a> and select the successful <code>/books</code> request. Choose <strong>Response → JSON</strong>, expand <code>books</code>, then the first item. Select <code>title</code> and open <strong>Copy</strong>. <strong>Copy value</strong> gives the JSON token <code>&quot;Night Train&quot;</code>, including quotes. <strong>Copy key</strong> gives the field name. <strong>Copy path</strong> gives the JSONPath to the value, <code>$.books[0].title</code>.</p>
+<p>Right-click the node or use <strong>Shift+F10</strong> for these actions. <strong>Ctrl+C</strong> or <strong>⌘C</strong> copies the active JSON value. Use <strong>↑</strong> and <strong>↓</strong> to move, <strong>→</strong> to expand or enter a branch and <strong>←</strong> to collapse it or go to its parent. Use <strong>Collapse all</strong> to survey the top level and <strong>Expand all</strong> to restore detail.</p>
+<p><strong>XML</strong> shows elements, text, comments and CDATA. It simplifies whitespace and leaves entities unexpanded. Use <strong>TextView</strong> for exact text. A parse error can indicate truncated data, a different format or a charset issue. Large trees may fall back to text.</p>
+<h2 id="read-query-and-form-fields">Read query and form fields<a class="anchor" href="#read-query-and-form-fields" aria-label="Link to Read query and form fields">#</a></h2>
+<p>Open <strong>Request → WebForms</strong> on the same GET. The query has two <code>tag</code> entries. Switch to <code>POST /lists</code> to see <code>name=weekend</code> and two <code>book</code> fields in the URL-encoded body. Order and repeated names matter. The multipart viewer lists file names, types and sizes for upload parts.</p>
+<p>This view is read-only. To experiment with fields, follow the <a href="composer.html#edit-a-form-with-repeated-keys">form editor exercise</a>.</p>
+<h2 id="compare-decoded-and-stored-bytes">Compare decoded and stored bytes<a class="anchor" href="#compare-decoded-and-stored-bytes" aria-label="Link to Compare decoded and stored bytes">#</a></h2>
+<p>In <strong>Raw</strong> or <strong>HexView</strong>, a body with content encoding offers <strong>Decoded</strong> and <strong>As sent</strong>. Choose <strong>Decoded</strong> for the payload after decompression. Choose <strong>As sent</strong> and open <strong>HexView</strong> for the stored bytes. Compare the size readouts to see how much compression changed the payload.</p>
+<p>HexView shows byte offsets, sixteen bytes per row and printable characters. On the sample <code>/packet</code> response, look for <code>00 01 00 02 41 42</code>. The last two bytes spell <code>AB</code>. A <a href="binary.html">binary inspector</a> can give the first four bytes names.</p>
+<h2 id="preview-an-image">Preview an image<a class="anchor" href="#preview-an-image" aria-label="Link to Preview an image">#</a></h2>
+<p>Choose <strong>Response → ImageView</strong>. Check the format, dimensions and size, then toggle <strong>Actual size</strong> to examine individual pixels. The viewer identifies PNG, JPEG, GIF, WebP, BMP and ICO by their bytes. Animations show the first frame. For SVG, use <strong>XML</strong> or <strong>SyntaxView</strong>. A partial body, a side over 16,384 pixels or an image exceeding the 32-million-pixel budget can prevent a preview.</p>
+<h2 id="read-protocol-buffers">Read protocol buffers<a class="anchor" href="#read-protocol-buffers" aria-label="Link to Read protocol buffers">#</a></h2>
+<p>For <code>application/x-protobuf</code> or <code>application/protobuf</code>, <strong>Protobuf (raw)</strong> appears when no custom inspector matches that side. Open <code>/greeting</code> to see field 1 with the value <code>Hello</code>. Length-delimited bytes can have several interpretations. Use the <a href="schema-manager.html">Protobuf Schema Manager</a> or a <a href="protobuf.html">Python inspector</a> to recover field names and types.</p>
+<p>For individual WebSocket, SSE or gRPC payloads, switch to <a href="messages.html">Messages</a>. For cookies, authentication, cache behavior and timings, continue to <a href="diagnostics.html">Diagnose an exchange</a>.</p>
+</article>
+    <nav class="pager" aria-label="Continue reading"><a href="search.html" rel="prev"><small>← Previous</small>Search headers and bodies</a><a href="diagnostics.html" rel="next"><small>Next →</small>Diagnose an exchange</a></nav>
+  </main>
+  <aside><nav aria-label="On this page">
+    <h2>On this page</h2>
+    <a href="#read-headers-and-text">Read headers and text</a><a href="#navigate-json-and-xml">Navigate JSON and XML</a><a href="#read-query-and-form-fields">Read query and form fields</a><a href="#compare-decoded-and-stored-bytes">Compare decoded and stored bytes</a><a href="#preview-an-image">Preview an image</a><a href="#read-protocol-buffers">Read protocol buffers</a>
+  </nav>
+  <a class="download" download href="tori-sample.har"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Sample capture</a>
+  </aside>
+</div>
+<dialog id="finder" aria-label="Search documentation">
+  <div class="query"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><input autofocus autocomplete="off" type="search" aria-label="Search guides" placeholder="Search guides and examples">
+  <button aria-label="Close search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button></div>
+  <p role="status"></p><div id="results"></div>
+</dialog>
+</body>
+</html>

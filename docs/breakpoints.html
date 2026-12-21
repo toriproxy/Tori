@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pause and edit live traffic · Tori Docs</title>
+  <meta name="description" content="A breakpoint lets you change a request on its way to the server or a response on its way to the client. The original client waits while you decide. Use a test client and a narrow rule.">
+  <link rel="icon" href="tori.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="search-index.js" defer></script>
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="top">
+  <button id="menu" aria-controls="chapters" aria-expanded="false" aria-label="Toggle navigation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html" aria-label="Tori homepage"><img src="tori.png" width="32" height="32" alt="">Tori <span>Docs</span></a>
+  <button id="search" aria-label="Search documentation" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><span>Search documentation</span><kbd>/</kbd></button>
+  <a class="sdk" href="sdk.html">Python SDK</a>
+  <button id="theme" aria-label="Toggle dark mode" title="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="chapters" aria-label="Chapters"><section><h2>Get started</h2><a href="index.html">Overview</a><a href="quick-start.html">Quick start</a><a href="setup.html">Install Tori</a></section><section><h2>Capture</h2><a href="capture.html">Capture traffic</a><a href="process.html">Capture a process</a><a href="https.html">Inspect HTTPS</a><a href="workspace.html">Sessions and layout</a></section><section><h2>Inspect</h2><a href="filters.html">Filter and find sessions</a><a href="search.html">Search headers and bodies</a><a href="inspectors.html">Inspect messages</a><a href="diagnostics.html">Diagnose an exchange</a><a href="messages.html">WebSocket, SSE and gRPC</a><a href="schema-manager.html">Protobuf Schema Manager</a></section><section><h2>Work with traffic</h2><a href="breakpoints.html" aria-current="page">Pause and edit live traffic</a><a href="autoresponder.html">AutoResponder</a><a href="network.html">Simulate a slow network</a><a href="rewrites.html">Rewrite live requests</a><a href="replay.html">Replay a request</a><a href="composer.html">Compose and edit requests</a></section><section><h2>Sessions</h2><a href="organize.html">Bookmarks and collections</a><a href="compare.html">Compare and generate code</a><a href="archives.html">Open and save sessions</a><a href="storage.html">Manage capture storage</a></section><section><h2>Python plugins</h2><a href="plugins.html">Use Python plugins</a><a href="first-plugin.html">Your first plugin</a><a href="protobuf.html">Decode protobuf</a><a href="binary.html">Decode binary formats</a><a href="actions.html">Columns and actions</a><a href="hooks.html">Live request and response hooks</a><a href="plugin-testing.html">Package and debug plugins</a><a href="sdk.html">Python SDK reference</a></section><section><h2>Reference</h2><a href="shortcuts.html">Keyboard shortcuts</a><a href="maintenance.html">Updates and maintenance</a><a href="troubleshooting.html">Troubleshooting</a></section></nav>
+  <main id="main" tabindex="-1">
+    <div class="group">Work with traffic</div>
+    <article><h1 id="pause-and-edit-live-traffic">Pause and edit live traffic</h1>
+<p>A breakpoint lets you change a request on its way to the server or a response on its way to the client. The original client waits while you decide. Use a test client and a narrow rule.</p>
+<h2 id="pause-a-request">Pause a request<a class="anchor" href="#pause-a-request" aria-label="Link to Pause a request">#</a></h2>
+<p>Start the <a href="capture.html#capture-one-client">local server and curl exercise</a> first. Keep <strong>System proxy</strong> off. Use curl again for the following steps. Replays and Composer requests skip live breakpoints.</p>
+<ol>
+<li>Choose <strong>Extras → Breakpoints</strong>, or <strong>Breakpoints</strong> if you pinned it to the toolbar. Under <strong>Pause traffic</strong>, choose <strong>Before Requests</strong>. Enter <code>~u ^http://127[.]0[.]0[.]1:8090/demo</code>. Leaving the expression empty would match all eligible traffic.</li>
+<li>Choose <strong>Set rule</strong>. Run the same curl command again. The terminal should wait. Find the paused <strong>Request</strong> above the status bar.</li>
+<li>Choose <strong>Inspect</strong> to select it. If it’s hidden, pause your grid filters. Choose <strong>Edit…</strong> on the queued request.</li>
+<li>Change the path from <code>/demo?format=text</code> to <code>/demo?format=edited</code>. Add <code>X-Test: edited</code> on its own line in <strong>Headers</strong>. Choose <strong>Run to Completion</strong>.</li>
+<li>Check the server terminal for the changed path and <strong>Request → Headers</strong> for the new field. The client still gets <code>Hello from Tori</code>.</li>
+</ol>
+<p>The request editor permits path and query changes on the same scheme, host and port. Choose <a href="composer.html">Composer</a> for a different destination. <strong>Cancel</strong> closes the editor while the pause remains active. Use <strong>Run to Completion</strong> on the queue to continue without edits, or <strong>Abort</strong> to stop the exchange.</p>
+<h2 id="simulate-an-error-response">Simulate an error response<a class="anchor" href="#simulate-an-error-response" aria-label="Link to Simulate an error response">#</a></h2>
+<ol>
+<li>In <strong>Breakpoints</strong>, choose <strong>After Responses</strong>, keep the same URL expression and click <strong>Set rule</strong>. Issue a fresh curl request. Add <code>-i</code> to curl to print the status and headers too.</li>
+<li>In the queued <strong>Response</strong>, choose <strong>Edit…</strong>. Set <strong>Status</strong> to <code>503</code>, <strong>Reason</strong> to <code>Service Unavailable</code> and <strong>Body</strong> to <code>Try again later</code>.</li>
+<li>Choose <strong>Run to Completion</strong>. The client receives the edited response. The local server log still shows a successful GET because the server had already replied.</li>
+</ol>
+<p>Response edits accept final statuses 200–599. A response to HEAD or one with status 204, 205 or 304 requires an empty body. See <a href="composer.html#editor-rules">editor limits</a> for encoding and size restrictions.</p>
+<h2 id="end-the-rule">End the rule<a class="anchor" href="#end-the-rule" aria-label="Link to End the rule">#</a></h2>
+<p>Select <strong>Off</strong> and <strong>Set rule</strong>. Resolve any items already in the queue individually. Send one more GET and check that it returns immediately. Stop the server with <strong>Ctrl+C</strong> when done.</p>
+<blockquote>
+<p><strong>A pause expires after two minutes.</strong> Tori aborts unattended pauses. A client can time out sooner. Aborting a response cannot undo an operation that already reached the server.</p>
+</blockquote>
+<h2 id="understand-skipped-requests">Understand skipped requests<a class="anchor" href="#understand-skipped-requests" aria-label="Link to Understand skipped requests">#</a></h2>
+<p>The queue shares a 16-message and 64 MiB body budget with requests being checked. A full queue or a slow expression can increase the skipped count. Reduce traffic or narrow the expression. Upgrades, CONNECT tunnels, streamed messages and replays are ineligible. Enabled <a href="hooks.html">live hooks</a> run before breakpoint matching. A grid filter never acts as a breakpoint rule.</p>
+</article>
+    <nav class="pager" aria-label="Continue reading"><a href="schema-manager.html" rel="prev"><small>← Previous</small>Protobuf Schema Manager</a><a href="autoresponder.html" rel="next"><small>Next →</small>AutoResponder</a></nav>
+  </main>
+  <aside><nav aria-label="On this page">
+    <h2>On this page</h2>
+    <a href="#pause-a-request">Pause a request</a><a href="#simulate-an-error-response">Simulate an error response</a><a href="#end-the-rule">End the rule</a><a href="#understand-skipped-requests">Understand skipped requests</a>
+  </nav>
+  <a class="download" download href="tori-sample.har"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Sample capture</a>
+  </aside>
+</div>
+<dialog id="finder" aria-label="Search documentation">
+  <div class="query"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><input autofocus autocomplete="off" type="search" aria-label="Search guides" placeholder="Search guides and examples">
+  <button aria-label="Close search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button></div>
+  <p role="status"></p><div id="results"></div>
+</dialog>
+</body>
+</html>

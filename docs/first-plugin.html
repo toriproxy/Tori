@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your first plugin · Tori Docs</title>
+  <meta name="description" content="Build a response tab that identifies the books in the sample capture. You need a running Tori window and a text editor. Tori supplies Python and the tori module through its engine.">
+  <link rel="icon" href="tori.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="search-index.js" defer></script>
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="top">
+  <button id="menu" aria-controls="chapters" aria-expanded="false" aria-label="Toggle navigation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html" aria-label="Tori homepage"><img src="tori.png" width="32" height="32" alt="">Tori <span>Docs</span></a>
+  <button id="search" aria-label="Search documentation" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><span>Search documentation</span><kbd>/</kbd></button>
+  <a class="sdk" href="sdk.html">Python SDK</a>
+  <button id="theme" aria-label="Toggle dark mode" title="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="chapters" aria-label="Chapters"><section><h2>Get started</h2><a href="index.html">Overview</a><a href="quick-start.html">Quick start</a><a href="setup.html">Install Tori</a></section><section><h2>Capture</h2><a href="capture.html">Capture traffic</a><a href="process.html">Capture a process</a><a href="https.html">Inspect HTTPS</a><a href="workspace.html">Sessions and layout</a></section><section><h2>Inspect</h2><a href="filters.html">Filter and find sessions</a><a href="search.html">Search headers and bodies</a><a href="inspectors.html">Inspect messages</a><a href="diagnostics.html">Diagnose an exchange</a><a href="messages.html">WebSocket, SSE and gRPC</a><a href="schema-manager.html">Protobuf Schema Manager</a></section><section><h2>Work with traffic</h2><a href="breakpoints.html">Pause and edit live traffic</a><a href="autoresponder.html">AutoResponder</a><a href="network.html">Simulate a slow network</a><a href="rewrites.html">Rewrite live requests</a><a href="replay.html">Replay a request</a><a href="composer.html">Compose and edit requests</a></section><section><h2>Sessions</h2><a href="organize.html">Bookmarks and collections</a><a href="compare.html">Compare and generate code</a><a href="archives.html">Open and save sessions</a><a href="storage.html">Manage capture storage</a></section><section><h2>Python plugins</h2><a href="plugins.html">Use Python plugins</a><a href="first-plugin.html" aria-current="page">Your first plugin</a><a href="protobuf.html">Decode protobuf</a><a href="binary.html">Decode binary formats</a><a href="actions.html">Columns and actions</a><a href="hooks.html">Live request and response hooks</a><a href="plugin-testing.html">Package and debug plugins</a><a href="sdk.html">Python SDK reference</a></section><section><h2>Reference</h2><a href="shortcuts.html">Keyboard shortcuts</a><a href="maintenance.html">Updates and maintenance</a><a href="troubleshooting.html">Troubleshooting</a></section></nav>
+  <main id="main" tabindex="-1">
+    <div class="group">Python plugins</div>
+    <article><h1 id="your-first-plugin">Your first plugin</h1>
+<p>Build a response tab that identifies the books in the <a href="quick-start.html">sample capture</a>. You need a running Tori window and a text editor. Tori supplies Python and the <code>tori</code> module through its engine.</p>
+<h2 id="start-with-the-generated-file">Start with the generated file<a class="anchor" href="#start-with-the-generated-file" aria-label="Link to Start with the generated file">#</a></h2>
+<ol>
+<li>Open the <a download href="tori-sample.har">sample HAR</a> in Tori. Check that you can see the successful <code>GET /books</code> and the <code>404</code> for <code>/books/99</code>. Clear any body search so it doesn’t override your tab selection.</li>
+<li>Choose <strong>Settings → Plugins… → New plugin…</strong>. Tori opens a numbered file such as <code>inspector_1.py</code>. Keep its path and save it as plain UTF-8 text.</li>
+<li>In the generated file, change <code>https://example.com/</code> to <code>https://api.example.test/books</code>. Save. <a href="plugins.html#install-a-file-or-folder">Review the code and enable the entry</a>.</li>
+<li>Select either book request. Open <strong>Hello</strong> to see the method, side and URL. Look in <strong>Log</strong> for <code>Inspecting</code>. Select <code>/lists</code> and verify that the tab disappears.</li>
+</ol>
+<p>The starter uses a URL prefix, so both book requests match on both sides. Next, restrict the tab to the successful collection response.</p>
+<h2 id="match-one-response">Match one response<a class="anchor" href="#match-one-response" aria-label="Link to Match one response">#</a></h2>
+<p>Disable the starter. Replace its entire contents with this file, save and enable it again. You can also download the example as <code>books.py</code> and install that file instead. Enable only one copy.</p>
+<div class="snippet"><div class="code-bar"><span>books.py</span><a href="examples/books.py" download><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Download</a>
+      <button class="copy" type="button" aria-live="polite">Copy</button></div>
+      <pre tabindex="0"><code><span class="hljs-keyword">import</span> json
+<span class="hljs-keyword">from</span> urllib.parse <span class="hljs-keyword">import</span> urlsplit
+
+<span class="hljs-keyword">from</span> tori <span class="hljs-keyword">import</span> inspector, views
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">matches</span>(<span class="hljs-params">flow, side</span>):
+    <span class="hljs-keyword">if</span> side != <span class="hljs-string">&quot;response&quot;</span> <span class="hljs-keyword">or</span> <span class="hljs-keyword">not</span> flow.response:
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
+    url = urlsplit(flow.request.url)
+    media = flow.response.headers.get(<span class="hljs-string">&quot;content-type&quot;</span>, <span class="hljs-string">&quot;&quot;</span>).split(<span class="hljs-string">&quot;;&quot;</span>)[<span class="hljs-number">0</span>]
+    <span class="hljs-keyword">return</span> (
+        url.hostname == <span class="hljs-string">&quot;api.example.test&quot;</span>
+        <span class="hljs-keyword">and</span> url.path == <span class="hljs-string">&quot;/books&quot;</span>
+        <span class="hljs-keyword">and</span> flow.response.status == <span class="hljs-number">200</span>
+        <span class="hljs-keyword">and</span> media.strip().lower() == <span class="hljs-string">&quot;application/json&quot;</span>
+    )
+
+
+<span class="hljs-meta">@inspector(<span class="hljs-params"><span class="hljs-string">&quot;Books&quot;</span>, <span class="hljs-keyword">match</span>=matches, priority=<span class="hljs-number">10</span></span>)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">books</span>(<span class="hljs-params">flow, side</span>):
+    <span class="hljs-keyword">try</span>:
+        data = flow.body(side)
+        <span class="hljs-keyword">if</span> <span class="hljs-built_in">len</span>(data) &gt; <span class="hljs-number">256_000</span>:
+            <span class="hljs-keyword">return</span> views.text(<span class="hljs-string">&quot;Choose a smaller catalog.&quot;</span>)
+        items = json.loads(data)[<span class="hljs-string">&quot;books&quot;</span>]
+        <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> <span class="hljs-built_in">isinstance</span>(items, <span class="hljs-built_in">list</span>):
+            <span class="hljs-keyword">return</span> views.text(<span class="hljs-string">&quot;Expected a list of books.&quot;</span>)
+        rows = [[item[<span class="hljs-string">&quot;id&quot;</span>], <span class="hljs-built_in">str</span>(item[<span class="hljs-string">&quot;title&quot;</span>])[:<span class="hljs-number">120</span>]] <span class="hljs-keyword">for</span> item <span class="hljs-keyword">in</span> items[:<span class="hljs-number">100</span>]]
+    <span class="hljs-keyword">except</span> Exception <span class="hljs-keyword">as</span> error:
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Cannot read catalog&quot;</span>, <span class="hljs-built_in">type</span>(error).__name__)
+        <span class="hljs-keyword">return</span> views.text(<span class="hljs-string">&quot;Check the response body and the books field.&quot;</span>)
+
+    tags = flow.request.query.getall(<span class="hljs-string">&quot;tag&quot;</span>, [])
+    <span class="hljs-keyword">return</span> views.tabs({
+        <span class="hljs-string">&quot;Summary&quot;</span>: views.kv({<span class="hljs-string">&quot;Books&quot;</span>: <span class="hljs-built_in">len</span>(items), <span class="hljs-string">&quot;Tags&quot;</span>: <span class="hljs-string">&quot;, &quot;</span>.join(tags)}),
+        <span class="hljs-string">&quot;Titles&quot;</span>: views.table([<span class="hljs-string">&quot;ID&quot;</span>, <span class="hljs-string">&quot;Title&quot;</span>], rows),
+    })</code></pre></div><h2 id="read-the-result">Read the result<a class="anchor" href="#read-the-result" aria-label="Link to Read the result">#</a></h2>
+<p>Select the <code>200</code> lookup. Under <strong>Response → Books</strong>, <strong>Summary</strong> should show <strong>Books</strong> <code>2</code> and <strong>Tags</strong> <code>art, travel</code>. Open <strong>Titles</strong> to see rows <code>7 · Night Train</code> and <code>8 · City Atlas</code>. The request side, <code>/books/99</code> and <code>/lists</code> should have no <strong>Books</strong> tab.</p>
+<ul>
+<li><code>matches</code> examines metadata. It checks the side and response first, then the exact host, path, status and media type. No body decoding happens during matching.</li>
+<li><code>@inspector</code> registers a tab. A higher integer priority sorts it ahead of other matches. Tori supplies a read-only snapshot called <code>flow</code> and the matched <code>side</code> when decoding.</li>
+<li><code>flow.body(side)</code> returns bytes after HTTP content decoding. The example limits input, keeps output small and reports malformed data without printing its contents.</li>
+<li><code>getall</code> preserves both <code>tag</code> values. The table contains at most 100 entries, while the summary counts the entire list.</li>
+</ul>
+<h2 id="make-a-change-and-test-it">Make a change and test it<a class="anchor" href="#make-a-change-and-test-it" aria-label="Link to Make a change and test it">#</a></h2>
+<p>Rename the tab from <code>&quot;Books&quot;</code> to <code>&quot;Library&quot;</code> in the decorator and save your own reviewed file. The open inspector should refresh after reload. If it doesn’t, check <strong>Settings → Plugins… → Log</strong> and make sure you edited the enabled path. Restore the name, then disable the plugin when you’re done.</p>
+<p>Next, try a <a href="protobuf.html">schema-aware decoder</a> or <a href="actions.html">turn selected sessions into a report</a>.</p>
+</article>
+    <nav class="pager" aria-label="Continue reading"><a href="plugins.html" rel="prev"><small>← Previous</small>Use Python plugins</a><a href="protobuf.html" rel="next"><small>Next →</small>Decode protobuf</a></nav>
+  </main>
+  <aside><nav aria-label="On this page">
+    <h2>On this page</h2>
+    <a href="#start-with-the-generated-file">Start with the generated file</a><a href="#match-one-response">Match one response</a><a href="#read-the-result">Read the result</a><a href="#make-a-change-and-test-it">Make a change and test it</a>
+  </nav>
+  <a class="download" download href="tori-sample.har"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Sample capture</a>
+  </aside>
+</div>
+<dialog id="finder" aria-label="Search documentation">
+  <div class="query"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><input autofocus autocomplete="off" type="search" aria-label="Search guides" placeholder="Search guides and examples">
+  <button aria-label="Close search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button></div>
+  <p role="status"></p><div id="results"></div>
+</dialog>
+</body>
+</html>

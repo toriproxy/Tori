@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulate a slow network · Tori Docs</title>
+  <meta name="description" content="Use Extras → Debug to add latency or limit upload and download rates. This affects eligible requests across the capture. Keep System proxy off and use just one test client.">
+  <link rel="icon" href="tori.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="search-index.js" defer></script>
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="top">
+  <button id="menu" aria-controls="chapters" aria-expanded="false" aria-label="Toggle navigation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html" aria-label="Tori homepage"><img src="tori.png" width="32" height="32" alt="">Tori <span>Docs</span></a>
+  <button id="search" aria-label="Search documentation" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><span>Search documentation</span><kbd>/</kbd></button>
+  <a class="sdk" href="sdk.html">Python SDK</a>
+  <button id="theme" aria-label="Toggle dark mode" title="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="chapters" aria-label="Chapters"><section><h2>Get started</h2><a href="index.html">Overview</a><a href="quick-start.html">Quick start</a><a href="setup.html">Install Tori</a></section><section><h2>Capture</h2><a href="capture.html">Capture traffic</a><a href="process.html">Capture a process</a><a href="https.html">Inspect HTTPS</a><a href="workspace.html">Sessions and layout</a></section><section><h2>Inspect</h2><a href="filters.html">Filter and find sessions</a><a href="search.html">Search headers and bodies</a><a href="inspectors.html">Inspect messages</a><a href="diagnostics.html">Diagnose an exchange</a><a href="messages.html">WebSocket, SSE and gRPC</a><a href="schema-manager.html">Protobuf Schema Manager</a></section><section><h2>Work with traffic</h2><a href="breakpoints.html">Pause and edit live traffic</a><a href="autoresponder.html">AutoResponder</a><a href="network.html" aria-current="page">Simulate a slow network</a><a href="rewrites.html">Rewrite live requests</a><a href="replay.html">Replay a request</a><a href="composer.html">Compose and edit requests</a></section><section><h2>Sessions</h2><a href="organize.html">Bookmarks and collections</a><a href="compare.html">Compare and generate code</a><a href="archives.html">Open and save sessions</a><a href="storage.html">Manage capture storage</a></section><section><h2>Python plugins</h2><a href="plugins.html">Use Python plugins</a><a href="first-plugin.html">Your first plugin</a><a href="protobuf.html">Decode protobuf</a><a href="binary.html">Decode binary formats</a><a href="actions.html">Columns and actions</a><a href="hooks.html">Live request and response hooks</a><a href="plugin-testing.html">Package and debug plugins</a><a href="sdk.html">Python SDK reference</a></section><section><h2>Reference</h2><a href="shortcuts.html">Keyboard shortcuts</a><a href="maintenance.html">Updates and maintenance</a><a href="troubleshooting.html">Troubleshooting</a></section></nav>
+  <main id="main" tabindex="-1">
+    <div class="group">Work with traffic</div>
+    <article><h1 id="simulate-a-slow-network">Simulate a slow network</h1>
+<p>Use <strong>Extras → Debug</strong> to add latency or limit upload and download rates. This affects eligible requests across the capture. Keep <strong>System proxy</strong> off and use just one test client.</p>
+<h2 id="measure-a-delay">Measure a delay<a class="anchor" href="#measure-a-delay" aria-label="Link to Measure a delay">#</a></h2>
+<ol>
+<li>Start the <a href="capture.html#capture-one-client">local server</a> and run the curl command. Check the session’s <strong>Request → Statistics</strong> for a baseline. Leave breakpoints off so a pause doesn’t affect the measurement.</li>
+<li>Open <strong>Extras → Debug</strong>. Under <strong>Simulate slow connections</strong>, choose <strong>Latency only</strong>. Change <strong>Latency (ms)</strong> to <code>1000</code>. Check that simulation is enabled and select <strong>Apply</strong>.</li>
+<li>Run the same curl command again. Expect roughly one extra second across the request and response. Select the new row and look for the two simulated waits in <strong>Statistics</strong>.</li>
+<li>Try <code>10000</code> ms and apply. While a request is waiting, click <strong>Stop all</strong>. The request can now continue immediately. This also turns off <a href="rewrites.html">rewrites</a>. AutoResponder and breakpoints have separate controls.</li>
+</ol>
+<h2 id="limit-throughput">Limit throughput<a class="anchor" href="#limit-throughput" aria-label="Link to Limit throughput">#</a></h2>
+<p>Choose <strong>Slow 3G</strong> or <strong>56k modem</strong> and apply. For a clearer difference, try a larger file on a test server you control. Edit the download and upload rates independently. Each uses decimal kilobits per second. Zero removes that limit.</p>
+<p>For example, 100,000 bytes at 400 kbit/s adds about two seconds to a response before latency. Each direction waits for its buffered body’s transfer time plus half the configured latency, capped at 60 seconds per direction. This models elapsed time for each message. It does not pace individual packets or divide one bandwidth allowance among connections.</p>
+<h2 id="understand-the-counters">Understand the counters<a class="anchor" href="#understand-the-counters" aria-label="Link to Understand the counters">#</a></h2>
+<p>Simulation covers buffered live HTTP, decrypted HTTPS and <a href="autoresponder.html">mock responses</a>. Replay, Composer, tunnels, upgrades and streaming bodies bypass it. Tori can hold up to 64 concurrent waits and 64 MiB of body data. Check the skipped count if an expected delay is missing.</p>
+<p><strong>Apply</strong> releases existing waits and resets counters. <strong>Discard</strong> restores the last applied settings. To turn off only simulation, uncheck <strong>Simulate slow connections</strong> and apply. Closing the pane leaves it running. Settings expire when the engine stops.</p>
+</article>
+    <nav class="pager" aria-label="Continue reading"><a href="autoresponder.html" rel="prev"><small>← Previous</small>AutoResponder</a><a href="rewrites.html" rel="next"><small>Next →</small>Rewrite live requests</a></nav>
+  </main>
+  <aside><nav aria-label="On this page">
+    <h2>On this page</h2>
+    <a href="#measure-a-delay">Measure a delay</a><a href="#limit-throughput">Limit throughput</a><a href="#understand-the-counters">Understand the counters</a>
+  </nav>
+  <a class="download" download href="tori-sample.har"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Sample capture</a>
+  </aside>
+</div>
+<dialog id="finder" aria-label="Search documentation">
+  <div class="query"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><input autofocus autocomplete="off" type="search" aria-label="Search guides" placeholder="Search guides and examples">
+  <button aria-label="Close search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button></div>
+  <p role="status"></p><div id="results"></div>
+</dialog>
+</body>
+</html>

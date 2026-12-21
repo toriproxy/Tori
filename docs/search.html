@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search headers and bodies · Tori Docs</title>
+  <meta name="description" content="Open Filters and use the Search in selector for a query that goes beyond the URL. You can apply one advanced search at a time alongside the field filters. Clear earlier conditions before trying the examples.">
+  <link rel="icon" href="tori.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="search-index.js" defer></script>
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="top">
+  <button id="menu" aria-controls="chapters" aria-expanded="false" aria-label="Toggle navigation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html" aria-label="Tori homepage"><img src="tori.png" width="32" height="32" alt="">Tori <span>Docs</span></a>
+  <button id="search" aria-label="Search documentation" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><span>Search documentation</span><kbd>/</kbd></button>
+  <a class="sdk" href="sdk.html">Python SDK</a>
+  <button id="theme" aria-label="Toggle dark mode" title="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="chapters" aria-label="Chapters"><section><h2>Get started</h2><a href="index.html">Overview</a><a href="quick-start.html">Quick start</a><a href="setup.html">Install Tori</a></section><section><h2>Capture</h2><a href="capture.html">Capture traffic</a><a href="process.html">Capture a process</a><a href="https.html">Inspect HTTPS</a><a href="workspace.html">Sessions and layout</a></section><section><h2>Inspect</h2><a href="filters.html">Filter and find sessions</a><a href="search.html" aria-current="page">Search headers and bodies</a><a href="inspectors.html">Inspect messages</a><a href="diagnostics.html">Diagnose an exchange</a><a href="messages.html">WebSocket, SSE and gRPC</a><a href="schema-manager.html">Protobuf Schema Manager</a></section><section><h2>Work with traffic</h2><a href="breakpoints.html">Pause and edit live traffic</a><a href="autoresponder.html">AutoResponder</a><a href="network.html">Simulate a slow network</a><a href="rewrites.html">Rewrite live requests</a><a href="replay.html">Replay a request</a><a href="composer.html">Compose and edit requests</a></section><section><h2>Sessions</h2><a href="organize.html">Bookmarks and collections</a><a href="compare.html">Compare and generate code</a><a href="archives.html">Open and save sessions</a><a href="storage.html">Manage capture storage</a></section><section><h2>Python plugins</h2><a href="plugins.html">Use Python plugins</a><a href="first-plugin.html">Your first plugin</a><a href="protobuf.html">Decode protobuf</a><a href="binary.html">Decode binary formats</a><a href="actions.html">Columns and actions</a><a href="hooks.html">Live request and response hooks</a><a href="plugin-testing.html">Package and debug plugins</a><a href="sdk.html">Python SDK reference</a></section><section><h2>Reference</h2><a href="shortcuts.html">Keyboard shortcuts</a><a href="maintenance.html">Updates and maintenance</a><a href="troubleshooting.html">Troubleshooting</a></section></nav>
+  <main id="main" tabindex="-1">
+    <div class="group">Inspect</div>
+    <article><h1 id="search-headers-and-bodies">Search headers and bodies</h1>
+<p>Open <strong>Filters</strong> and use the <strong>Search in</strong> selector for a query that goes beyond the URL. You can apply one advanced search at a time alongside the <a href="filters.html">field filters</a>. Clear earlier conditions before trying the examples.</p>
+<h2 id="trace-a-request-id">Trace a request ID<a class="anchor" href="#trace-a-request-id" aria-label="Link to Trace a request ID">#</a></h2>
+<ol>
+<li>In the <a href="quick-start.html">sample</a>, choose <strong>Response headers</strong>. Enter <code>sample-3</code> and choose <strong>Apply</strong>.</li>
+<li>Select the result and verify <code>X-Request-Id: sample-3</code> in <strong>Response → Headers</strong>. The corresponding request is <code>GET /books/99</code>.</li>
+<li>Change the scope to <strong>Request headers</strong> and try <code>application/x-www-form-urlencoded</code>. Apply it to find the POST instead.</li>
+</ol>
+<p>These scopes search literal text in header names and values, including repeated headers and trailers. Comparison ignores case. A response header search only reads the response side.</p>
+<h2 id="find-a-value-across-sessions">Find a value across sessions<a class="anchor" href="#find-a-value-across-sessions" aria-label="Link to Find a value across sessions">#</a></h2>
+<p>Choose <strong>Response body</strong>, enter <code>Night Train</code> and click <strong>Apply</strong>. Select the matching row to reveal the hit in <strong>TextView</strong>, even if you usually hide that tab. Switch to <strong>Request body</strong> and search <code>book=8</code> to find a submitted form field.</p>
+<p>The engine checks retained text in memory and temporary storage up to 16 MiB per body. A skipped count can include binary, too large, undecodable or unavailable bodies. Zero matches with skipped rows leaves some sessions unexamined. Inspect those rows individually in <a href="inspectors.html#compare-decoded-and-stored-bytes">HexView</a> where possible.</p>
+<h2 id="search-one-body">Search one body<a class="anchor" href="#search-one-body" aria-label="Link to Search one body">#</a></h2>
+<p>Select <strong>TextView</strong> or <strong>SyntaxView</strong> on the relevant side. Use <strong>Find in body</strong>, or press <strong>Ctrl+F</strong> or <strong>⌘F</strong> with focus inside that view. Enter a literal phrase. The count here is occurrences in this body. <strong>Enter</strong> and <strong>Shift+Enter</strong> move between hits. <strong>Escape</strong> clears the field. <strong>Find in preview</strong> means only the displayed portion is available.</p>
+<h2 id="write-an-expression">Write an expression<a class="anchor" href="#write-an-expression" aria-label="Link to Write an expression">#</a></h2>
+<p>Select <strong>Expression</strong>, enter a pattern and use <strong>Check</strong> to validate the syntax before <strong>Apply</strong>. Check leaves your current results in place. These examples work on the sample.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>~d api\.example\.test &amp; ~c 404</code></td>
+<td>The missing book</td>
+</tr>
+<tr>
+<td><code>~m POST &amp; ~u /lists</code></td>
+<td>The form submission</td>
+</tr>
+<tr>
+<td><code>~ts application/json &amp; !~c 404</code></td>
+<td>Both successful JSON responses</td>
+</tr>
+<tr>
+<td><code>~u /books &amp; (~c 200 | ~c 404)</code></td>
+<td>Both book lookups</td>
+</tr>
+</tbody></table></div>
+<p>Use <code>&amp;</code> for AND, <code>|</code> for OR, <code>!</code> for negation and parentheses to group alternatives. Quote a regex containing spaces or parentheses. See the <a href="https://docs.mitmproxy.org/stable/concepts/filters/">mitmproxy expression syntax</a> for operator meanings. Tori evaluates a subset against HTTP session details. Body operators (<code>~b</code>, <code>~bq</code>, <code>~bs</code>) and <code>~meta</code> are unavailable. Use the dedicated body scopes instead.</p>
+<h2 id="follow-live-results">Follow live results<a class="anchor" href="#follow-live-results" aria-label="Link to Follow live results">#</a></h2>
+<p>Advanced queries accept up to 512 characters. Progress appears while Tori scans retained sessions. Choose <strong>Cancel</strong> to stop the scan. An applied search follows live changes. If <strong>Live search stopped</strong> appears, apply the query again. Remove its chip before starting an unrelated investigation.</p>
+</article>
+    <nav class="pager" aria-label="Continue reading"><a href="filters.html" rel="prev"><small>← Previous</small>Filter and find sessions</a><a href="inspectors.html" rel="next"><small>Next →</small>Inspect messages</a></nav>
+  </main>
+  <aside><nav aria-label="On this page">
+    <h2>On this page</h2>
+    <a href="#trace-a-request-id">Trace a request ID</a><a href="#find-a-value-across-sessions">Find a value across sessions</a><a href="#search-one-body">Search one body</a><a href="#write-an-expression">Write an expression</a><a href="#follow-live-results">Follow live results</a>
+  </nav>
+  <a class="download" download href="tori-sample.har"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Sample capture</a>
+  </aside>
+</div>
+<dialog id="finder" aria-label="Search documentation">
+  <div class="query"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><input autofocus autocomplete="off" type="search" aria-label="Search guides" placeholder="Search guides and examples">
+  <button aria-label="Close search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button></div>
+  <p role="status"></p><div id="results"></div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Use Python plugins · Tori Docs</title>
+  <meta name="description" content="Plugins add new ways to read, summarize, export or change HTTP traffic. Tori discovers Python files in your plugin folders. You decide which ones may run.">
+  <link rel="icon" href="tori.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="search-index.js" defer></script>
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="top">
+  <button id="menu" aria-controls="chapters" aria-expanded="false" aria-label="Toggle navigation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html" aria-label="Tori homepage"><img src="tori.png" width="32" height="32" alt="">Tori <span>Docs</span></a>
+  <button id="search" aria-label="Search documentation" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><span>Search documentation</span><kbd>/</kbd></button>
+  <a class="sdk" href="sdk.html">Python SDK</a>
+  <button id="theme" aria-label="Toggle dark mode" title="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="chapters" aria-label="Chapters"><section><h2>Get started</h2><a href="index.html">Overview</a><a href="quick-start.html">Quick start</a><a href="setup.html">Install Tori</a></section><section><h2>Capture</h2><a href="capture.html">Capture traffic</a><a href="process.html">Capture a process</a><a href="https.html">Inspect HTTPS</a><a href="workspace.html">Sessions and layout</a></section><section><h2>Inspect</h2><a href="filters.html">Filter and find sessions</a><a href="search.html">Search headers and bodies</a><a href="inspectors.html">Inspect messages</a><a href="diagnostics.html">Diagnose an exchange</a><a href="messages.html">WebSocket, SSE and gRPC</a><a href="schema-manager.html">Protobuf Schema Manager</a></section><section><h2>Work with traffic</h2><a href="breakpoints.html">Pause and edit live traffic</a><a href="autoresponder.html">AutoResponder</a><a href="network.html">Simulate a slow network</a><a href="rewrites.html">Rewrite live requests</a><a href="replay.html">Replay a request</a><a href="composer.html">Compose and edit requests</a></section><section><h2>Sessions</h2><a href="organize.html">Bookmarks and collections</a><a href="compare.html">Compare and generate code</a><a href="archives.html">Open and save sessions</a><a href="storage.html">Manage capture storage</a></section><section><h2>Python plugins</h2><a href="plugins.html" aria-current="page">Use Python plugins</a><a href="first-plugin.html">Your first plugin</a><a href="protobuf.html">Decode protobuf</a><a href="binary.html">Decode binary formats</a><a href="actions.html">Columns and actions</a><a href="hooks.html">Live request and response hooks</a><a href="plugin-testing.html">Package and debug plugins</a><a href="sdk.html">Python SDK reference</a></section><section><h2>Reference</h2><a href="shortcuts.html">Keyboard shortcuts</a><a href="maintenance.html">Updates and maintenance</a><a href="troubleshooting.html">Troubleshooting</a></section></nav>
+  <main id="main" tabindex="-1">
+    <div class="group">Python plugins</div>
+    <article><h1 id="use-python-plugins">Use Python plugins</h1>
+<p>Plugins add new ways to read, summarize, export or change HTTP traffic. Tori discovers Python files in your plugin folders. You decide which ones may run.</p>
+<h2 id="choose-an-extension">Choose an extension<a class="anchor" href="#choose-an-extension" aria-label="Link to Choose an extension">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>I want to…</th>
+<th>Use</th>
+<th>Try it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Read a custom payload in a new tab</td>
+<td><code>@inspector</code></td>
+<td><a href="first-plugin.html">Build a Books inspector</a></td>
+</tr>
+<tr>
+<td>Turn field numbers into names</td>
+<td><code>decode_proto</code></td>
+<td><a href="protobuf.html">Decode a greeting</a></td>
+</tr>
+<tr>
+<td>Read MessagePack or a binary header</td>
+<td><code>flow.body</code></td>
+<td><a href="binary.html">Decode binary formats</a></td>
+</tr>
+<tr>
+<td>See a value beside each session</td>
+<td><code>@column</code></td>
+<td><a href="actions.html#add-a-column">Add a Format column</a></td>
+</tr>
+<tr>
+<td>Summarize or export selected rows</td>
+<td><code>@action</code></td>
+<td><a href="actions.html#export-a-small-report">Export a report</a></td>
+</tr>
+<tr>
+<td>Tag or change live messages</td>
+<td><code>@on_request</code> and <code>@on_response</code></td>
+<td><a href="hooks.html">Try a local rule</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="review-code-before-enabling-it">Review code before enabling it<a class="anchor" href="#review-code-before-enabling-it" aria-label="Link to Review code before enabling it">#</a></h2>
+<blockquote>
+<p><strong>A plugin runs as your account.</strong> It can read traffic, access files, send network requests and modify live messages. A separate worker limits delays and isolates failures. It provides no permission sandbox. Inspect the source, packaged libraries and who can edit the folder.</p>
+</blockquote>
+<p>An enabled plugin reloads when files change, including changes made by someone else. A matching predicate controls when a tab appears. It does not restrict what the Python code is allowed to do. Disable unneeded plugins before handling private traffic.</p>
+<h2 id="install-a-file-or-folder">Install a file or folder<a class="anchor" href="#install-a-file-or-folder" aria-label="Link to Install a file or folder">#</a></h2>
+<ol>
+<li>Open <strong>Settings → Plugins… → Open plugins folder</strong>. The panel shows the exact path. Copy a reviewed <code>.py</code> file there, or copy a complete <a href="plugin-testing.html#organize-a-package">plugin package</a> including its <code>__init__.py</code>.</li>
+<li>Alternatively, <strong>Add folder…</strong> lets you select an existing directory containing plugins. For a package, select its <strong>parent</strong> directory. Tori lists the plugins it discovers without running a newly discovered one.</li>
+<li>Check the displayed name, full path and files. Click the <strong>Disabled</strong> switch for the plugin you want. Confirm <strong>Enable</strong> in the native prompt only if the path is correct.</li>
+<li>Check for <strong>Enabled</strong> and the names of its registered tools. Select a matching session. Use <strong>Log</strong> beside the plugin for diagnostic output.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Default plugin folder</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Windows</td>
+<td><code>%APPDATA%\Tori\plugins</code></td>
+</tr>
+<tr>
+<td>macOS</td>
+<td><code>~/Library/Application Support/Tori/plugins</code></td>
+</tr>
+</tbody></table></div>
+<h2 id="disable-or-remove-a-plugin">Disable or remove a plugin<a class="anchor" href="#disable-or-remove-a-plugin" aria-label="Link to Disable or remove a plugin">#</a></h2>
+<p>Turn the <strong>Enabled</strong> switch off before replacing or deleting code. A disabled inspector disappears, and its live hooks stop applying to new messages. Changes already sent remain in effect. <strong>Remove folder</strong> stops discovery in an added directory and leaves its files on disk. To remove a plugin from the default directory, move its file or package outside the folder after disabling it.</p>
+<p>For a hands-on introduction, start with <a href="first-plugin.html">Your first plugin</a>. For signatures and limits, use the <a href="sdk.html">SDK reference</a>.</p>
+</article>
+    <nav class="pager" aria-label="Continue reading"><a href="storage.html" rel="prev"><small>← Previous</small>Manage capture storage</a><a href="first-plugin.html" rel="next"><small>Next →</small>Your first plugin</a></nav>
+  </main>
+  <aside><nav aria-label="On this page">
+    <h2>On this page</h2>
+    <a href="#choose-an-extension">Choose an extension</a><a href="#review-code-before-enabling-it">Review code before enabling it</a><a href="#install-a-file-or-folder">Install a file or folder</a><a href="#disable-or-remove-a-plugin">Disable or remove a plugin</a>
+  </nav>
+  <a class="download" download href="tori-sample.har"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Sample capture</a>
+  </aside>
+</div>
+<dialog id="finder" aria-label="Search documentation">
+  <div class="query"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><input autofocus autocomplete="off" type="search" aria-label="Search guides" placeholder="Search guides and examples">
+  <button aria-label="Close search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button></div>
+  <p role="status"></p><div id="results"></div>
+</dialog>
+</body>
+</html>

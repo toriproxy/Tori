@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebSocket, SSE and gRPC · Tori Docs</title>
+  <meta name="description" content="Select a streaming session and open Messages. Switch to Inspectors for the HTTP request, response headers and available trailers. The message list refreshes while visible. Selecting an older item keeps it in view while more arrive. Turn on Follow to jump back to the newest one.">
+  <link rel="icon" href="tori.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="search-index.js" defer></script>
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="top">
+  <button id="menu" aria-controls="chapters" aria-expanded="false" aria-label="Toggle navigation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html" aria-label="Tori homepage"><img src="tori.png" width="32" height="32" alt="">Tori <span>Docs</span></a>
+  <button id="search" aria-label="Search documentation" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><span>Search documentation</span><kbd>/</kbd></button>
+  <a class="sdk" href="sdk.html">Python SDK</a>
+  <button id="theme" aria-label="Toggle dark mode" title="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="chapters" aria-label="Chapters"><section><h2>Get started</h2><a href="index.html">Overview</a><a href="quick-start.html">Quick start</a><a href="setup.html">Install Tori</a></section><section><h2>Capture</h2><a href="capture.html">Capture traffic</a><a href="process.html">Capture a process</a><a href="https.html">Inspect HTTPS</a><a href="workspace.html">Sessions and layout</a></section><section><h2>Inspect</h2><a href="filters.html">Filter and find sessions</a><a href="search.html">Search headers and bodies</a><a href="inspectors.html">Inspect messages</a><a href="diagnostics.html">Diagnose an exchange</a><a href="messages.html" aria-current="page">WebSocket, SSE and gRPC</a><a href="schema-manager.html">Protobuf Schema Manager</a></section><section><h2>Work with traffic</h2><a href="breakpoints.html">Pause and edit live traffic</a><a href="autoresponder.html">AutoResponder</a><a href="network.html">Simulate a slow network</a><a href="rewrites.html">Rewrite live requests</a><a href="replay.html">Replay a request</a><a href="composer.html">Compose and edit requests</a></section><section><h2>Sessions</h2><a href="organize.html">Bookmarks and collections</a><a href="compare.html">Compare and generate code</a><a href="archives.html">Open and save sessions</a><a href="storage.html">Manage capture storage</a></section><section><h2>Python plugins</h2><a href="plugins.html">Use Python plugins</a><a href="first-plugin.html">Your first plugin</a><a href="protobuf.html">Decode protobuf</a><a href="binary.html">Decode binary formats</a><a href="actions.html">Columns and actions</a><a href="hooks.html">Live request and response hooks</a><a href="plugin-testing.html">Package and debug plugins</a><a href="sdk.html">Python SDK reference</a></section><section><h2>Reference</h2><a href="shortcuts.html">Keyboard shortcuts</a><a href="maintenance.html">Updates and maintenance</a><a href="troubleshooting.html">Troubleshooting</a></section></nav>
+  <main id="main" tabindex="-1">
+    <div class="group">Inspect</div>
+    <article><h1 id="websocket-sse-and-grpc">WebSocket, SSE and gRPC</h1>
+<p>Select a streaming session and open <strong>Messages</strong>. Switch to <strong>Inspectors</strong> for the HTTP request, response headers and available trailers. The message list refreshes while visible. Selecting an older item keeps it in view while more arrive. Turn on <strong>Follow</strong> to jump back to the newest one.</p>
+<h2 id="try-a-local-stream">Try a local stream<a class="anchor" href="#try-a-local-stream" aria-label="Link to Try a local stream">#</a></h2>
+<p>This optional exercise uses a local Python 3.12 environment and the <code>aiohttp</code> library. It sends synthetic traffic through the loopback proxy. Leave <strong>System proxy</strong> off, select <strong>Capture all</strong>, and disable breakpoints, rules and other live edits for the exercise. No certificate installation is needed.</p>
+<p>Download <a download href="examples/stream_demo.py">stream_demo.py</a> into a new folder. Open a terminal there. Run the block for your platform, replacing 8888 with the port shown in Tori. The dependency installation needs internet access.</p>
+<h3 id="windows-powershell">Windows PowerShell<a class="anchor" href="#windows-powershell" aria-label="Link to Windows PowerShell">#</a></h3>
+<div class="snippet"><div class="code-bar"><span>powershell</span>
+      <button class="copy" type="button" aria-live="polite">Copy</button></div>
+      <pre tabindex="0"><code>py <span class="hljs-literal">-3</span>.<span class="hljs-number">12</span> <span class="hljs-literal">-m</span> venv demo<span class="hljs-literal">-env</span>
+.\demo<span class="hljs-literal">-env</span>\Scripts\python.exe <span class="hljs-literal">-m</span> pip install aiohttp
+.\demo<span class="hljs-literal">-env</span>\Scripts\python.exe stream_demo.py <span class="hljs-literal">--port</span> <span class="hljs-number">8888</span></code></pre></div><h3 id="macos-terminal">macOS Terminal<a class="anchor" href="#macos-terminal" aria-label="Link to macOS Terminal">#</a></h3>
+<div class="snippet"><div class="code-bar"><span>sh</span>
+      <button class="copy" type="button" aria-live="polite">Copy</button></div>
+      <pre tabindex="0"><code>python3.12 -m venv demo-env
+./demo-env/bin/python -m pip install aiohttp
+./demo-env/bin/python stream_demo.py --port 8888</code></pre></div><p>The server closes automatically after the last event. The downloaded script and <code>demo-env</code> folder can be removed after the exercise.</p>
+<h2 id="follow-server-sent-events">Follow server-sent events<a class="anchor" href="#follow-server-sent-events" aria-label="Link to Follow server-sent events">#</a></h2>
+<p>Select <code>/events</code> while the demo is running. Expect a new <code>update</code> each second. Each event has an ID and two lines of data. Use <strong>↑</strong> and <strong>↓</strong> to move between rows. Watch the indicator change from Live to Ended after 45 events.</p>
+<p>Tori joins multiple data lines, carries the last event ID forward and skips comments. <strong>Filter previews</strong> searches retained previews, IDs and message types. Clear the field to restore the list. Grid body search does not search message histories.</p>
+<h2 id="inspect-a-websocket">Inspect a WebSocket<a class="anchor" href="#inspect-a-websocket" aria-label="Link to Inspect a WebSocket">#</a></h2>
+<p>Select <code>/socket</code>. Expect two text and two binary messages. Filter by <strong>Client</strong> or <strong>Server</strong> and try <code>north</code> in <strong>Filter previews</strong>. Clear the filter, select a binary message and choose <strong>Hex</strong>. Look for <code>0a 05 48 65 6c 6c 6f</code>. Switch to <strong>Protobuf (raw)</strong> and expand field 1 to read <code>Hello</code>.</p>
+<p>Tori reassembles text and binary messages and reports close information. Transport fragments, ping and pong do not get their own message rows.</p>
+<h2 id="decode-grpc-messages">Decode gRPC messages<a class="anchor" href="#decode-grpc-messages" aria-label="Link to Decode gRPC messages">#</a></h2>
+<p>Select <code>/demo.Greeter/Watch</code>. The sample sends gRPC envelopes over local HTTP. Look for one client and two server messages. The first server message uses gzip. Native gRPC, gRPC+proto and gRPC+json are supported. gRPC-Web uses a different format.</p>
+<ol>
+<li>Download the schema from <a href="protobuf.html#create-a-package">Create a package</a>. In <a href="schema-manager.html">Protobuf Schema Manager</a>, add a <strong>Response</strong> mapping with pattern <code>*/demo.Greeter/Watch</code>, file <code>greeting.proto</code> and type <code>example.Greeting</code>.</li>
+<li>Return to the server messages. Choose <strong>Auto</strong> and read <code>message</code> as <code>Hello</code> or <code>World</code>. The client side still uses raw fields. Use <strong>Both</strong> if both directions share a schema.</li>
+<li>Try <strong>Both</strong> with <code>*/socket</code> on a binary echo. Remove the test mappings when you finish.</li>
+</ol>
+<h2 id="understand-capture-limits">Understand capture limits<a class="anchor" href="#understand-capture-limits" aria-label="Link to Understand capture limits">#</a></h2>
+<p>Tori keeps up to 256 recent messages per session within a 4 MiB history budget. Add <code>--burst</code> to the final demo command to send 300 events quickly. Expect 256 retained, 44 discarded and a last ID of 300. Choose another row or <strong>Follow</strong> if your selection expires.</p>
+<p>Payloads over 1 MiB can be skipped. Text previews stop at 64 KiB and hex at 16 KiB. Check warnings for incomplete messages or unsupported compression. Message history stays in memory and is omitted from <a href="archives.html">HTTP archives</a>.</p>
+<p>A streamed side lacks a complete body for replay, body editing or whole-body plugins. Buffered tools can keep explicitly sized bodies up to 8 MiB in the HTTP inspectors. Unbounded streams skip those operations. If a required AutoResponder decision cannot safely run, such as a mock on an unbounded gRPC upload, Tori can stop the exchange to prevent accidental pass-through.</p>
+</article>
+    <nav class="pager" aria-label="Continue reading"><a href="diagnostics.html" rel="prev"><small>← Previous</small>Diagnose an exchange</a><a href="schema-manager.html" rel="next"><small>Next →</small>Protobuf Schema Manager</a></nav>
+  </main>
+  <aside><nav aria-label="On this page">
+    <h2>On this page</h2>
+    <a href="#try-a-local-stream">Try a local stream</a><a href="#follow-server-sent-events">Follow server-sent events</a><a href="#inspect-a-websocket">Inspect a WebSocket</a><a href="#decode-grpc-messages">Decode gRPC messages</a><a href="#understand-capture-limits">Understand capture limits</a>
+  </nav>
+  <a class="download" download href="tori-sample.har"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Sample capture</a>
+  </aside>
+</div>
+<dialog id="finder" aria-label="Search documentation">
+  <div class="query"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><input autofocus autocomplete="off" type="search" aria-label="Search guides" placeholder="Search guides and examples">
+  <button aria-label="Close search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button></div>
+  <p role="status"></p><div id="results"></div>
+</dialog>
+</body>
+</html>

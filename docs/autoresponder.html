@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AutoResponder · Tori Docs</title>
+  <meta name="description" content="Test how a client behaves when an endpoint returns a different status, a local file or a redirect. Start with System proxy off and the local demo server. Keep the server running and use the same curl command for each test.">
+  <link rel="icon" href="tori.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="search-index.js" defer></script>
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="top">
+  <button id="menu" aria-controls="chapters" aria-expanded="false" aria-label="Toggle navigation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html" aria-label="Tori homepage"><img src="tori.png" width="32" height="32" alt="">Tori <span>Docs</span></a>
+  <button id="search" aria-label="Search documentation" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><span>Search documentation</span><kbd>/</kbd></button>
+  <a class="sdk" href="sdk.html">Python SDK</a>
+  <button id="theme" aria-label="Toggle dark mode" title="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="chapters" aria-label="Chapters"><section><h2>Get started</h2><a href="index.html">Overview</a><a href="quick-start.html">Quick start</a><a href="setup.html">Install Tori</a></section><section><h2>Capture</h2><a href="capture.html">Capture traffic</a><a href="process.html">Capture a process</a><a href="https.html">Inspect HTTPS</a><a href="workspace.html">Sessions and layout</a></section><section><h2>Inspect</h2><a href="filters.html">Filter and find sessions</a><a href="search.html">Search headers and bodies</a><a href="inspectors.html">Inspect messages</a><a href="diagnostics.html">Diagnose an exchange</a><a href="messages.html">WebSocket, SSE and gRPC</a><a href="schema-manager.html">Protobuf Schema Manager</a></section><section><h2>Work with traffic</h2><a href="breakpoints.html">Pause and edit live traffic</a><a href="autoresponder.html" aria-current="page">AutoResponder</a><a href="network.html">Simulate a slow network</a><a href="rewrites.html">Rewrite live requests</a><a href="replay.html">Replay a request</a><a href="composer.html">Compose and edit requests</a></section><section><h2>Sessions</h2><a href="organize.html">Bookmarks and collections</a><a href="compare.html">Compare and generate code</a><a href="archives.html">Open and save sessions</a><a href="storage.html">Manage capture storage</a></section><section><h2>Python plugins</h2><a href="plugins.html">Use Python plugins</a><a href="first-plugin.html">Your first plugin</a><a href="protobuf.html">Decode protobuf</a><a href="binary.html">Decode binary formats</a><a href="actions.html">Columns and actions</a><a href="hooks.html">Live request and response hooks</a><a href="plugin-testing.html">Package and debug plugins</a><a href="sdk.html">Python SDK reference</a></section><section><h2>Reference</h2><a href="shortcuts.html">Keyboard shortcuts</a><a href="maintenance.html">Updates and maintenance</a><a href="troubleshooting.html">Troubleshooting</a></section></nav>
+  <main id="main" tabindex="-1">
+    <div class="group">Work with traffic</div>
+    <article><h1 id="autoresponder">AutoResponder</h1>
+<p>Test how a client behaves when an endpoint returns a different status, a local file or a redirect. Start with <strong>System proxy</strong> off and the <a href="capture.html#capture-one-client">local demo server</a>. Keep the server running and use the same curl command for each test.</p>
+<h2 id="turn-one-response-into-a-mock">Turn one response into a mock<a class="anchor" href="#turn-one-response-into-a-mock" aria-label="Link to Turn one response into a mock">#</a></h2>
+<ol>
+<li>Select the completed <code>GET /demo?format=text</code> session. Open <strong>Extras → AutoResponder</strong> or its pinned toolbar button. Choose <strong>From session</strong>. Verify the method and exact URL, including port and query. Tori copies the status, content type and decoded body. Check the body itself for private values.</li>
+<li>Choose <strong>Mock response</strong>. Set <strong>Status</strong> to <code>202</code>. Replace <strong>Response headers</strong> with <code>Content-Type: application/json</code> and <strong>Response body</strong> with <code>{&quot;source&quot;:&quot;Tori&quot;}</code>.</li>
+<li>Keep <strong>Unmatched requests pass through</strong> checked. Select <strong>Enable rules</strong> and <strong>Apply</strong>. Repeat the original curl command. You should see the JSON in the terminal, status 202 in the grid and one hit on the rule. The server receives no new HTTP request.</li>
+<li>Choose <strong>Close</strong> to inspect the row. Closing the pane leaves rules active. Look for the indicator on <strong>Extras</strong> or the pinned tool. To restore normal routing, clear <strong>Enable rules</strong>, choose <strong>Apply</strong> and repeat the command. Expect <code>Hello from Tori</code>.</li>
+</ol>
+<blockquote>
+<p>A rule can serve your data to any matching client. Prefer exact URLs, synthetic bodies and narrow methods. Review prompts for broad matches or explicit cross-origin access. Keep real credentials out of rules and files.</p>
+</blockquote>
+<h2 id="choose-an-action">Choose an action<a class="anchor" href="#choose-an-action" aria-label="Link to Choose an action">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Try it on the same sample</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Mock response</td>
+<td>Supply a status, headers and body. No upstream HTTP request is sent. Normal connection, destination and HTTPS checks still apply.</td>
+</tr>
+<tr>
+<td>Redirect</td>
+<td>Set status <code>302</code> and <strong>Redirect URL</strong> to <code>http://127.0.0.1:8090/greeting</code>. Apply and inspect the Location header. Add <code>-i</code> to curl to see headers. A client that follows redirects makes another request.</td>
+</tr>
+<tr>
+<td>Replace body</td>
+<td>Select a small text file with <strong>Choose file…</strong> and apply. Tori contacts the server, preserves its status and replaces the body and specified headers. Select the file again after editing it on disk. <strong>Use text</strong> returns to typing a body.</td>
+</tr>
+<tr>
+<td>Pass through</td>
+<td>Place an exception above a broader mock. The server handles the request and later rules are skipped.</td>
+</tr>
+</tbody></table></div>
+<p>Replacement skips partial responses, HEAD, bodyless statuses, streams and trailers. It clears stale validators and inherited cross-origin permissions. Generated content defaults to <code>Cache-Control: no-store</code>.</p>
+<h2 id="control-priority-and-scope">Control priority and scope<a class="anchor" href="#control-priority-and-scope" aria-label="Link to Control priority and scope">#</a></h2>
+<p>The first enabled match wins. A blank method allows any method. <strong>Exact</strong> compares the full URL and query case-sensitively. <strong>Contains</strong> and <strong>Wildcard</strong> ignore case. A wildcard covers the full URL. Only <code>*</code> is special and it can match zero characters. A question mark is literal.</p>
+<p>Move a pass-through exception above your mock and apply. Repeat the request, then disable the exception and apply again to see the difference. Clearing <strong>Unmatched requests pass through</strong> returns a local 404 for unmatched eligible requests while rules are active. Use that option only in an isolated test.</p>
+<p>Rules apply to new buffered live HTTP requests, including decrypted HTTPS, after <a href="rewrites.html">request rewrites</a>. Tunnels, upgrades, streamed requests and replay are excluded. Some unsafe <a href="messages.html#understand-capture-limits">streaming decisions</a> can stop an exchange. Use a fresh client request for testing.</p>
+<h2 id="save-or-discard-rules">Save or discard rules<a class="anchor" href="#save-or-discard-rules" aria-label="Link to Save or discard rules">#</a></h2>
+<p><strong>Apply</strong> commits the edits and resets hit counts. Validation failures keep the prior rules running. <strong>Discard</strong> loads that last applied list. Use up to 100 rules, 1 MiB per body and 2 MiB for the entire encoded configuration. File snapshots use base64 and take extra space.</p>
+<p><strong>Remember rules on this device</strong> saves URLs, headers and bodies locally when you apply. Saved rules start with activation off after relaunch. To remove the saved copy, uncheck the option and apply again.</p>
+</article>
+    <nav class="pager" aria-label="Continue reading"><a href="breakpoints.html" rel="prev"><small>← Previous</small>Pause and edit live traffic</a><a href="network.html" rel="next"><small>Next →</small>Simulate a slow network</a></nav>
+  </main>
+  <aside><nav aria-label="On this page">
+    <h2>On this page</h2>
+    <a href="#turn-one-response-into-a-mock">Turn one response into a mock</a><a href="#choose-an-action">Choose an action</a><a href="#control-priority-and-scope">Control priority and scope</a><a href="#save-or-discard-rules">Save or discard rules</a>
+  </nav>
+  <a class="download" download href="tori-sample.har"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Sample capture</a>
+  </aside>
+</div>
+<dialog id="finder" aria-label="Search documentation">
+  <div class="query"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><input autofocus autocomplete="off" type="search" aria-label="Search guides" placeholder="Search guides and examples">
+  <button aria-label="Close search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button></div>
+  <p role="status"></p><div id="results"></div>
+</dialog>
+</body>
+</html>

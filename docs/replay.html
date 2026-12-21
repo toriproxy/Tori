@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Replay a request · Tori Docs</title>
+  <meta name="description" content="Replay sends a new request using a finished session as its starting point. The result normally gets a new session number and the original stays available for comparison. A host recording rule can exclude the result even though the request was sent.">
+  <link rel="icon" href="tori.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="search-index.js" defer></script>
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="top">
+  <button id="menu" aria-controls="chapters" aria-expanded="false" aria-label="Toggle navigation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html" aria-label="Tori homepage"><img src="tori.png" width="32" height="32" alt="">Tori <span>Docs</span></a>
+  <button id="search" aria-label="Search documentation" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><span>Search documentation</span><kbd>/</kbd></button>
+  <a class="sdk" href="sdk.html">Python SDK</a>
+  <button id="theme" aria-label="Toggle dark mode" title="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="chapters" aria-label="Chapters"><section><h2>Get started</h2><a href="index.html">Overview</a><a href="quick-start.html">Quick start</a><a href="setup.html">Install Tori</a></section><section><h2>Capture</h2><a href="capture.html">Capture traffic</a><a href="process.html">Capture a process</a><a href="https.html">Inspect HTTPS</a><a href="workspace.html">Sessions and layout</a></section><section><h2>Inspect</h2><a href="filters.html">Filter and find sessions</a><a href="search.html">Search headers and bodies</a><a href="inspectors.html">Inspect messages</a><a href="diagnostics.html">Diagnose an exchange</a><a href="messages.html">WebSocket, SSE and gRPC</a><a href="schema-manager.html">Protobuf Schema Manager</a></section><section><h2>Work with traffic</h2><a href="breakpoints.html">Pause and edit live traffic</a><a href="autoresponder.html">AutoResponder</a><a href="network.html">Simulate a slow network</a><a href="rewrites.html">Rewrite live requests</a><a href="replay.html" aria-current="page">Replay a request</a><a href="composer.html">Compose and edit requests</a></section><section><h2>Sessions</h2><a href="organize.html">Bookmarks and collections</a><a href="compare.html">Compare and generate code</a><a href="archives.html">Open and save sessions</a><a href="storage.html">Manage capture storage</a></section><section><h2>Python plugins</h2><a href="plugins.html">Use Python plugins</a><a href="first-plugin.html">Your first plugin</a><a href="protobuf.html">Decode protobuf</a><a href="binary.html">Decode binary formats</a><a href="actions.html">Columns and actions</a><a href="hooks.html">Live request and response hooks</a><a href="plugin-testing.html">Package and debug plugins</a><a href="sdk.html">Python SDK reference</a></section><section><h2>Reference</h2><a href="shortcuts.html">Keyboard shortcuts</a><a href="maintenance.html">Updates and maintenance</a><a href="troubleshooting.html">Troubleshooting</a></section></nav>
+  <main id="main" tabindex="-1">
+    <div class="group">Work with traffic</div>
+    <article><h1 id="replay-a-request">Replay a request</h1>
+<p>Replay sends a new request using a finished session as its starting point. The result normally gets a new session number and the original stays available for <a href="compare.html">comparison</a>. A <a href="capture.html#record-specific-hosts">host recording rule</a> can exclude the result even though the request was sent.</p>
+<blockquote>
+<p><strong>Check for side effects.</strong> Repeating a request can create records, send messages or charge an account again. Captured headers and bodies may carry active credentials. Use a test endpoint you control. Opening an archive is offline, but replaying an imported request sends it to its destination.</p>
+</blockquote>
+<h2 id="repeat-a-get">Repeat a GET<a class="anchor" href="#repeat-a-get" aria-label="Link to Repeat a GET">#</a></h2>
+<ol>
+<li>Capture the <a href="capture.html#capture-one-client">local demo GET</a> and leave the server running. Select that row in the grid.</li>
+<li>Press <strong>R</strong>, use the toolbar’s <strong>Replay…</strong> button or right-click. Verify the dialog names the correct session and <code>127.0.0.1:8090</code>.</li>
+<li>Choose <strong>Replay</strong> once. Watch for <strong>Sent #</strong> above the status bar. Select that result and verify the new <code>200</code> response. The local server should have logged another GET.</li>
+<li>Compare the two sessions in <strong>Request → Statistics</strong>. Turn off filters if the new result is marked <strong>filtered</strong>.</li>
+</ol>
+<h2 id="change-one-input">Change one input<a class="anchor" href="#change-one-input" aria-label="Link to Change one input">#</a></h2>
+<p>Return to the original GET. Right-click and choose <strong>Edit &amp; Replay</strong>. Replace the URL path and query with <code>/greeting?format=pbf</code>, keeping the origin <code>http://127.0.0.1:8090</code>. Review all headers and the body. Choose <strong>Execute</strong>.</p>
+<p>The new response has <code>Content-Type: application/x-protobuf</code>. With no matching custom plugin, open <strong>Protobuf (raw)</strong> to see <code>Hello</code>. The original <code>/demo</code> response still contains plain text. Use <a href="composer.html">Composer</a> to send to a different origin without inheriting captured headers.</p>
+<h2 id="when-replay-is-unavailable">When replay is unavailable<a class="anchor" href="#when-replay-is-unavailable" aria-label="Link to When replay is unavailable">#</a></h2>
+<ul>
+<li>Select a completed HTTP session with a retained request body. Pending, removed or evicted sessions cannot be used. A body stored in available temporary storage can be loaded.</li>
+<li>Upgrades, streamed requests, request trailers, CONNECT and TRACE are unsupported. A conflicting Host or port in an archive can prevent replay.</li>
+<li>Wait for the previous send to finish. A replay can time out after 60 seconds. An interruption or <strong>Send unconfirmed</strong> message leaves the outcome uncertain. Check the grid and server logs before trying again.</li>
+<li>Replayed requests skip live rules and breakpoints. To exercise them, use a fresh request from a client routed through Tori.</li>
+</ul>
+</article>
+    <nav class="pager" aria-label="Continue reading"><a href="rewrites.html" rel="prev"><small>← Previous</small>Rewrite live requests</a><a href="composer.html" rel="next"><small>Next →</small>Compose and edit requests</a></nav>
+  </main>
+  <aside><nav aria-label="On this page">
+    <h2>On this page</h2>
+    <a href="#repeat-a-get">Repeat a GET</a><a href="#change-one-input">Change one input</a><a href="#when-replay-is-unavailable">When replay is unavailable</a>
+  </nav>
+  <a class="download" download href="tori-sample.har"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Sample capture</a>
+  </aside>
+</div>
+<dialog id="finder" aria-label="Search documentation">
+  <div class="query"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><input autofocus autocomplete="off" type="search" aria-label="Search guides" placeholder="Search guides and examples">
+  <button aria-label="Close search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button></div>
+  <p role="status"></p><div id="results"></div>
+</dialog>
+</body>
+</html>

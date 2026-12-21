@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python SDK reference · Tori Docs</title>
+  <meta name="description" content="Import from tori inside a plugin. The current tori.API_VERSION is 1. Callbacks are synchronous. Use the engine’s Python 3.12 environment for editor completion and local checks. Tori provides read-only snapshots and renders structured results.">
+  <link rel="icon" href="tori.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="search-index.js" defer></script>
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="top">
+  <button id="menu" aria-controls="chapters" aria-expanded="false" aria-label="Toggle navigation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html" aria-label="Tori homepage"><img src="tori.png" width="32" height="32" alt="">Tori <span>Docs</span></a>
+  <button id="search" aria-label="Search documentation" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><span>Search documentation</span><kbd>/</kbd></button>
+  <a class="sdk" href="sdk.html">Python SDK</a>
+  <button id="theme" aria-label="Toggle dark mode" title="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="chapters" aria-label="Chapters"><section><h2>Get started</h2><a href="index.html">Overview</a><a href="quick-start.html">Quick start</a><a href="setup.html">Install Tori</a></section><section><h2>Capture</h2><a href="capture.html">Capture traffic</a><a href="process.html">Capture a process</a><a href="https.html">Inspect HTTPS</a><a href="workspace.html">Sessions and layout</a></section><section><h2>Inspect</h2><a href="filters.html">Filter and find sessions</a><a href="search.html">Search headers and bodies</a><a href="inspectors.html">Inspect messages</a><a href="diagnostics.html">Diagnose an exchange</a><a href="messages.html">WebSocket, SSE and gRPC</a><a href="schema-manager.html">Protobuf Schema Manager</a></section><section><h2>Work with traffic</h2><a href="breakpoints.html">Pause and edit live traffic</a><a href="autoresponder.html">AutoResponder</a><a href="network.html">Simulate a slow network</a><a href="rewrites.html">Rewrite live requests</a><a href="replay.html">Replay a request</a><a href="composer.html">Compose and edit requests</a></section><section><h2>Sessions</h2><a href="organize.html">Bookmarks and collections</a><a href="compare.html">Compare and generate code</a><a href="archives.html">Open and save sessions</a><a href="storage.html">Manage capture storage</a></section><section><h2>Python plugins</h2><a href="plugins.html">Use Python plugins</a><a href="first-plugin.html">Your first plugin</a><a href="protobuf.html">Decode protobuf</a><a href="binary.html">Decode binary formats</a><a href="actions.html">Columns and actions</a><a href="hooks.html">Live request and response hooks</a><a href="plugin-testing.html">Package and debug plugins</a><a href="sdk.html" aria-current="page">Python SDK reference</a></section><section><h2>Reference</h2><a href="shortcuts.html">Keyboard shortcuts</a><a href="maintenance.html">Updates and maintenance</a><a href="troubleshooting.html">Troubleshooting</a></section></nav>
+  <main id="main" tabindex="-1">
+    <div class="group">Python plugins</div>
+    <article><h1 id="python-sdk-reference">Python SDK reference</h1>
+<p>Import from <code>tori</code> inside a plugin. The current <code>tori.API_VERSION</code> is <code>1</code>. Callbacks are synchronous. Use the engine’s Python 3.12 environment for editor completion and <a href="plugin-testing.html">local checks</a>. Tori provides read-only snapshots and renders structured results.</p>
+<h2 id="registrations">Registrations<a class="anchor" href="#registrations" aria-label="Link to Registrations">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decorator</th>
+<th>Callback arguments</th>
+<th>Return value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>@inspector(name, match, priority=0)</code></td>
+<td><code>flow, side</code></td>
+<td>A view. The predicate takes the same arguments and returns a boolean. <a href="first-plugin.html#match-one-response">Example</a></td>
+</tr>
+<tr>
+<td><code>@column(name)</code></td>
+<td><code>flow</code></td>
+<td>A string, integer or float. <a href="actions.html#add-a-column">Example</a></td>
+</tr>
+<tr>
+<td><code>@action(name)</code></td>
+<td><code>flows</code></td>
+<td>A view or a file for the selected visible sessions in grid order. <a href="actions.html#export-a-small-report">Example</a></td>
+</tr>
+<tr>
+<td><code>@on_request</code></td>
+<td><code>flow</code></td>
+<td><code>None</code> or <code>change(...)</code> before forwarding the request. <a href="hooks.html">Example</a></td>
+</tr>
+<tr>
+<td><code>@on_response</code></td>
+<td><code>flow</code></td>
+<td><code>None</code> or <code>change(...)</code> before delivering the response. <a href="hooks.html">Example</a></td>
+</tr>
+</tbody></table></div>
+<p>Register at module load. Names must contain 1–64 characters with a nonblank label. Inspector priorities are integers from −1,000,000 to 1,000,000. The highest matching plugin priority appears first among plugins. A body search may temporarily display TextView. Matching <a href="schema-manager.html">schema mappings</a> appear ahead of Python inspectors and preserve the raw protobuf tab. Without a mapping, the raw fallback requires a protobuf media type and no matching plugin on that side.</p>
+<h2 id="flowview">FlowView<a class="anchor" href="#flowview" aria-label="Link to FlowView">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Member</th>
+<th>How to use it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>flow.id</code></td>
+<td>Opaque session identifier. A reimport or replay gets a new ID.</td>
+</tr>
+<tr>
+<td><code>flow.request.method</code> and <code>flow.request.url</code></td>
+<td>HTTP method and absolute URL. Parse with <code>urllib.parse.urlsplit</code> when you need an exact hostname or path.</td>
+</tr>
+<tr>
+<td><code>flow.request.headers</code></td>
+<td>Case-insensitive read-only multimap. Use <code>.get(&quot;Accept&quot;, &quot;&quot;)</code> for a default or <code>.getall(&quot;Accept&quot;, [])</code> for repeats.</td>
+</tr>
+<tr>
+<td><code>flow.request.query</code></td>
+<td>Decoded query multimap with case-sensitive keys. Blank values and repeated names are preserved.</td>
+</tr>
+<tr>
+<td><code>flow.response</code></td>
+<td>May be <code>None</code>. When present it has integer <code>status</code> and case-insensitive <code>headers</code>.</td>
+</tr>
+<tr>
+<td><code>flow.process</code></td>
+<td>May be <code>None</code>. Otherwise has <code>name</code> and <code>pid</code>. Local process attribution may arrive after the request.</td>
+</tr>
+<tr>
+<td><code>flow.body(side, decoded=True)</code></td>
+<td>Returns bytes for <code>&quot;request&quot;</code> or <code>&quot;response&quot;</code>. Default removes HTTP content encoding. Pass <code>decoded=False</code> to request the stored bytes.</td>
+</tr>
+</tbody></table></div>
+<p>Missing, streamed, expired or oversized bodies can make <code>body</code> raise an exception. Decompression can also fail. Handle the failure around the read, report a short reason and keep credentials and body contents out of logs. A present, empty body returns <code>b&quot;&quot;</code>.</p>
+<p><code>decode_proto(schema, message, data)</code> accepts a schema path, fully qualified message name and bytes. Pass its resulting protobuf object directly to <code>views.tree</code>. See the <a href="protobuf.html">schema walkthrough</a>.</p>
+<h2 id="view-helpers">View helpers<a class="anchor" href="#view-helpers" aria-label="Link to View helpers">#</a></h2>
+<p>Import <code>views</code> from <code>tori</code>. Compose the built-in blocks below. The renderer accepts data only. HTML and JavaScript are not plugin interfaces.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Helper</th>
+<th>Example and behavior</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>views.kv(values)</code></td>
+<td><code>views.kv({&quot;Count&quot;: 2})</code> shows named values.</td>
+</tr>
+<tr>
+<td><code>views.table(columns, rows)</code></td>
+<td><code>views.table([&quot;ID&quot;], [[7], [8]])</code> renders a scrollable table. Every row needs one value per column.</td>
+</tr>
+<tr>
+<td><code>views.tree(value)</code></td>
+<td><code>views.tree({&quot;ids&quot;: [7, 8]})</code> displays JSON-compatible data or protobuf. Convert bytes and non-finite numbers first.</td>
+</tr>
+<tr>
+<td><code>views.text(value, language=&quot;&quot;)</code></td>
+<td><code>views.text(&quot;select 42&quot;, &quot;sql&quot;)</code>. Highlighting supports Python, JavaScript, JSON, SQL, XML and YAML. Large blocks over 100,000 characters stay plain.</td>
+</tr>
+<tr>
+<td><code>views.hex(data)</code></td>
+<td><code>views.hex(b&quot;AB&quot;)</code> displays <code>41 42</code>. Slice large inputs before converting.</td>
+</tr>
+<tr>
+<td><code>views.image(data)</code></td>
+<td><code>views.image(png_bytes)</code> decodes with Pillow and converts to PNG. Maximum 16 million pixels before output size checks.</td>
+</tr>
+<tr>
+<td><code>views.geojson(value)</code></td>
+<td><code>views.geojson({&quot;type&quot;: &quot;Point&quot;, &quot;coordinates&quot;: [-122, 37]})</code> displays inline GeoJSON on an offline map. Use longitude then latitude. Hover to read attributes.</td>
+</tr>
+<tr>
+<td><code>views.tabs(items)</code></td>
+<td><code>views.tabs({&quot;Summary&quot;: summary, &quot;Data&quot;: table})</code> gives each child view a name.</td>
+</tr>
+<tr>
+<td><code>views.stack(items)</code></td>
+<td><code>views.stack([summary, table])</code> shows child views vertically.</td>
+</tr>
+<tr>
+<td><code>views.file(name, data)</code></td>
+<td><code>views.file(&quot;result.txt&quot;, b&quot;ok&quot;)</code> suggests a file name and offers a native save dialog.</td>
+</tr>
+</tbody></table></div>
+<h2 id="change-options">Change options<a class="anchor" href="#change-options" aria-label="Link to Change options">#</a></h2>
+<p>Use <code>change(headers=None, body=None, tag=&quot;&quot;, highlight=&quot;&quot;)</code> with keyword arguments in hooks. A header mapping accepts strings or <code>None</code> for deletion. Keep at most 128 header changes. Names must be valid HTTP tokens. Omit line breaks from values.</p>
+<p>Tori manages <code>Host</code>, <code>Content-Length</code>, <code>Content-Encoding</code>, <code>Transfer-Encoding</code>, <code>Connection</code>, <code>Proxy-Connection</code>, <code>Keep-Alive</code>, <code>Expect</code>, <code>TE</code>, <code>Upgrade</code>, <code>Trailer</code> and <code>Proxy-Authorization</code>. Replacing the body with bytes recomputes length and drops obsolete encoding, digest and ETag fields.</p>
+<p>Use a tag up to 128 characters without control characters. Highlight colors are <code>red</code>, <code>orange</code>, <code>yellow</code>, <code>green</code>, <code>blue</code>, <code>purple</code> or a six-digit hex color such as <code>#1266CC</code>.</p>
+<h2 id="limits">Limits<a class="anchor" href="#limits" aria-label="Link to Limits">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Current limit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Plugin discovery</td>
+<td>64 discovered, 16 enabled, 32 registrations per plugin</td>
+</tr>
+<tr>
+<td>Worker time</td>
+<td>8 seconds to load, 2 seconds per call. Live hooks can skip busy workers.</td>
+</tr>
+<tr>
+<td>Body per side</td>
+<td>8 MiB stored, 16 MiB decoded. Raw protobuf decoding has its own 1 MiB limit.</td>
+</tr>
+<tr>
+<td>Hook inputs</td>
+<td>16 MiB of body space shared among participating workers. A hook can receive only headers for a large message.</td>
+</tr>
+<tr>
+<td>Grid columns</td>
+<td>First 24 custom columns, up to 256 characters per cell. Up to 64 rows per batch within a roughly 16 MiB input budget.</td>
+</tr>
+<tr>
+<td>Action selection</td>
+<td>Up to 256 visible sessions and roughly 16 MiB of combined input. Headers and paths also count.</td>
+</tr>
+<tr>
+<td>Worker reply</td>
+<td>2 MiB including serialization, log output and base64 expansion</td>
+</tr>
+<tr>
+<td>View structure</td>
+<td>256 blocks, nesting depth 12, up to 128 children per group. Keep the combined number of text, image and map blocks at four or fewer.</td>
+</tr>
+<tr>
+<td>Table</td>
+<td>Up to 128 columns and 50,000 rows, still subject to reply size</td>
+</tr>
+</tbody></table></div>
+<p>Inspector results are cached by plugin revision, session version, side and inspector. Reloading code or changing the stored session invalidates the result. Put side effects in explicit actions instead of relying on an inspector being called each time a tab opens.</p>
+</article>
+    <nav class="pager" aria-label="Continue reading"><a href="plugin-testing.html" rel="prev"><small>← Previous</small>Package and debug plugins</a><a href="shortcuts.html" rel="next"><small>Next →</small>Keyboard shortcuts</a></nav>
+  </main>
+  <aside><nav aria-label="On this page">
+    <h2>On this page</h2>
+    <a href="#registrations">Registrations</a><a href="#flowview">FlowView</a><a href="#view-helpers">View helpers</a><a href="#change-options">Change options</a><a href="#limits">Limits</a>
+  </nav>
+  <a class="download" download href="tori-sample.har"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Sample capture</a>
+  </aside>
+</div>
+<dialog id="finder" aria-label="Search documentation">
+  <div class="query"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><input autofocus autocomplete="off" type="search" aria-label="Search guides" placeholder="Search guides and examples">
+  <button aria-label="Close search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button></div>
+  <p role="status"></p><div id="results"></div>
+</dialog>
+</body>
+</html>
