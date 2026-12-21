@@ -2,7 +2,7 @@
 
 Third-party software retains its original copyright and license terms. The Tori desktop license does not restrict rights granted by those licenses. This overview covers selected components. The exact list varies by platform and version.
 
-Open **Settings → About Tori → Third-party licenses…** to read the installed notices offline. See the legal folder for the inventory (SBOM.json), license texts and source information (SOURCES.txt). On [Tori releases](https://github.com/TelaproluKeerthana/Tori/releases), expand **Assets** and match ThirdPartyNotices and ThirdPartySources to your version and platform.
+Open **Settings → About Tori → Third-party licenses…** to read the installed notices offline. See the legal folder for the inventory (SBOM.json), license texts and source information (SOURCES.txt). On [Tori releases](https://github.com/toriproxy/Tori/releases), expand **Assets** and match ThirdPartyNotices and ThirdPartySources to your version and platform.
 
 ## Traffic capture
 

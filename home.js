@@ -19,7 +19,7 @@ tabs.forEach((item, i) => item.addEventListener("click", () => inspect(selection
 
 // Keep the ordinary Releases link available offline, during rate limits and before launch.
 async function showDownloads() {
-  const repo = "TelaproluKeerthana/Tori";
+  const repo = "toriproxy/Tori";
   const result = await fetch("https://api.github.com/repos/" + repo + "/releases?per_page=30", {
     credentials: "omit", referrerPolicy: "no-referrer", signal: AbortSignal.timeout(7000)
   });

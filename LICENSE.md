@@ -12,7 +12,7 @@ The [MIT License](docs/examples/LICENSE.txt) covers Tori’s public Python SDK i
 
 ## User guide and sample data
 
-The original user guide text and synthetic sample capture are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Credit **Tori contributors**, link to the [guide](https://telaprolukeerthana.github.io/Tori/docs/) and the license, indicate any changes and retain applicable notices. See the license for full terms. Code samples use the MIT License above.
+The original user guide text and synthetic sample capture are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Credit **Tori contributors**, link to the [guide](https://toriproxy.github.io/Tori/docs/) and the license, indicate any changes and retain applicable notices. See the license for full terms. Code samples use the MIT License above.
 
 ## Website and brand
 
