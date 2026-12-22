@@ -31,7 +31,7 @@
 <li>Connect to your VPN if required. In <strong>Settings → Gateway…</strong>, choose an <strong>Upstream route</strong>.</li>
 <li>Choose <strong>Save</strong>. Reconnect the client so existing sockets and open tunnels don’t keep using the previous route. The choice survives a restart. Saving a different mode clears hidden proxy addresses and script URLs. Saving Direct also clears gateway bypass rules.</li>
 <li>Under <strong>Routing diagnostics</strong>, enter a host such as <code>portal.example</code> or <code>http://service.example:8080</code>. Choose <strong>Check route</strong>. This evaluates the saved policy and can run proxy discovery or fetch a script. It sends no request to the destination.</li>
-<li>Make the actual request and choose <strong>Refresh</strong>. Expand the host to see the gateway, reason, HTTP result or connection failure and any <a href="https.html#read-the-server-chain">TLS details</a>. <strong>Clear</strong> empties this in-memory list of eight recent results. It leaves captured sessions alone.</li>
+<li>Make the actual request and choose <strong>Refresh</strong>. Expand the host to see the gateway, reason, HTTP result or connection failure and any <a href="https.html#read-the-server-chain">TLS details</a>. Tori keeps up to eight results in memory and reserves a row for the latest TLS failure, so background requests do not hide it. <strong>Clear</strong> empties the list. It leaves captured sessions alone.</li>
 </ol>
 <div class="table-wrap"><table>
 <thead>
