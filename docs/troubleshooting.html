@@ -37,6 +37,69 @@
 </ol>
 <p>Check <a href="capture.html#record-specific-hosts">Record hosts</a> if a request succeeds but produces no row. Switch to <strong>Capture all</strong> only if you intend to record all proxied hosts. For <a href="process.html">process capture</a>, check the selected PID and try a new connection.</p>
 <p>A blank <strong>Process</strong> value means ownership was unavailable or could not be verified. Check <strong>Unknown</strong> if a process filter excludes the session.</p>
+<h2 id="https-returns-502-with-a-certificate-error">HTTPS returns 502 with a certificate error<a class="anchor" href="#https-returns-502-with-a-certificate-error" aria-label="Link to HTTPS returns 502 with a certificate error">#</a></h2>
+<p>Read the certificate error on the 502 page. Tori checks the connection to the server using <a href="https.html#how-tori-checks-the-server-on-windows">Windows certificate trust</a> or <a href="https.html#how-tori-checks-the-server-on-macos">macOS Keychain trust</a>. Check the exact host that failed, including any web gateway or sign-in redirect. For ArcGIS Web Adaptor, start with the hostname in the Web Adaptor URL. Reinstalling Tori&#39;s local certificate will not fix a missing server issuer.</p>
+<p>Windows reports a hexadecimal code. macOS reports a signed number after <strong>OSStatus</strong>. Start with the reason shown, since a code can cover more than one problem.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Reason</th>
+<th>Windows</th>
+<th>macOS</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Incomplete certificate chain</td>
+<td><code>0x800B010A</code> or <code>0x800B0109</code></td>
+<td><code>-25318</code></td>
+<td><strong>Last available certificate</strong> shows where the chain stopped. Ask the administrator to check that the gateway sends all intermediate certificates and that the issuer address is reachable.</td>
+</tr>
+<tr>
+<td>Certificate not trusted</td>
+<td><code>0x800B0109</code></td>
+<td><code>-67843</code> or <code>-67612</code></td>
+<td>Ask your administrator to confirm the approved issuing authority and how your organization distributes it.</td>
+</tr>
+<tr>
+<td>Server name mismatch</td>
+<td><code>0x800B010F</code></td>
+<td><code>-67602</code></td>
+<td>Compare the certificate&#39;s server names with the URL and any sign-in redirect.</td>
+</tr>
+<tr>
+<td>Expired or not yet valid</td>
+<td><code>0x800B0101</code></td>
+<td><code>-67818</code> or <code>-67819</code></td>
+<td>Compare the system clock with the UTC dates under <strong>Failing certificate</strong>. For a server certificate, ask the site administrator to check its dates and renewal. For an intermediate, ask them to check the gateway&#39;s issuer chain.</td>
+</tr>
+<tr>
+<td>Revoked certificate</td>
+<td><code>0x800B010C</code></td>
+<td><code>-67820</code></td>
+<td>Stop and contact the site administrator for a replacement.</td>
+</tr>
+</tbody></table></div>
+<p>On a Mac, open <strong>Keychain Access</strong>, select <strong>login</strong> or <strong>System</strong>, and look under <strong>Certificates</strong> for the issuer. Compare its fingerprint and dates with the error. A certificate&#39;s presence alone does not establish trust for this host. Leave managed trust settings to your administrator.</p>
+<p>If the site works with capture off, compare the SHA-256 fingerprint at the reported position with the chain your browser shows for that same host. Tori and the browser can select different issuers. Share the reason, code and certificate fingerprint with the site administrator. Do not send private keys. Keep certificate verification enabled.</p>
+<h2 id="the-proxy-returns-407">The proxy returns 407<a class="anchor" href="#the-proxy-returns-407" aria-label="Link to The proxy returns 407">#</a></h2>
+<p>A <strong>407</strong> is a proxy authentication challenge. A <strong>401</strong> comes from the destination and may require a separate login. Under <strong>Settings → Gateway…</strong>, refresh the routing diagnostics after making a request. Check the actual proxy for that host, including any sign-in redirect.</p>
+<ul>
+<li><strong>No Windows method shown.</strong> Compare the configured <a href="capture.html#sign-in-to-a-corporate-proxy-on-windows">trusted proxy URL</a> with the effective route. The scheme, DNS name and port must all match. A direct route or a proxy that needs no challenge will also have no Windows method.</li>
+<li><strong>Method not offered or sign-in rejected.</strong> Check that your administrator permits your selected method. For Kerberos, confirm the VPN, Windows account, system clock and the service principal for the proxy DNS name. Share the Windows error code privately with IT. Do not send tokens or passwords.</li>
+<li><strong>Proxy closed the connection.</strong> Windows sign-in requires the proxy to keep the same connection open during the challenge. Check proxy keep-alive settings with IT. Tori stops after four challenges and does not switch silently to a direct connection.</li>
+<li><strong>Streaming, incomplete or oversized request.</strong> Plain HTTP retries require a complete request of at most 1 MiB including headers, with a known length. Chunked uploads cannot be repeated. HTTPS uses CONNECT before sending the encrypted request, so this limit does not apply to the inner upload.</li>
+<li><strong>Certificate error.</strong> Verify whether the failing certificate belongs to the proxy or portal. <a href="https.html#read-the-server-chain">Inspect the server chain</a> before changing trust.</li>
+</ul>
+<p>If you changed gateway settings during a challenge, reconnect the client. To revoke sign-in, select <strong>Off</strong>, save and close existing connections.</p>
+<h2 id="a-portal-works-on-the-vpn-but-fails-during-capture">A portal works on the VPN but fails during capture<a class="anchor" href="#a-portal-works-on-the-vpn-but-fails-during-capture" aria-label="Link to A portal works on the VPN but fails during capture">#</a></h2>
+<ol>
+<li>With capture off, connect to the authorized VPN and open the exact portal URL. Note the final hostname after redirects. Inspect its leaf certificate’s issuer, SHA-256 fingerprint and expiry without accepting a warning.</li>
+<li>Select <a href="capture.html#choose-a-gateway">Use system proxy</a> and leave <a href="https.html#choose-what-to-decrypt">HTTPS decryption</a> on. Check the saved route. Turn on <strong>System proxy</strong>, reconnect the browser and repeat the request.</li>
+<li>Under <strong>Settings → HTTPS…</strong>, choose <strong>Refresh</strong>. Expand the relevant host, including any separate sign-in or Web Adaptor host. Compare the upstream details there. During decryption, the browser sees Tori’s local certificate.</li>
+<li>A different fingerprint can indicate a different gateway, VPN route or server. A <strong>407</strong> means the proxy needs authentication. If both paths return the same expired leaf, ask the site administrator to renew it. If only an issuer expired, ask them to check the full chain. Leave verification enabled.</li>
+<li>Turn off <strong>System proxy</strong> and confirm your original settings and normal access return. Share only approved, redacted details with support. Omit passwords, tokens, private URLs and PAC contents.</li>
+</ol>
 <h2 id="restore-network-access">Restore network access<a class="anchor" href="#restore-network-access" aria-label="Link to Restore network access">#</a></h2>
 <p>Stop the test client’s manual proxy setting or restore its original value. Turn off <strong>System proxy</strong> in Tori. If Tori closed unexpectedly, reopen it and read the recovery notice. Choose <strong>Put back previous settings</strong> or <strong>Try again</strong> when offered. After a cancelled prompt, wait briefly before retrying.</p>
 <div class="table-wrap"><table>
@@ -69,7 +132,7 @@
   </main>
   <aside><nav aria-label="On this page">
     <h2>On this page</h2>
-    <a href="#the-engine-wont-connect">The engine won’t connect</a><a href="#the-grid-is-empty">The grid is empty</a><a href="#restore-network-access">Restore network access</a><a href="#a-body-or-tab-is-missing">A body or tab is missing</a><a href="#a-request-hangs-or-a-send-is-uncertain">A request hangs or a send is uncertain</a><a href="#files-wont-open-or-save">Files won’t open or save</a>
+    <a href="#the-engine-wont-connect">The engine won’t connect</a><a href="#the-grid-is-empty">The grid is empty</a><a href="#https-returns-502-with-a-certificate-error">HTTPS returns 502 with a certificate error</a><a href="#the-proxy-returns-407">The proxy returns 407</a><a href="#a-portal-works-on-the-vpn-but-fails-during-capture">A portal works on the VPN but fails during capture</a><a href="#restore-network-access">Restore network access</a><a href="#a-body-or-tab-is-missing">A body or tab is missing</a><a href="#a-request-hangs-or-a-send-is-uncertain">A request hangs or a send is uncertain</a><a href="#files-wont-open-or-save">Files won’t open or save</a>
   </nav>
   <a class="download" download href="tori-sample.har"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Sample capture</a>
   </aside>

@@ -45,12 +45,14 @@
 <p>Press <strong>Ctrl+S</strong> or <strong>⌘S</strong>. Choose <strong>Displayed sessions</strong> and <strong>HTTP Archive (.har)</strong>, then <strong>Choose file…</strong>. Use a new name such as <code>book-lookups.har</code>. With just the sample open and the filter in place, the displayed count is two. Check the save notice before closing Tori.</p>
 <h2 id="try-a-live-request">Try a live request<a class="anchor" href="#try-a-live-request" aria-label="Link to Try a live request">#</a></h2>
 <p>Clear your filters and follow <a href="capture.html#capture-one-client">Capture one client</a>. You’ll start a small server on your own machine and send a single GET through Tori. Keep the sample open for <a href="first-plugin.html">your first plugin</a>. The <code>.test</code> URLs are examples for offline inspection only.</p>
+<h2 id="before-capturing-live-traffic">Before capturing live traffic<a class="anchor" href="#before-capturing-live-traffic" aria-label="Link to Before capturing live traffic">#</a></h2>
+<p>Start with <a href="capture.html#capture-one-client">one client</a>. On a VPN, check the <a href="capture.html#choose-a-gateway">gateway</a> first. Tori follows your original system settings by default. If an approved corporate proxy returns 407, see <a href="capture.html#sign-in-to-a-corporate-proxy-on-windows">Windows proxy sign-in</a>. <a href="https.html#choose-what-to-decrypt">HTTPS decryption</a> starts enabled and requires client trust. To keep HTTPS opaque, turn decryption off and save before connecting the client. After the test, restore client routing and turn off <strong>System proxy</strong> if you enabled it.</p>
 </article>
     <nav class="pager" aria-label="Continue reading"><a href="index.html" rel="prev"><small>← Previous</small>Overview</a><a href="setup.html" rel="next"><small>Next →</small>Install Tori</a></nav>
   </main>
   <aside><nav aria-label="On this page">
     <h2>On this page</h2>
-    <a href="#open-the-sample">Open the sample</a><a href="#investigate-a-404">Investigate a 404</a><a href="#keep-just-the-two-lookups">Keep just the two lookups</a><a href="#try-a-live-request">Try a live request</a>
+    <a href="#open-the-sample">Open the sample</a><a href="#investigate-a-404">Investigate a 404</a><a href="#keep-just-the-two-lookups">Keep just the two lookups</a><a href="#try-a-live-request">Try a live request</a><a href="#before-capturing-live-traffic">Before capturing live traffic</a>
   </nav>
   <a class="download" download href="tori-sample.har"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Sample capture</a>
   </aside>

@@ -25,6 +25,79 @@
     <div class="group">Capture</div>
     <article><h1 id="capture-traffic">Capture traffic</h1>
 <p>Tori listens for HTTP proxy connections while its engine is connected. Choose which clients send requests to that address. A <strong>session</strong> is one HTTP request and its response or error.</p>
+<h2 id="choose-a-gateway">Choose a gateway<a class="anchor" href="#choose-a-gateway" aria-label="Link to Choose a gateway">#</a></h2>
+<p>The toolbar’s <strong>System proxy</strong> switch sends traffic from participating apps to Tori. <strong>Settings → Gateway…</strong> controls how Tori sends requests onward, including Replay and Composer. You can change the gateway while the toolbar switch is off.</p>
+<ol>
+<li>Connect to your VPN if required. In <strong>Settings → Gateway…</strong>, choose an <strong>Upstream route</strong>.</li>
+<li>Choose <strong>Save</strong>. Reconnect the client so existing sockets and open tunnels don’t keep using the previous route. The choice survives a restart. Saving a different mode clears hidden proxy addresses and script URLs. Saving Direct also clears gateway bypass rules.</li>
+<li>Under <strong>Routing diagnostics</strong>, enter a host such as <code>portal.example</code> or <code>http://service.example:8080</code>. Choose <strong>Check route</strong>. This evaluates the saved policy and can run proxy discovery or fetch a script. It sends no request to the destination.</li>
+<li>Make the actual request and choose <strong>Refresh</strong>. Expand the host to see the gateway, reason, HTTP result or connection failure and any <a href="https.html#read-the-server-chain">TLS details</a>. <strong>Clear</strong> empties this in-memory list of eight recent results. It leaves captured sessions alone.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Upstream route</th>
+<th>When to use it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Use system proxy</strong></td>
+<td>The default. Tori reads the current user’s proxy settings before it redirects apps. While the system points back at Tori, it uses the saved original route. Stop capture before switching VPNs or network services, then reconnect and start capture again.</td>
+</tr>
+<tr>
+<td><strong>Direct</strong></td>
+<td>Open a connection straight to the destination. Use only where your network permits this.</td>
+</tr>
+<tr>
+<td><strong>Manual</strong></td>
+<td>Enter a proxy for <strong>HTTP destinations</strong>, <strong>HTTPS destinations</strong> or both. An empty field connects directly for that destination type. <code>proxy.example:8080</code> uses an HTTP proxy. <code>https://proxy.example:8443</code> uses TLS to the proxy itself. An HTTPS destination uses CONNECT through the proxy.</td>
+</tr>
+<tr>
+<td><strong>Automatic detection</strong></td>
+<td>Ask the network for an automatic proxy configuration on a trusted network. Windows uses native discovery. On macOS Tori asks for the network’s <code>wpad.dat</code> at the WPAD host.</td>
+</tr>
+<tr>
+<td><strong>PAC script</strong></td>
+<td>Enter an approved HTTP or HTTPS URL for a proxy auto-configuration script. Leave out credentials, query parameters and fragments. The script can return different routes by host. HTTPS and host previews use the origin only. An HTTP request can include its path.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Bypass gateway for</strong> sends matching hosts directly. Separate rules with commas. For example, <code>intranet, *.office.example, test.example:8080, 10.2.0.0/16</code> matches a short name, subdomains, one port and literal IPs in a range. <code>&lt;local&gt;</code> matches single-label names. Add <code>office.example</code> separately to include the parent. A bypass keeps traffic in Tori. Use <a href="https.html#choose-what-to-decrypt">HTTPS exclusions</a> to skip inspection or <strong>Record hosts</strong> to limit capture.</p>
+<p>An unavailable proxy, failed script or <strong>407</strong> requires attention. Tori does not retry a refused connection directly. If Windows finds no automatic configuration under the system default, Tori uses the system’s fixed settings. <strong>Reset gateway</strong> restores the default, disables Windows authentication, clears manual entries and keeps your HTTPS choices. To restore routing for other apps, turn off the toolbar’s <strong>System proxy</strong> switch separately.</p>
+<h3 id="sign-in-to-a-corporate-proxy-on-windows">Sign in to a corporate proxy on Windows<a class="anchor" href="#sign-in-to-a-corporate-proxy-on-windows" aria-label="Link to Sign in to a corporate proxy on Windows">#</a></h3>
+<p>Use this when an approved corporate gateway requires your current Windows account. The default is <strong>Off</strong>. This setting authenticates the connection to your proxy. A website or portal may still ask you to sign in separately.</p>
+<ol>
+<li>Connect to your company VPN if required. In <strong>Settings → Gateway…</strong>, select <strong>Use system proxy</strong> or the route your administrator recommends and choose <strong>Save</strong>.</li>
+<li>Check the route for the destination, for example <code>https://portal.example</code>. Compare the displayed proxy URL with the address supplied by your administrator. If the route is <strong>Direct</strong>, Windows proxy authentication does not apply.</li>
+<li>Under <strong>Windows authentication</strong>, select the method approved for your network. Enter the exact lowercase <strong>Trusted proxy URL</strong>, including the scheme, proxy DNS name and port. For example, enter <code>https://gateway.example:8443</code>. Use the proxy address here, not the portal URL. IP addresses, wildcard entries, embedded credentials and paths are rejected.</li>
+<li>Choose <strong>Save</strong>, check the proxy and method in the Windows confirmation and choose <strong>Allow</strong>. Use <strong>Cancel</strong> if either is unexpected. Tori stores your choice and the trusted address. Windows handles sign-in without asking you to enter your Windows password in Tori.</li>
+<li>Reconnect your client and request the page. Choose <strong>Refresh</strong> in <strong>Routing diagnostics</strong>. A successful challenge adds the Windows method to the route reason. A route check alone does not sign you in. <strong>Windows Negotiate</strong> identifies the negotiation method and does not establish which underlying package Windows chose.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>When to choose it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Negotiate · Kerberos or NTLM</strong></td>
+<td>Start here if either protocol is permitted. Windows negotiates with the proxy. An NTLM-only offer can use NTLM.</td>
+</tr>
+<tr>
+<td><strong>Kerberos only</strong></td>
+<td>Use when company policy requires Kerberos. The proxy must offer Negotiate. Windows targets the service name <code>HTTP/gateway.example</code> for this example. No NTLM fallback is allowed.</td>
+</tr>
+<tr>
+<td><strong>NTLM only</strong></td>
+<td>Use only when authorized for a proxy that explicitly offers NTLM.</td>
+</tr>
+</tbody></table></div>
+<p>Approval applies to one exact proxy, including the port and transport. It works with manual, system, automatic and PAC routing. If discovery selects another proxy, Tori withholds Windows credentials until you explicitly approve its address. A bypass never receives them. Local applications using Tori, including requests made through Replay and Composer, can use this sign-in. Remote LAN clients cannot.</p>
+<p>Prefer an HTTPS proxy. Tori verifies its certificate and supplies Windows with TLS channel binding information. An HTTP proxy lacks that TLS protection even when the destination uses HTTPS. Approve HTTP only on an authorized trusted network. Proxy sign-in leaves upstream certificate verification enabled.</p>
+<p>To turn this off, select <strong>Off</strong>, choose <strong>Save</strong> and reconnect your client. Close existing tunnels or restart Tori if you need to end previously authenticated connections immediately. Switching to <strong>Direct</strong> or resetting the gateway also clears approval. See <a href="troubleshooting.html#the-proxy-returns-407">proxy sign-in problems</a> for limitations.</p>
+<h3 id="use-basic-proxy-authentication">Use Basic proxy authentication<a class="anchor" href="#use-basic-proxy-authentication" aria-label="Link to Use Basic proxy authentication">#</a></h3>
+<p>Choose <strong>Manual</strong>. On Windows, set <strong>Windows authentication</strong> to <strong>Off</strong>. Enter the same TLS proxy address in both fields that need it, then expand <strong>Basic proxy authentication</strong>. Enter the proxy username and password and save. Tori uses them only for local clients and the configured TLS proxy. Saving the manual gateway with empty credential fields, enabling Windows authentication, switching routes or restarting the engine clears them. Saving <strong>HTTPS</strong> alone keeps them.</p>
+<p>Windows integrated sign-in is available only on Windows. macOS supports Basic proxy authentication over TLS. SOCKS gateways are unsupported. Use scripts that return HTTP proxies or DIRECT. Some system resolvers can report DIRECT for an unsupported PAC result.</p>
 <h2 id="record-specific-hosts">Record specific hosts<a class="anchor" href="#record-specific-hosts" aria-label="Link to Record specific hosts">#</a></h2>
 <p><strong>Record hosts</strong> controls which future requests Tori retains. Enter one host such as <code>api.example.com</code> or <code>*.example.net</code> and press <strong>Enter</strong> or <strong>Add</strong>. Each host appears as a pill below the input. Click the × on a pill to remove it. Choose <strong>Apply capture filter</strong> and wait for <strong>Capturing only</strong> to confirm the change. The indicator stays visible when you close the tool.</p>
 <p>Enter up to 64 comma-separated host names or IP addresses. Leave off the scheme, port and path. Names ignore case. <code>*.example.net</code> matches <code>a.example.net</code> and <code>b.a.example.net</code>. Add <code>example.net</code> separately to include the parent. Invalid input leaves the last confirmed list active.</p>
@@ -72,7 +145,7 @@
   </main>
   <aside><nav aria-label="On this page">
     <h2>On this page</h2>
-    <a href="#record-specific-hosts">Record specific hosts</a><a href="#capture-one-client">Capture one client</a><a href="#capture-an-application">Capture an application</a><a href="#use-the-system-proxy">Use the system proxy</a><a href="#stop-and-restore">Stop and restore</a>
+    <a href="#choose-a-gateway">Choose a gateway</a><a href="#record-specific-hosts">Record specific hosts</a><a href="#capture-one-client">Capture one client</a><a href="#capture-an-application">Capture an application</a><a href="#use-the-system-proxy">Use the system proxy</a><a href="#stop-and-restore">Stop and restore</a>
   </nav>
   <a class="download" download href="tori-sample.har"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Sample capture</a>
   </aside>
