@@ -34,6 +34,9 @@
 <li>In <strong>Request → Headers</strong>, verify <code>Accept</code>. In <strong>Response → TextView</strong>, look for <code>Hello from Tori</code>.</li>
 </ol>
 <p>For an API that accepts JSON, use its documented method and test URL. Add <code>Content-Type: application/json</code> and enter JSON in the body. The sample server only implements GET.</p>
+<h2 id="edit-the-query-in-a-replay">Edit the query in a replay<a class="anchor" href="#edit-the-query-in-a-replay" aria-label="Link to Edit the query in a replay">#</a></h2>
+<p>Right-click a request with a query and choose <strong>Edit &amp; Replay</strong>. Under <strong>WebForms → Query string</strong>, edit decoded names or values, uncheck <strong>Send</strong> to omit one occurrence, or choose <strong>Add query field</strong>. The <strong>URL</strong> updates immediately. Repeated keys stay in order and untouched fields retain their original encoding. Editing the URL directly rebuilds the table and discards unchecked query fields. Malformed queries and lists over 256 fields stay in the URL.</p>
+<p>The query and URL-encoded <strong>Body</strong> are independent. For a multipart upload that fits the UTF-8 editor, <strong>WebForms · Original multipart body</strong> shows a read-only view of the original fields and files. Editing the raw body leaves that reference unchanged. For binary or larger uploads, use <strong>Request → WebForms</strong> in the inspector. Choose <strong>Execute</strong> to send a new request or <strong>Cancel</strong> to leave the captured request unchanged. Active <a href="autoresponder.html">AutoResponder</a> rules can answer both Composer sends and replays.</p>
 <h2 id="edit-a-form-with-repeated-keys">Edit a form with repeated keys<a class="anchor" href="#edit-a-form-with-repeated-keys" aria-label="Link to Edit a form with repeated keys">#</a></h2>
 <p>You can practice without sending a request. Open <a href="quick-start.html">the sample archive</a>, right-click <code>POST /lists</code> and choose <strong>Edit &amp; Replay</strong>.</p>
 <ol>
@@ -79,7 +82,7 @@
   </main>
   <aside><nav aria-label="On this page">
     <h2>On this page</h2>
-    <a href="#send-a-new-get">Send a new GET</a><a href="#edit-a-form-with-repeated-keys">Edit a form with repeated keys</a><a href="#editor-rules">Editor rules</a>
+    <a href="#send-a-new-get">Send a new GET</a><a href="#edit-the-query-in-a-replay">Edit the query in a replay</a><a href="#edit-a-form-with-repeated-keys">Edit a form with repeated keys</a><a href="#editor-rules">Editor rules</a>
   </nav>
   <a class="download" download href="tori-sample.har"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Sample capture</a>
   </aside>

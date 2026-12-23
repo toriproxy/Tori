@@ -26,24 +26,24 @@
     <article><h1 id="replay-a-request">Replay a request</h1>
 <p>Replay sends a new request using a finished session as its starting point. The result normally gets a new session number and the original stays available for <a href="compare.html">comparison</a>. A <a href="capture.html#record-specific-hosts">host recording rule</a> can exclude the result even though the request was sent.</p>
 <blockquote>
-<p><strong>Check for side effects.</strong> Repeating a request can create records, send messages or charge an account again. Captured headers and bodies may carry active credentials. Use a test endpoint you control. Opening an archive is offline, but replaying an imported request sends it to its destination.</p>
+<p><strong>Check for side effects.</strong> Repeating a request can create records, send messages or charge an account again. Captured headers and bodies may carry active credentials. Use a test endpoint you control. Opening an archive is offline. Replaying an imported request can contact its destination.</p>
 </blockquote>
 <h2 id="repeat-a-get">Repeat a GET<a class="anchor" href="#repeat-a-get" aria-label="Link to Repeat a GET">#</a></h2>
 <ol>
 <li>Capture the <a href="capture.html#capture-one-client">local demo GET</a> and leave the server running. Select that row in the grid.</li>
-<li>Press <strong>R</strong>, use the toolbar’s <strong>Replay…</strong> button or right-click. Verify the dialog names the correct session and <code>127.0.0.1:8090</code>.</li>
-<li>Choose <strong>Replay</strong> once. Watch for <strong>Sent #</strong> above the status bar. Select that result and verify the new <code>200</code> response. The local server should have logged another GET.</li>
+<li>Verify the request points to <code>127.0.0.1:8090</code>. Right-click the row or press <strong>Shift+F10</strong> and check the session number in the menu. To see the full URL in the actions panel, press <strong>R</strong> in the grid or use <strong>Replay…</strong> on the toolbar.</li>
+<li>Turn off <a href="autoresponder.html">AutoResponder</a> for this server test. Choose <strong>Replay</strong> once. Watch for <strong>Sent #</strong> above the status bar. Select that result and verify the new <code>200</code> response. The local server should have logged another GET.</li>
 <li>Compare the two sessions in <strong>Request → Statistics</strong>. Turn off filters if the new result is marked <strong>filtered</strong>.</li>
 </ol>
 <h2 id="change-one-input">Change one input<a class="anchor" href="#change-one-input" aria-label="Link to Change one input">#</a></h2>
-<p>Return to the original GET. Right-click and choose <strong>Edit &amp; Replay</strong>. Replace the URL path and query with <code>/greeting?format=pbf</code>, keeping the origin <code>http://127.0.0.1:8090</code>. Review all headers and the body. Choose <strong>Execute</strong>.</p>
+<p>Return to the original GET. Right-click and choose <strong>Edit &amp; Replay</strong>. Change the URL path to <code>/greeting</code>, keeping <code>http://127.0.0.1:8090</code> and the original query. Under <strong>WebForms → Query string</strong>, change the <code>format</code> value to <code>pbf</code>. Verify that the URL ends in <code>/greeting?format=pbf</code>. See <a href="composer.html#edit-the-query-in-a-replay">editing form fields</a> for repeated names and uploads. Review all headers and the body. Choose <strong>Execute</strong>.</p>
 <p>The new response has <code>Content-Type: application/x-protobuf</code>. With no matching custom plugin, open <strong>Protobuf (raw)</strong> to see <code>Hello</code>. The original <code>/demo</code> response still contains plain text. Use <a href="composer.html">Composer</a> to send to a different origin without inheriting captured headers.</p>
 <h2 id="when-replay-is-unavailable">When replay is unavailable<a class="anchor" href="#when-replay-is-unavailable" aria-label="Link to When replay is unavailable">#</a></h2>
 <ul>
 <li>Select a completed HTTP session with a retained request body. Pending, removed or evicted sessions cannot be used. A body stored in available temporary storage can be loaded.</li>
 <li>Upgrades, streamed requests, request trailers, CONNECT and TRACE are unsupported. A conflicting Host or port in an archive can prevent replay.</li>
 <li>Wait for the previous send to finish. A replay can time out after 60 seconds. An interruption or <strong>Send unconfirmed</strong> message leaves the outcome uncertain. Check the grid and server logs before trying again.</li>
-<li>Replayed requests skip live rules and breakpoints. To exercise them, use a fresh request from a client routed through Tori.</li>
+<li><a href="autoresponder.html">AutoResponder</a> can answer a replay. To test it, enable a mock for the exact URL, replay the original row and verify the response and hit count. Replays still skip live rewrites, plugin hooks, network simulation and breakpoints.</li>
 </ul>
 </article>
     <nav class="pager" aria-label="Continue reading"><a href="rewrites.html" rel="prev"><small>← Previous</small>Rewrite live requests</a><a href="composer.html" rel="next"><small>Next →</small>Compose and edit requests</a></nav>

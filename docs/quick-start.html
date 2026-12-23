@@ -30,7 +30,7 @@
 <li><a href="setup.html">Install Tori</a> and launch it. On <a href="setup.html#first-launch">first launch</a>, review the agreement and choose <strong>Accept and continue</strong> if you agree. Wait for the Tori loading screen to close, then look for <strong>Listening on</strong> and the proxy address at the bottom of the window.</li>
 <li>In the empty grid, choose <strong>Try 6 sample sessions</strong>. The grid gains six sessions from <code>api.example.test</code>. Opening the sample sends no requests.</li>
 </ol>
-<p>If you already have sessions in the grid, <a download href="tori-sample.har">download tori-sample.har</a>. Choose <strong>Open</strong> on the toolbar or press <strong>Ctrl+O</strong> on Windows or <strong>⌘O</strong> on macOS and select the file.</p>
+<p>If you already have sessions in the grid, <a download href="tori-sample.har">download tori-sample.har</a>. Drop the file onto the Tori window. You can also choose <strong>Open</strong> on the toolbar or press <strong>Ctrl+O</strong> on Windows or <strong>⌘O</strong> on macOS and select the file.</p>
 <blockquote>
 <p><strong>See fewer than six?</strong> Click <strong>Clear all</strong> beside the filter chips and clear the text field. Open appends to the current capture, so opening the file twice gives you two copies.</p>
 </blockquote>
@@ -40,6 +40,7 @@
 <li>In <strong>Request → Headers</strong>, read the URL. The client asked for <code>/books/99</code>. In <strong>Response → Headers</strong>, find <code>X-Request-Id</code>. The value <code>sample-3</code> identifies this lookup.</li>
 <li>Choose <strong>Response → JSON</strong>. The service returned <code>&quot;error&quot;:&quot;Book not found&quot;</code> and <code>&quot;id&quot;:99</code>. A 404 is a response from the server. A connection failure might have no response at all.</li>
 <li>Select the <code>200</code> row. In <strong>Request → WebForms</strong>, find both <code>tag</code> values. In <strong>Response → JSON</strong>, expand <code>books</code> to see the available IDs, <code>7</code> and <code>8</code>.</li>
+<li>Right-click the <code>404</code> row to open the <a href="workspace.html#session-menu">session menu</a>. Choose <strong>Bookmark</strong> to mark it without leaving the grid. To undo this, right-click the row again and choose <strong>Remove bookmark</strong>.</li>
 </ol>
 <h2 id="keep-just-the-two-lookups">Keep just the two lookups<a class="anchor" href="#keep-just-the-two-lookups" aria-label="Link to Keep just the two lookups">#</a></h2>
 <p>Press <strong>Ctrl+S</strong> or <strong>⌘S</strong>. Choose <strong>Displayed sessions</strong> and <strong>HTTP Archive (.har)</strong>, then <strong>Choose file…</strong>. Use a new name such as <code>book-lookups.har</code>. With just the sample open and the filter in place, the displayed count is two. Check the save notice before closing Tori.</p>

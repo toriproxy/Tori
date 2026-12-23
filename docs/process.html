@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Capture a process · Tori Docs</title>
-  <meta name="description" content="Use Process to follow new connections from one application. This is useful when several apps use the same API or the client ignores system proxy settings. Use only apps and traffic you have permission to inspect.">
+  <meta name="description" content="Use Process to follow new connections from one application or a group of selected processes. This is useful when several apps use the same API or the client ignores system proxy settings. Use only apps and traffic you have permission to inspect.">
   <link rel="icon" href="tori.png">
   <link rel="stylesheet" href="style.css">
   <script src="search-index.js" defer></script>
@@ -24,15 +24,23 @@
   <main id="main" tabindex="-1">
     <div class="group">Capture</div>
     <article><h1 id="capture-a-process">Capture a process</h1>
-<p>Use <strong>Process</strong> to follow new connections from one application. This is useful when several apps use the same API or the client ignores system proxy settings. Use only apps and traffic you have permission to inspect.</p>
+<p>Use <strong>Process</strong> to follow new connections from one application or a group of selected processes. This is useful when several apps use the same API or the client ignores system proxy settings. Use only apps and traffic you have permission to inspect.</p>
 <h2 id="pick-an-application">Pick an application<a class="anchor" href="#pick-an-application" aria-label="Link to Pick an application">#</a></h2>
-<ol>
-<li>Open the test app. In Tori, check the bottom bar for a connected engine. Turn off <strong>System proxy</strong> and finish restoring any previous settings. Process capture and system proxy cannot run together.</li>
-<li>Select <strong>Capture a process</strong> (the crosshair). Search for the app’s name or process ID (PID). On Windows you can also drag the crosshair over its window. When the outline surrounds the right window, check the application name and PID shown in Tori. Release to select it. Tori checks the same window and process again. This works across monitors with different scaling and zoom. If the owner changed, the window closed or Windows denied access, use <strong>Refresh</strong> to browse. Dropping never starts capture.</li>
-<li>For a browser or another multi-process app, select the main process and leave <strong>Include app subprocesses</strong> checked. For one specific worker, select that PID and uncheck the option.</li>
-<li>To limit what gets recorded, <a href="capture.html#record-specific-hosts">set the host list</a> before starting. Choose <strong>Start capture</strong>, review the native confirmation and approve the helper if appropriate. Cancel leaves the selection ready to retry.</li>
-<li>Trigger a new connection to your test server. In <strong>Choose columns → Desktop apps</strong>, check <strong>Process</strong>. A worker can have a different PID from the parent. The capture indicator shows the subprocess count.</li>
-</ol>
+<p>Open the test app and check that Tori’s bottom bar shows a connected engine. If the proxy switch shows <strong>Restore</strong> or <strong>Partly on</strong>, finish restoring your previous settings first. To limit what gets recorded, <a href="capture.html#record-specific-hosts">set the host list</a> before starting.</p>
+<h3 id="drag-to-a-window-on-windows">Drag to a window on Windows<a class="anchor" href="#drag-to-a-window-on-windows" aria-label="Link to Drag to a window on Windows">#</a></h3>
+<p>Drag the <strong>Process</strong> crosshair off the toolbar and onto the app. Check the window outline, name and process ID (PID). Release to open <strong>Start process capture?</strong> directly. Tori rechecks the window and PID, including across monitors with different scaling or zoom. If the window changed or is inaccessible, choose <strong>Refresh</strong> in the picker and select the process manually.</p>
+<p>A drop uses the current <strong>Include app subprocesses</strong> setting, which starts on. To choose a single worker or several specific PIDs, use the list instead.</p>
+<h3 id="choose-from-the-list-on-windows-or-macos">Choose from the list on Windows or macOS<a class="anchor" href="#choose-from-the-list-on-windows-or-macos" aria-label="Link to Choose from the list on Windows or macOS">#</a></h3>
+<p>Click <strong>Process</strong>, search by name or PID and select a process. For a browser, select the main process and leave <strong>Include app subprocesses</strong> checked. To target one worker, select its PID and clear the checkbox. If Tori cannot verify the executable, the checkbox is disabled. Choose <strong>Start capture</strong> to open the confirmation.</p>
+<h3 id="confirm-and-check-the-results">Confirm and check the results<a class="anchor" href="#confirm-and-check-the-results" aria-label="Link to Confirm and check the results">#</a></h3>
+<p>Check the names, PIDs and scope in the native prompt. Choose <strong>Start capture</strong> and approve the helper if appropriate. <strong>Cancel</strong> leaves capture and the system proxy unchanged. If you turned on <strong>System proxy</strong> in this run, Tori pauses it once you approve.</p>
+<p>Trigger a new connection to your test server. In <strong>Choose columns → Desktop apps</strong>, check <strong>Process</strong>. A worker can have a different PID from the parent. The capture indicator shows the subprocess count when following workers.</p>
+<h2 id="capture-several-processes">Capture several processes<a class="anchor" href="#capture-several-processes" aria-label="Link to Capture several processes">#</a></h2>
+<p>Click <strong>Process</strong> and select up to eight entries with <strong>Ctrl-click</strong> on Windows or <strong>⌘-click</strong> on macOS. <strong>Shift-click</strong> selects a range. Clear the filter to see any selected rows hidden by your search. Selecting a new set from filtered results replaces the previous set. <strong>Refresh</strong> clears the selection.</p>
+<p>For example, select a test client and a separate worker. Check that the count is two and <strong>Include app subprocesses</strong> is disabled. Choose <strong>Start capture</strong> and confirm both PIDs. Only those exact processes are included. Open <strong>Process</strong> during capture to review their names and PIDs. If either exits or its identity changes, capture ends for both. Refresh the list and choose again to restart.</p>
+<h2 id="stop-and-restore-routing">Stop and restore routing<a class="anchor" href="#stop-and-restore-routing" aria-label="Link to Stop and restore routing">#</a></h2>
+<p>Choose <strong>Stop capture</strong> to finish. After the helper stops, the target exits or capture fails to start, Tori restores the previous switch state. If it was off it stays off. If your VPN or proxy settings changed, check the notice and review the new route before turning it back on. Tori waits if helper shutdown is uncertain. Choosing a row in the picker or applying a <a href="filters.html">display filter</a> alone never changes routing.</p>
+<p>For targeted connections to an IP address, <strong>Host</strong> shows the name requested by the client (HTTP Host or HTTP/2 authority, then TLS server name when available). When there is no usable name, the address remains visible. A client can supply this label. It does not change the destination, certificate checks or replay safeguards.</p>
 <p>Clients already configured to use Tori’s ordinary proxy can still contribute sessions. For HTTPS, <a href="https.html">configure trust</a> separately.</p>
 <h2 id="verify-the-scope-on-windows">Verify the scope on Windows<a class="anchor" href="#verify-the-scope-on-windows" aria-label="Link to Verify the scope on Windows">#</a></h2>
 <p>Open two PowerShell windows. Type <code>$PID</code> in each. Target only the first PID. With no explicit proxy configured, run the following command in the first window against a reachable HTTP server you control. Replace the example host. For this Windows check use another machine, since loopback traffic may bypass the helper.</p>
@@ -40,7 +48,7 @@
       <button class="copy" type="button" aria-live="polite">Copy</button></div>
       <pre tabindex="0"><code><span class="hljs-built_in">Invoke-WebRequest</span> <span class="hljs-literal">-UseBasicParsing</span> <span class="hljs-literal">-DisableKeepAlive</span> <span class="hljs-literal">-Uri</span> <span class="hljs-string">&#x27;http://your-test-host.example/?run=first&#x27;</span></code></pre></div><p>Repeat in the second window with <code>run=second</code>. Look for the first request only. If both appear, check the clients’ explicit proxy settings.</p>
 <h2 id="if-a-worker-is-missing">If a worker is missing<a class="anchor" href="#if-a-worker-is-missing" aria-label="Link to If a worker is missing">#</a></h2>
-<p>Tori follows current and new descendants running the same executable under your account. Independent launches and helpers using other executables fall outside that group. Target a different worker directly if necessary. If Tori cannot verify the executable it offers single-PID capture only.</p>
+<p>Tori follows current and new descendants running the same executable under your account. Independent launches and helpers using other executables fall outside that group. To include them, select each PID explicitly in a group. When Tori cannot verify an executable, it can capture the selected PID but cannot follow its subprocesses.</p>
 <p>Refresh the list for an app that has restarted. An existing connection can keep carrying messages without appearing in the grid. Make a fresh connection after capture starts.</p>
 <h2 id="finish">Finish<a class="anchor" href="#finish" aria-label="Link to Finish">#</a></h2>
 <p>Click <strong>Stop</strong> in the capture indicator. Exiting the target can also end capture. Check the indicator before changing routing. If Tori cannot confirm helper shutdown, quit and reopen it before trying again. Your retained sessions remain available after <strong>Stop</strong>. <a href="archives.html">Save them</a> before quitting.</p>
@@ -49,7 +57,7 @@
   </main>
   <aside><nav aria-label="On this page">
     <h2>On this page</h2>
-    <a href="#pick-an-application">Pick an application</a><a href="#verify-the-scope-on-windows">Verify the scope on Windows</a><a href="#if-a-worker-is-missing">If a worker is missing</a><a href="#finish">Finish</a>
+    <a href="#pick-an-application">Pick an application</a><a href="#capture-several-processes">Capture several processes</a><a href="#stop-and-restore-routing">Stop and restore routing</a><a href="#verify-the-scope-on-windows">Verify the scope on Windows</a><a href="#if-a-worker-is-missing">If a worker is missing</a><a href="#finish">Finish</a>
   </nav>
   <a class="download" download href="tori-sample.har"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Sample capture</a>
   </aside>

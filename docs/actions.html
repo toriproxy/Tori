@@ -54,8 +54,8 @@
     )
     <span class="hljs-keyword">return</span> views.table([<span class="hljs-string">&quot;Status&quot;</span>, <span class="hljs-string">&quot;Sessions&quot;</span>], <span class="hljs-built_in">sorted</span>(statuses.items()))</code></pre></div><ol>
 <li>Clear filters. Click the successful <code>/books</code> row and <strong>Shift-click</strong> <code>/books/99</code> to select the first three sample rows.</li>
-<li>Right-click inside the selection. Check <strong>Plugins</strong> shows three selected, then choose <strong>Count responses</strong>.</li>
-<li>The table should contain <code>200</code>, <code>201</code> and <code>404</code>, each with a count of one. Close the dialog with <strong>Cancel</strong>.</li>
+<li>Right-click inside the selection and choose <strong>Collections &amp; plugins…</strong>. Check <strong>Plugins</strong> shows three selected, then choose <strong>Count responses</strong>.</li>
+<li>The table should contain <code>200</code>, <code>201</code> and <code>404</code>, each with a count of one. Choose <strong>Done</strong> to close the panel.</li>
 </ol>
 <h2 id="export-a-small-report">Export a small report<a class="anchor" href="#export-a-small-report" aria-label="Link to Export a small report">#</a></h2>
 <p>Save and enable <code>report.py</code>. This action exports only the methods and status codes. The caller chooses the destination. A plugin never needs a hard-coded output path for this workflow.</p>
@@ -70,7 +70,7 @@
     <span class="hljs-keyword">for</span> flow <span class="hljs-keyword">in</span> flows:
         status = <span class="hljs-built_in">str</span>(flow.response.status) <span class="hljs-keyword">if</span> flow.response <span class="hljs-keyword">else</span> <span class="hljs-string">&quot;missing&quot;</span>
         lines.append(<span class="hljs-string">f&quot;<span class="hljs-subst">{flow.request.method}</span>\t<span class="hljs-subst">{status}</span>&quot;</span>)
-    <span class="hljs-keyword">return</span> views.file(<span class="hljs-string">&quot;status.txt&quot;</span>, (<span class="hljs-string">&quot;\n&quot;</span>.join(lines) + <span class="hljs-string">&quot;\n&quot;</span>).encode(<span class="hljs-string">&quot;utf-8&quot;</span>))</code></pre></div><p>Select the same three rows and choose <strong>Export status report → Save as…</strong>. Enter <code>status.txt</code> in the file picker if it offers <code>export.bin</code>. Open the saved file in a text editor. Expect a header followed by GET 200, POST 201 and GET 404, separated by tabs. The order follows the grid even when you click rows in another order.</p>
+    <span class="hljs-keyword">return</span> views.file(<span class="hljs-string">&quot;status.txt&quot;</span>, (<span class="hljs-string">&quot;\n&quot;</span>.join(lines) + <span class="hljs-string">&quot;\n&quot;</span>).encode(<span class="hljs-string">&quot;utf-8&quot;</span>))</code></pre></div><p>Select the same three rows. Right-click inside the group and choose <strong>Collections &amp; plugins… → Export status report → Save as…</strong>. Enter <code>status.txt</code> in the file picker if it offers <code>export.bin</code>. Open the saved file in a text editor. Expect a header followed by GET 200, POST 201 and GET 404, separated by tabs. The order follows the grid even when you click rows in another order.</p>
 <p>Only selected visible rows are included. If the selection changes or the action fails, reopen the dialog and try fewer finished sessions. Check the <a href="sdk.html#limits">input and result limits</a> and the plugin’s <strong>Log</strong>. Review exported data before sharing.</p>
 </article>
     <nav class="pager" aria-label="Continue reading"><a href="binary.html" rel="prev"><small>← Previous</small>Decode binary formats</a><a href="hooks.html" rel="next"><small>Next →</small>Live request and response hooks</a></nav>

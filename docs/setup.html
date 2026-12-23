@@ -32,6 +32,12 @@
 <li>Run <strong>Tori Setup</strong> and follow the prompts. The EXE installs for the current user. Setup may download WebView2 if your computer needs it.</li>
 <li>Launch <strong>Tori</strong> from Start. The app includes the capture engine and Python plugin runtime.</li>
 </ol>
+<h3 id="windows-early-access">Windows early access<a class="anchor" href="#windows-early-access" aria-label="Link to Windows early access">#</a></h3>
+<p>Look for <strong>Pre-release</strong> on <a href="https://github.com/toriproxy/Tori/releases">Tori releases</a>. Windows x64 early-access betas may be <strong>unsigned</strong>. Windows may show an unknown publisher warning or block setup. If your device blocks the installer or you need a verified publisher, wait for a signed release. Keep Windows security protections enabled.</p>
+<p>You only need the beta file ending in <code>-setup.exe</code> to install. To check the download, open PowerShell in its folder and run the following command with the exact filename from the release.</p>
+<div class="snippet"><div class="code-bar"><span>powershell</span>
+      <button class="copy" type="button" aria-live="polite">Copy</button></div>
+      <pre tabindex="0"><code><span class="hljs-built_in">Get-FileHash</span> <span class="hljs-literal">-Algorithm</span> SHA256 <span class="hljs-literal">-LiteralPath</span> <span class="hljs-string">&#x27;.\Tori_0.0.1-beta.1_x64-setup.exe&#x27;</span></code></pre></div><p>Compare the full hash with the value in the release notes. Stop if they differ. A match checks that you received the listed file. It cannot verify who published the app. <a href="maintenance.html#check-for-an-update">Install newer betas manually</a>. The <a href="#read-third-party-licenses-offline">licence files</a> are separate downloads.</p>
 <h2 id="macos">macOS<a class="anchor" href="#macos" aria-label="Link to macOS">#</a></h2>
 <ol>
 <li>In <strong>About This Mac</strong>, look for an Apple chip or Intel processor. Choose the matching Apple silicon (arm64) or Intel (x86_64) DMG. The bundle requires macOS 14 or later. Check the release notes for tested versions.</li>
@@ -53,7 +59,7 @@
 <p>Look for <strong>Listening on</strong> and a proxy address, normally <code>127.0.0.1:8888</code>, in the bottom bar. Hover over toolbar icons to see their names. Open the <a href="quick-start.html#open-the-sample">sample capture</a> before changing any system settings.</p>
 <p>If the engine fails, read the message at the bottom. Keep the app and its bundled engine together. For a port conflict, choose another listening port and click <strong>Restart</strong> in the status bar. More cases are in <a href="troubleshooting.html">Troubleshooting</a>.</p>
 <h2 id="change-the-listening-port">Change the listening port<a class="anchor" href="#change-the-listening-port" aria-label="Link to Change the listening port">#</a></h2>
-<p>Open <strong>Settings → Listening port</strong>, enter an available port from 1 to 65535 and click <strong>Save</strong>. To return to 8888, click <strong>Use default (8888)</strong> and <strong>Save</strong>.</p>
+<p>Open <strong>Settings → Options… → Network → Listening port</strong>, enter an available port from 1 to 65535 and click <strong>Save</strong>. To return to 8888, click <strong>Use default (8888)</strong> and <strong>Save</strong>. Closing Options discards an unsaved port edit.</p>
 <p>Tori keeps listening on the current port until the next launch. Save any sessions you need, quit Tori and reopen it. Check <strong>Listening on</strong> in the status bar, then update any manually configured clients. If you use <strong>System proxy</strong>, turn it on again after restarting.</p>
 <h2 id="before-quitting">Before quitting<a class="anchor" href="#before-quitting" aria-label="Link to Before quitting">#</a></h2>
 <p>Save any <a href="archives.html">sessions you want to keep</a> and restore your client’s proxy settings. Each launch starts a new capture. For upgrades, recovery or removal see <a href="maintenance.html">Updates and maintenance</a>.</p>

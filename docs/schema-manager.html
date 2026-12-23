@@ -25,6 +25,7 @@
     <div class="group">Inspect</div>
     <article><h1 id="protobuf-schema-manager">Protobuf Schema Manager</h1>
 <p>In <strong>Settings → Protobuf Schema Manager…</strong>, associate a URL and message direction with a local <code>.proto</code> schema. Use this for ordinary protobuf bodies and <a href="messages.html">individual stream messages</a>. To strip a custom envelope from an HTTP body, try the <a href="protobuf.html">Python inspector walkthrough</a>.</p>
+<p>The <strong>URL pattern</strong> example uses a generic API address. Replace it with the URL or pattern for your own messages before adding a mapping.</p>
 <h2 id="map-the-sample-response">Map the sample response<a class="anchor" href="#map-the-sample-response" aria-label="Link to Map the sample response">#</a></h2>
 <ol>
 <li>Open <a download href="tori-sample.har">tori-sample.har</a>. Select <code>/greeting?format=pbf</code> and read field <code>1</code> in <strong>Response → Protobuf (raw)</strong>. Disable any custom greeting plugin for this exercise.</li>
